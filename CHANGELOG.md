@@ -7,6 +7,7 @@ Notable changes to Parenthèse. Dates are in YYYY-MM-DD format.
 ### Linaje
 
 - Spanish interface: the whole dictionary (1,469 entries), the kinship names (`frontend/src/utils/kinship/es.js`) and the password-reset emails. The language switch now offers Español, and `?lang=es` forces it.
+- Spanish surnames: a child takes the father's first surname and the mother's first surname (`apellido1` / `apellido2`, with `lastName` still the name shown). The add-child form pre-fills them, and the GEDCOM export writes `2 SURN García / López` and reads it back.
 - `fresh-install.yml` clones `toloDev87/linaje` instead of the original repository, so the workflow's `cd linaje` finds the folder again.
 
 ## 0.1.0 (2026-12-21)

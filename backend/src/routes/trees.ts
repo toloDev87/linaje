@@ -118,6 +118,8 @@ const createPersonSchema = z.object({
   firstName: z.string().trim().max(120),
   lastName: z.string().trim().max(120),
   birthName: z.string().max(120).optional().nullable(),
+  apellido1: z.string().trim().max(120).optional().nullable(),
+  apellido2: z.string().trim().max(120).optional().nullable(),
   nickname: z.string().max(120).optional().nullable(),
   birthDate: z.string().regex(isoDateRegex).optional().nullable(),
   deathDate: z.string().regex(isoDateRegex).optional().nullable(),
@@ -141,6 +143,8 @@ const patchPersonSchema = z
     firstName: z.string().trim().max(120).optional(),
     lastName: z.string().trim().max(120).optional(),
     birthName: z.string().max(120).optional().nullable(),
+    apellido1: z.string().trim().max(120).optional().nullable(),
+    apellido2: z.string().trim().max(120).optional().nullable(),
     nickname: z.string().max(120).optional().nullable(),
     birthDate: z.string().regex(isoDateRegex).optional().nullable(),
     deathDate: z.string().regex(isoDateRegex).optional().nullable(),
@@ -1502,6 +1506,8 @@ export const treeRoutes: FastifyPluginAsync = async (app) => {
         firstName: payload.data.firstName.trim(),
         lastName: payload.data.lastName.trim(),
         birthName: toTrimmedStringOrNull(payload.data.birthName),
+        apellido1: toTrimmedStringOrNull(payload.data.apellido1),
+        apellido2: toTrimmedStringOrNull(payload.data.apellido2),
         nickname: toTrimmedStringOrNull(payload.data.nickname),
         birthDate: toDateOrNull(payload.data.birthDate),
         deathDate: toDateOrNull(payload.data.deathDate),
@@ -1564,6 +1570,8 @@ export const treeRoutes: FastifyPluginAsync = async (app) => {
       firstName?: string
       lastName?: string
       birthName?: string | null
+      apellido1?: string | null
+      apellido2?: string | null
       nickname?: string | null
       birthDate?: Date | null
       deathDate?: Date | null
@@ -1590,6 +1598,14 @@ export const treeRoutes: FastifyPluginAsync = async (app) => {
 
     if (payload.data.birthName !== undefined) {
       data.birthName = toTrimmedStringOrNull(payload.data.birthName)
+    }
+
+    if (payload.data.apellido1 !== undefined) {
+      data.apellido1 = toTrimmedStringOrNull(payload.data.apellido1)
+    }
+
+    if (payload.data.apellido2 !== undefined) {
+      data.apellido2 = toTrimmedStringOrNull(payload.data.apellido2)
     }
 
     if (payload.data.nickname !== undefined) {

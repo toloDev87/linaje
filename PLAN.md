@@ -20,12 +20,13 @@ build y design-system check.
 
 ## Siguiente paso
 
-Apellidos a la española: `apellido1` (padre) + `apellido2` (madre) y herencia en el alta de un
-hijo. Toca schema + migración, formulario, prefill (`kinForm.js`), GEDCOM, búsqueda y
-duplicados. Hoy hay `lastName` + `birthName` con el "nom d'usage" francés.
+Mapa de la familia (`geoMedia.js` ya proyecta Mercator) o estadísticas del árbol.
 
 ## Pendientes
 
+- Apellidos a la española: hecho lo básico (`apellido1`/`apellido2` en el schema, herencia padre+madre
+  al añadir un hijo, `SURN` en GEDCOM). Falta editar los dos apellidos en la ficha de una persona
+  existente y usarlos en búsqueda y duplicados.
 - Mapa de la familia (`geoMedia.js` ya proyecta Mercator); estadísticas del árbol; PWA/offline;
   fusión de duplicados; "¿cómo estamos emparentados?" sobre `galaxy/pathfinding.js`.
 - Bautismo y matrimonio religioso; fuentes estructuradas por hecho; libro PDF; entrevistas

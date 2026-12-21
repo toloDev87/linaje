@@ -51,6 +51,8 @@ function AddPersonPanel({ visible, persons = [], loading = false, error = '', on
   const [detailsOpen, setDetailsOpen] = useState(readDetailsOpen)
   const [sexMissing, setSexMissing] = useState(false)
   const [autoLastName, setAutoLastName] = useState('')
+  // Apellidos a la española del hijo que se está añadiendo: los del padre y los de la madre.
+  const [spanishSurnames, setSpanishSurnames] = useState(null)
 
   const firstNameRef = useRef(null)
   const panelRef = useRef(null)
@@ -65,6 +67,7 @@ function AddPersonPanel({ visible, persons = [], loading = false, error = '', on
     const autoName = nextKin ? kinNamePrefill(nextKin, nextKin.sex || null) : ''
     setAutoLastName(autoName)
     setLastName(prefill.lastName || autoName)
+    setSpanishSurnames(prefill.surnames || null)
     if (nextKin) {
       setSex(nextKin.sex || null)
       setBirthName('')
@@ -212,6 +215,7 @@ function AddPersonPanel({ visible, persons = [], loading = false, error = '', on
       onSubmit({
         firstName: unknownFirstName ? '' : firstName.trim(),
         ...names,
+        ...(spanishSurnames ? { apellido1: spanishSurnames.apellido1 || null, apellido2: spanishSurnames.apellido2 || null } : {}),
         nickname: nickname.trim() || null,
         sex,
         birthDate: birthDate || null,

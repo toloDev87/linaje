@@ -128,6 +128,7 @@ import { ghostsFromChanges, hasGhosts, mergeGhosts } from './utils/ghosts'
 import { kinSlots, singleParentGroup } from './utils/kinSlots'
 import { buildAnnotationBatch, isEmptyBatch, newBatchKey, readPendingBatch, writePendingBatch, clearPendingBatch, isFinalFailure } from './utils/annotationBatch'
 import { kinAvailability, remainingParentSex } from './utils/kinForm'
+import { childSurnames } from './utils/spanishSurnames.js'
 import { kinLabel, kinPeople } from './utils/kinPeople'
 import ProposalCard from './components/ProposalCard'
 import { summarizeChanges } from './utils/proposalSummary'
@@ -1597,6 +1598,15 @@ function App() {
     const parents = type === 'parent' ? getParents(person.id) : []
     // Le second parent : son sexe se déduit du premier, et les deux forment un couple
     const coParent = parents.length === 1 ? parents[0] : null
+    // Apellidos a la española: un hijo recibe el primero del padre y el primero de la madre
+    const partnersOf = (id) => getPersonUnions(id)
+      .map((union) => (String(union.partner1Id) === String(id) ? union.partner2Id : union.partner1Id))
+      .map((partnerId) => persons.find((p) => String(p.id) === String(partnerId)))
+      .filter(Boolean)
+    const childParents = type === 'child' ? [person, ...partnersOf(person.id)] : []
+    const father = childParents.find((p) => p?.sex === 'male')
+    const mother = childParents.find((p) => p?.sex === 'female')
+    const surnames = type === 'child' && (father || mother) ? childSurnames(father, mother) : null
     // Ses frères et sœurs qui n'ont que ce parent reçoivent aussi le second (#253)
     const group = coParent ? singleParentGroup({ childId: person.id, persons, unions, filiations }) : null
     if (!(await leaveSelectedPerson())) return
@@ -1604,7 +1614,8 @@ function App() {
     setAddPersonPrefill({
       nonce: Date.now(),
       firstName: first,
-      lastName: rest.join(' '),
+      lastName: surnames ? surnames.lastName : rest.join(' '),
+      surnames,
       relation: { type, personId: person.id, personName },
       kin: {
         type,

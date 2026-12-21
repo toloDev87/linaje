@@ -451,6 +451,9 @@ export async function gedcomContent(prisma: PrismaClient, treeId: string, filesB
     const xref = sanitizeXref(person.id)
     lines.push(`0 @I${xref}@ INDI`)
     lines.push(`1 NAME ${gedcomNameValue(person.firstName, person.lastName)}`)
+    if (person.apellido1 || person.apellido2) {
+      lines.push(`2 SURN ${oneLine([person.apellido1, person.apellido2].filter(Boolean).join(' / '))}`)
+    }
     if (person.nickname) lines.push(`2 NICK ${oneLine(person.nickname)}`)
 
     const sexValue = gedcomSexValue(sexOrNull(person.sex))
@@ -762,6 +765,11 @@ export const gedcomRoutes: FastifyPluginAsync = async (app) => {
 
         const personFirstName = knownNamePart(firstName || '').slice(0, 120)
         const personLastName = knownNamePart(lastName || '').slice(0, 120)
+        // Apellidos a la española: « 2 SURN García / López »
+        const surnNode = findChild(nameNode, 'SURN')
+        const surnParts = surnNode ? surnNode.value.split('/').map((part) => clip(part.trim(), 120)).filter(Boolean) : []
+        const personApellido1 = surnParts[0] || null
+        const personApellido2 = surnParts[1] || null
         const birthDate = isoDateToDbDate(birthDateIso)
         const deathDate = isoDateToDbDate(deathDateIso)
         if (!personFirstName && !personLastName && !birthDate && !deathDate) {
@@ -788,6 +796,8 @@ export const gedcomRoutes: FastifyPluginAsync = async (app) => {
             treeId,
             firstName: personFirstName,
             lastName: personLastName,
+            apellido1: personApellido1,
+            apellido2: personApellido2,
             sex,
             birthDate,
             deathDate,

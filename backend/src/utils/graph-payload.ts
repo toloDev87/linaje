@@ -11,6 +11,8 @@ export type GraphPayload = {
     firstName: string
     lastName: string
     birthName: string | null
+    apellido1: string | null
+    apellido2: string | null
     nickname: string | null
     birthDate: string | null
     // « vers », « avant », « entre »… ; null pour une date exacte. L'arbre en a besoin pour l'anniversaire du jour
@@ -121,6 +123,8 @@ export function buildGraphPayload(
         firstName: person.firstName,
         lastName: person.lastName,
         birthName: person.birthName,
+        apellido1: person.apellido1,
+        apellido2: person.apellido2,
         nickname: person.nickname,
         birthDate: formatDate(person.birthDate),
         birthDatePrecision: person.birthDatePrecision ?? null,
@@ -202,6 +206,8 @@ function maskedPerson(person: Person): GraphPayload['persons'][number] {
     firstName: person.firstName,
     lastName: '',
     birthName: null,
+    apellido1: null,
+    apellido2: null,
     nickname: null,
     birthDate: null,
     birthDatePrecision: null,

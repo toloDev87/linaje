@@ -367,6 +367,10 @@ model Person {
   firstName          String
   lastName           String
   birthName          String?
+  // Apellidos a la española: primero el del padre, segundo el de la madre. `lastName` sigue siendo
+  // el nombre que se muestra (la suma de los dos); estos dos solo guardan la estructura.
+  apellido1          String?
+  apellido2          String?
   birthDate          DateTime?
   deathDate          DateTime?
   // Décédé(e) sans date connue (issue #77) : vrai seulement quand deathDate est vide
