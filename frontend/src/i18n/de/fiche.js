@@ -494,4 +494,6 @@ export default {
   "Imprimer la fiche": "Profil drucken",
   "Anniversaire de mariage aujourd’hui": "Heute Hochzeitstag",
   "Fusionner {name} avec qui ? Écrivez le numéro.": "{name} mit wem zusammenführen? Gib die Nummer ein.",
+  "Latitude": "Breitengrad",
+  "Longitude": "Längengrad",
 }

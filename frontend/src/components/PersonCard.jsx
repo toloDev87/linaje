@@ -340,6 +340,8 @@ const PersonCard = ({
     { field: 'nickname', label: t('Surnom'), filled: isFilled(getEditValue('nickname', person.nickname)), relevant: true },
     { field: 'birthYear', label: t('Date de naissance'), filled: birthFilled, relevant: true },
     { field: 'birthPlace', label: t('Lieu de naissance'), filled: isFilled(getEditValue('birthPlace', person.birthPlace)), relevant: true },
+    { field: 'birthLat', label: t('Latitude'), filled: isFilled(getEditValue('birthLat', person.birthLat)), relevant: true },
+    { field: 'birthLng', label: t('Longitude'), filled: isFilled(getEditValue('birthLng', person.birthLng)), relevant: true },
     { field: 'deathYear', label: t('Date de décès'), filled: deathFilled, relevant: deceasedNow },
     { field: 'deathPlace', label: t('Lieu de décès'), filled: isFilled(getEditValue('deathPlace', person.deathPlace)), relevant: deceasedNow },
     { field: 'birthName', label: t('Nom de naissance'), filled: isFilled(getEditValue('birthName', person.birthName)), relevant: true },
@@ -973,6 +975,8 @@ const PersonCard = ({
                   <div className="pc-rows">
                     {infoRow('birthYear', t('Naissance'), birthFilled, renderEditableValue({ field: 'birthYear', value: person.birthDate || person.birthYear, placeholder: t('Date de naissance'), type: 'date' }), true)}
                     {infoRow('birthPlace', t('Lieu'), isFilled(getEditValue('birthPlace', person.birthPlace)), renderEditableValue({ field: 'birthPlace', value: person.birthPlace || '', placeholder: t('Lieu de naissance'), format: formatPlace }))}
+                    {infoRow('birthLat', t('Latitude'), isFilled(getEditValue('birthLat', person.birthLat)), renderEditableValue({ field: 'birthLat', value: person.birthLat ?? '', placeholder: t('Latitude') }))}
+                    {infoRow('birthLng', t('Longitude'), isFilled(getEditValue('birthLng', person.birthLng)), renderEditableValue({ field: 'birthLng', value: person.birthLng ?? '', placeholder: t('Longitude') }))}
                     {infoRow('birthName', t('Nom de naissance'), isFilled(getEditValue('birthName', person.birthName)), renderEditableValue({ field: 'birthName', value: person.birthName || '', placeholder: t('Nom de naissance'), format: surnameLabel, caps: true }))}
                     {infoRow('apellido1', t('Apellido 1'), isFilled(getEditValue('apellido1', person.apellido1)), renderEditableValue({ field: 'apellido1', value: person.apellido1 || '', placeholder: t('Apellido 1'), format: surnameLabel, caps: true }))}
                     {infoRow('apellido2', t('Apellido 2'), isFilled(getEditValue('apellido2', person.apellido2)), renderEditableValue({ field: 'apellido2', value: person.apellido2 || '', placeholder: t('Apellido 2'), format: surnameLabel, caps: true }))}

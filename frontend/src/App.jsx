@@ -2398,6 +2398,8 @@ function App() {
         if (Object.prototype.hasOwnProperty.call(changes, 'birthDateEnd')) localPerson.birthDateEnd = changes.birthDateEnd || null
         if (Object.prototype.hasOwnProperty.call(changes, 'deathDateEnd')) localPerson.deathDateEnd = changes.deathDateEnd || null
         if (Object.prototype.hasOwnProperty.call(changes, 'birthPlace')) localPerson.birthPlace = changes.birthPlace || null
+        if (Object.prototype.hasOwnProperty.call(changes, 'birthLat')) localPerson.birthLat = changes.birthLat === '' || changes.birthLat === null ? null : Number(changes.birthLat)
+        if (Object.prototype.hasOwnProperty.call(changes, 'birthLng')) localPerson.birthLng = changes.birthLng === '' || changes.birthLng === null ? null : Number(changes.birthLng)
         if (Object.prototype.hasOwnProperty.call(changes, 'deathPlace')) localPerson.deathPlace = changes.deathPlace || null
         if (Object.prototype.hasOwnProperty.call(changes, 'profession')) localPerson.profession = changes.profession || null
         if (Object.prototype.hasOwnProperty.call(changes, 'region')) localPerson.region = changes.region || null
@@ -2434,6 +2436,8 @@ function App() {
     if (Object.prototype.hasOwnProperty.call(changes, 'birthDateEnd')) payload.birthDateEnd = changes.birthDateEnd || null
     if (Object.prototype.hasOwnProperty.call(changes, 'deathDateEnd')) payload.deathDateEnd = changes.deathDateEnd || null
     if (Object.prototype.hasOwnProperty.call(changes, 'birthPlace')) payload.birthPlace = (changes.birthPlace || '').trim() || null
+    if (Object.prototype.hasOwnProperty.call(changes, 'birthLat')) payload.birthLat = changes.birthLat === '' || changes.birthLat === null ? null : Number(changes.birthLat)
+    if (Object.prototype.hasOwnProperty.call(changes, 'birthLng')) payload.birthLng = changes.birthLng === '' || changes.birthLng === null ? null : Number(changes.birthLng)
     if (Object.prototype.hasOwnProperty.call(changes, 'deathPlace')) payload.deathPlace = (changes.deathPlace || '').trim() || null
     if (Object.prototype.hasOwnProperty.call(changes, 'profession')) payload.profession = (changes.profession || '').trim() || null
     if (Object.prototype.hasOwnProperty.call(changes, 'region')) payload.region = (changes.region || '').trim() || null

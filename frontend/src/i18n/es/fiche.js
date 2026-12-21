@@ -501,4 +501,6 @@ export default {
   "Imprimer la fiche": "Imprimir la ficha",
   "Anniversaire de mariage aujourd’hui": "Aniversario de boda hoy",
   "Fusionner {name} avec qui ? Écrivez le numéro.": "¿Fusionar {name} con quién? Escriba el número.",
+  "Latitude": "Latitud",
+  "Longitude": "Longitud",
 }

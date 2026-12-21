@@ -26,8 +26,8 @@ Fuentes estructuradas por hecho: hoy son texto libre en los momentos (`sources`)
 
 ## Pendientes
 
-- Mapa de la familia: hecho el mapa con `birthLat`/`birthLng` y la sección de estadísticas; falta
-  un formulario para escribir las coordenadas desde la ficha (hoy se guardan por la API).
+- Mapa de la familia: hecho (mapa con `birthLat`/`birthLng`, sección de estadísticas y campos de
+  coordenadas en la ficha).
 - Fuentes estructuradas por hecho: hoy son texto libre en los momentos (`sources`).
 - Libro PDF: hecho imprimir la ficha; falta un libro con varias fichas.
 - Entrevistas guiadas: ya existen las demandas familiares (`FamilyAsk`).

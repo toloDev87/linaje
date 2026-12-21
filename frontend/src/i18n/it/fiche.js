@@ -505,4 +505,6 @@ export default {
   "Imprimer la fiche": "Stampa la scheda",
   "Anniversaire de mariage aujourd’hui": "Anniversario di matrimonio oggi",
   "Fusionner {name} avec qui ? Écrivez le numéro.": "Unire {name} con chi? Scrivi il numero.",
+  "Latitude": "Latitudine",
+  "Longitude": "Longitudine",
 }
