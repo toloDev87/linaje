@@ -503,4 +503,6 @@ export default {
   "Fusionner {name} avec qui ? Écrivez le numéro.": "将 {name} 与谁合并？请输入编号。",
   "Latitude": "纬度",
   "Longitude": "经度",
+  "Dicter": "口述",
+  "Arrêter le dictée": "停止口述",
 }

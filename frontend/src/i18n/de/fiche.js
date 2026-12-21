@@ -496,4 +496,6 @@ export default {
   "Fusionner {name} avec qui ? Écrivez le numéro.": "{name} mit wem zusammenführen? Gib die Nummer ein.",
   "Latitude": "Breitengrad",
   "Longitude": "Längengrad",
+  "Dicter": "Diktieren",
+  "Arrêter le dictée": "Diktieren beenden",
 }

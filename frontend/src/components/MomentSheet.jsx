@@ -19,6 +19,7 @@ import DateSpanField from './DateSpanField.jsx'
 import AddLinks from './AddLinks.jsx'
 import { useRevealedFields } from '../hooks/useRevealedFields.js'
 import { endReasonFor, unionUpdate } from '../utils/unionEdit.js'
+import { dictationAvailable, startDictation } from '../utils/dictation.js'
 
 const SUGGESTIONS = [
   { label: t('Baptême'), type: 'baptism' },
@@ -97,6 +98,8 @@ export default function MomentSheet({ person, entry = null, treeId, token, media
   const unionEdit = union ? unionUpdate({ union, span, married, endReason, place }) : null
   const reasonShown = spanEnded || Boolean(union?.endReason)
   const [sources, setSources] = useState(event?.sources || '')
+  const [dictating, setDictating] = useState(false)
+  const dictationRef = useRef(null)
   const [notes, setNotes] = useState(event?.notes || '')
   const [linkedIds, setLinkedIds] = useState(() => (entry?.mediaIds || []).map(String))
   const fields = useRevealedFields({ place: dated?.place, media: linkedIds.length > 0, sources: event?.sources, notes: event?.notes })
@@ -323,6 +326,28 @@ export default function MomentSheet({ person, entry = null, treeId, token, media
     <div className="pz-field">
       <label htmlFor="ms-notes">{t('Note')}</label>
       <textarea id="ms-notes" ref={ref} rows={2} value={notes} maxLength={4000} onChange={(e) => setNotes(e.target.value)} />
+      {dictationAvailable() && (
+        <button
+          type="button"
+          className="pz-btn pz-btn--ghost pz-btn--sm"
+          onClick={() => {
+            if (dictating) {
+              dictationRef.current?.stop()
+              setDictating(false)
+              return
+            }
+            const session = startDictation({
+              lang: document.documentElement.lang || 'fr-FR',
+              onText: (text) => setNotes((current) => (current ? `${current} ${text}` : text)),
+              onError: () => setDictating(false),
+            })
+            dictationRef.current = session
+            setDictating(Boolean(session))
+          }}
+        >
+          {dictating ? t('Arrêter le dictée') : t('Dicter')}
+        </button>
+      )}
     </div>
   )
   const chooseMarried = (value) => {

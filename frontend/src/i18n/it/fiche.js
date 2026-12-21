@@ -507,4 +507,6 @@ export default {
   "Fusionner {name} avec qui ? Écrivez le numéro.": "Unire {name} con chi? Scrivi il numero.",
   "Latitude": "Latitudine",
   "Longitude": "Longitudine",
+  "Dicter": "Dettare",
+  "Arrêter le dictée": "Smetti di dettare",
 }

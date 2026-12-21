@@ -503,4 +503,6 @@ export default {
   "Fusionner {name} avec qui ? Écrivez le numéro.": "¿Fusionar {name} con quién? Escriba el número.",
   "Latitude": "Latitud",
   "Longitude": "Longitud",
+  "Dicter": "Dictar",
+  "Arrêter le dictée": "Parar de dictar",
 }
