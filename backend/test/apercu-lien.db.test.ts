@@ -74,7 +74,7 @@ describe.skipIf(!TEST_DB)("aperçu d'un lien partagé, vraie base", () => {
     expect(meta(html, 'og:url')).toBe(`https://app.exemple.fr/arbre/${slug}`)
     expect(meta(html, 'og:image')).toMatch(new RegExp(`^https://app\\.exemple\\.fr/api/arbre/${slug}/apercu\\.png\\?v=[0-9a-f]{16}$`))
     expect(meta(html, 'twitter:image')).toBe(meta(html, 'og:image'))
-    expect(html).toContain('<title>Famille Martin · Parenthèse</title>')
+    expect(html).toContain('<title>Famille Martin · Linaje</title>')
     expect(html).not.toContain('Odette')
     expect(html).not.toMatch(/personnes?/)
     // La page de l'app reste la même : le script de l'app est là
@@ -85,7 +85,7 @@ describe.skipIf(!TEST_DB)("aperçu d'un lien partagé, vraie base", () => {
     const unknown = await call('GET', '/page-arbre/aucun-arbre-ici')
     expect(unknown.statusCode).toBe(200)
     expect(meta(unknown.body, 'og:title')).toBe('Un arbre de famille à parcourir')
-    expect(meta(unknown.body, 'og:image')).toBe('https://app.parenthese.io/og-image.png')
+    expect(meta(unknown.body, 'og:image')).toBe('https://app.exemple.fr/og-image.png')
     expect((await call('GET', '/arbre/aucun-arbre-ici/apercu.png')).statusCode).toBe(404)
   })
 

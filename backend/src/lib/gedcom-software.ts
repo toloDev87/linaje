@@ -15,7 +15,7 @@ const KNOWN_SOFTWARE: Array<[RegExp, string]> = [
   [/macfamilytree|synium/i, 'macfamilytree'],
   [/webtrees/i, 'webtrees'],
   [/geni\b/i, 'geni'],
-  [/parenth[eè]se/i, 'parenthese'],
+  [/parenth[eè]se/i, 'linaje'],
 ]
 
 // Seul le nom du logiciel sort du fichier, ramené à une liste fermée : jamais de texte libre de l'arbre

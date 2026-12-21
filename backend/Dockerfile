@@ -1,5 +1,5 @@
 # syntax=docker/dockerfile:1
-# API Parenthèse (Fastify + Prisma). Contexte de build : le dossier backend/.
+# API Linaje (Fastify + Prisma). Contexte de build : le dossier backend/.
 # Étape 1 : dépendances complètes, client Prisma (généré dans src/generated), compilation TypeScript.
 # Étape 2 : image finale avec les seules dépendances de production, plus la CLI Prisma
 #           installée à part (nécessaire à `prisma migrate deploy` au démarrage).

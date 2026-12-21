@@ -30,7 +30,7 @@ const SECTIONS = [
     rows: [
       { icon: Link, head: t('Le lien porte le mot de passe'), text: t('Il ouvre l’arbre sans rien taper, et cette partie du lien ne passe pas par le serveur. Un lien transféré ouvre donc l’arbre à qui le reçoit.') },
       { icon: Server, head: t('L’administrateur du serveur a accès aux données'), text: t('Comme sur tout service en ligne, la personne qui gère le serveur peut techniquement lire l’arbre.') },
-      { icon: Code, head: t('Le code est public'), text: t('Chacun peut le lire. Parenthèse s’installe aussi sur votre propre serveur : l’administrateur, c’est alors vous.') },
+      { icon: Code, head: t('Le code est public'), text: t('Chacun peut le lire. Linaje s’installe aussi sur votre propre serveur : l’administrateur, c’est alors vous.') },
     ],
   },
 ]

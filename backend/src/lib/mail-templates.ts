@@ -19,7 +19,7 @@ const PASSWORD_RESET: Record<MailLocale, Texts> = {
     subject: 'Choisir un nouveau mot de passe',
     hello: 'Bonjour,',
     helloName: 'Bonjour {name},',
-    lines: ['Voici le lien pour choisir un nouveau mot de passe Parenthèse. Il marche 30 minutes, une seule fois.'],
+    lines: ['Voici le lien pour choisir un nouveau mot de passe Linaje. Il marche 30 minutes, une seule fois.'],
     button: 'Choisir un nouveau mot de passe',
     foot: "Ce n'est pas vous ? Ne faites rien, votre mot de passe ne change pas.",
   },
@@ -27,7 +27,7 @@ const PASSWORD_RESET: Record<MailLocale, Texts> = {
     subject: 'Choose a new password',
     hello: 'Hello,',
     helloName: 'Hello {name},',
-    lines: ['Here is the link to choose a new Parenthèse password. It works for 30 minutes, once.'],
+    lines: ['Here is the link to choose a new Linaje password. It works for 30 minutes, once.'],
     button: 'Choose a new password',
     foot: "Wasn't you? Do nothing, your password stays the same.",
   },
@@ -35,7 +35,7 @@ const PASSWORD_RESET: Record<MailLocale, Texts> = {
     subject: 'Neues Passwort wählen',
     hello: 'Hallo,',
     helloName: 'Hallo {name},',
-    lines: ['Hier ist der Link, um ein neues Parenthèse-Passwort zu wählen. Er gilt 30 Minuten und nur einmal.'],
+    lines: ['Hier ist der Link, um ein neues Linaje-Passwort zu wählen. Er gilt 30 Minuten und nur einmal.'],
     button: 'Neues Passwort wählen',
     foot: 'Das waren nicht Sie? Dann tun Sie nichts, Ihr Passwort bleibt gleich.',
   },
@@ -43,7 +43,7 @@ const PASSWORD_RESET: Record<MailLocale, Texts> = {
     subject: 'Scegli una nuova password',
     hello: 'Buongiorno,',
     helloName: 'Buongiorno {name},',
-    lines: ['Ecco il link per scegliere una nuova password di Parenthèse. Funziona per 30 minuti, una sola volta.'],
+    lines: ['Ecco il link per scegliere una nuova password di Linaje. Funziona per 30 minuti, una sola volta.'],
     button: 'Scegli una nuova password',
     foot: 'Non sei stato tu? Non fare nulla, la tua password resta la stessa.',
   },
@@ -51,7 +51,7 @@ const PASSWORD_RESET: Record<MailLocale, Texts> = {
     subject: '设置新密码',
     hello: '您好，',
     helloName: '{name}，您好：',
-    lines: ['这是设置 Parenthèse 新密码的链接。30 分钟内有效，只能使用一次。'],
+    lines: ['这是设置 Linaje 新密码的链接。30 分钟内有效，只能使用一次。'],
     button: '设置新密码',
     foot: '不是您本人操作？无需理会，您的密码不会改变。',
   },
@@ -59,35 +59,35 @@ const PASSWORD_RESET: Record<MailLocale, Texts> = {
 
 const PASSWORD_RESET_PROVIDER: Record<MailLocale, Texts> = {
   fr: {
-    subject: 'Votre compte Parenthèse',
+    subject: 'Votre compte Linaje',
     hello: 'Bonjour,',
     helloName: 'Bonjour {name},',
     lines: ["Votre compte n'a pas de mot de passe : il s'ouvre avec « Continuer avec {provider} »."],
     foot: "Ce n'est pas vous ? Ne faites rien.",
   },
   en: {
-    subject: 'Your Parenthèse account',
+    subject: 'Your Linaje account',
     hello: 'Hello,',
     helloName: 'Hello {name},',
     lines: ['Your account has no password: it opens with “Continue with {provider}”.'],
     foot: "Wasn't you? Do nothing.",
   },
   de: {
-    subject: 'Ihr Parenthèse-Konto',
+    subject: 'Ihr Linaje-Konto',
     hello: 'Hallo,',
     helloName: 'Hallo {name},',
     lines: ['Ihr Konto hat kein Passwort: Es öffnet sich mit „Weiter mit {provider}“.'],
     foot: 'Das waren nicht Sie? Dann tun Sie nichts.',
   },
   it: {
-    subject: 'Il tuo account Parenthèse',
+    subject: 'Il tuo account Linaje',
     hello: 'Buongiorno,',
     helloName: 'Buongiorno {name},',
     lines: ['Il tuo account non ha una password: si apre con «Continua con {provider}».'],
     foot: 'Non sei stato tu? Non fare nulla.',
   },
   zh: {
-    subject: '您的 Parenthèse 账户',
+    subject: '您的 Linaje 账户',
     hello: '您好，',
     helloName: '{name}，您好：',
     lines: ['您的账户没有密码：请使用“通过 {provider} 继续”登录。'],
@@ -125,7 +125,7 @@ export function renderMail(template: MailTemplateName, locale: MailLocale, vars:
 <html lang="${locale}">
 <body style="margin:0;padding:32px 16px;background:#fbfaf7;font-family:-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;font-size:16px;line-height:1.55;color:#2a2622">
 <div style="max-width:480px;margin:0 auto;background:#ffffff;border:1px solid #ebe6df;border-radius:16px;padding:32px 28px">
-<p style="margin:0 0 24px;font-family:Georgia,'Times New Roman',serif;font-size:22px">Parenthèse</p>
+<p style="margin:0 0 24px;font-family:Georgia,'Times New Roman',serif;font-size:22px">Linaje</p>
 ${paragraph(hello)}
 ${lines.map(paragraph).join('\n')}
 ${button ? `<p style="margin:24px 0"><a href="${escapeHtml(button.href)}" style="display:inline-block;background:#2a2622;color:#ffffff;text-decoration:none;font-weight:600;padding:12px 22px;border-radius:999px">${escapeHtml(button.label)}</a></p>` : ''}

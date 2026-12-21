@@ -61,11 +61,13 @@ export const publicRoutes: FastifyPluginAsync = async (app) => {
 
     const params = slugParamSchema.safeParse(request.params)
     const tree = params.success ? await findTreeBySlug(params.data.slug) : null
-    if (!tree) return reply.send(html)
-
     const origin = publicOrigin(request)
+    if (!tree) {
+      return reply.send(setMeta(html, 'property', 'og:image', `${origin}/og-image.png`))
+    }
+
     const image = `${origin}/api/arbre/${encodeURIComponent(tree.slug)}/apercu.png?v=${previewKey(tree)}`
-    let page = html.replace(/<title>[^<]*<\/title>/, () => `<title>${escapeAttribute(tree.name)} · Parenthèse</title>`)
+    let page = html.replace(/<title>[^<]*<\/title>/, () => `<title>${escapeAttribute(tree.name)} · Linaje</title>`)
     page = setMeta(page, 'property', 'og:title', tree.name)
     page = setMeta(page, 'property', 'og:url', `${origin}/arbre/${encodeURIComponent(tree.slug)}`)
     page = setMeta(page, 'property', 'og:image', image)

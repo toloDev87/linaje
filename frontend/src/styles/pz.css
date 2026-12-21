@@ -194,10 +194,6 @@ p, li, blockquote, figcaption, dd, .pz-sub, .pz-small, .pz-hint, .pz-error, .pz-
 @media (hover: hover) and (pointer: fine) { .pz-menu-item:hover { background: var(--pz-line-soft); } .pz-menu-item.is-active:hover { background: var(--pz-a100); } }
 
 .pz-mark { display: block; overflow: visible; }
-.pz-mark-par path { fill: var(--pz-ink); stroke: var(--pz-ink); stroke-width: 48.1; stroke-linejoin: round; }
-.pz-mark-c { fill: var(--pz-a500); transform-box: fill-box; transform-origin: center; }
-.pz-mark-p { transition: transform 420ms var(--pz-ease); }
-.pz-mark-s { transform-box: fill-box; transform-origin: center; transition: transform 420ms var(--pz-ease); }
 @keyframes pz-souffle { 0%, 100% { opacity: 1; transform: none; } 50% { opacity: .32; transform: scale(.78); } }
 
 .pz-boot {
@@ -225,7 +221,7 @@ button:disabled:has(.pz-busy.is-busy) { opacity: 1; cursor: progress; }
 @media (prefers-reduced-motion: reduce) {
   .pz-overlay, .pz-modal, .pz-menu { animation: pz-fade 160ms ease both !important; }
   .pz-btn:active:not(:disabled) { transform: none; }
-  .pz-mark-p, .pz-mark-s, .pz-boot .pz-mark { transition-duration: 1ms !important; }
+  .pz-boot .pz-mark { transition-duration: 1ms !important; }
   .pz-busy.is-busy .pz-dots i { animation-name: pz-fade-pulse !important; }
   .pz-busy.is-busy .pz-busy-lbl { filter: none; transform: none; }
 }

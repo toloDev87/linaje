@@ -440,8 +440,8 @@ export async function gedcomContent(prisma: PrismaClient, treeId: string, filesB
   const nowDate = `${now.getDate()} ${MONTHS_ARR[now.getMonth()]} ${now.getFullYear()}`
 
   lines.push('0 HEAD')
-  lines.push('1 SOUR Parenthese')
-  lines.push('2 NAME Parenthèse')
+  lines.push('1 SOUR Linaje')
+  lines.push('2 NAME Linaje')
   lines.push(`1 DATE ${nowDate}`)
   lines.push('1 CHAR UTF-8')
   lines.push('1 GEDC')
@@ -594,7 +594,7 @@ export const gedcomRoutes: FastifyPluginAsync = async (app) => {
     }
 
     // Export réservé à ceux qui gèrent l'arbre (propriétaire et co-gestionnaires) : le fichier sort de
-    // Parenthèse avec les vivants, la famille qui le consulte par le mot de passe de partage ne l'a pas
+    // Linaje avec les vivants, la famille qui le consulte par le mot de passe de partage ne l'a pas
     if (actor.kind !== 'user') {
       return reply.code(403).send({ error: 'forbidden' })
     }
@@ -768,7 +768,7 @@ export const gedcomRoutes: FastifyPluginAsync = async (app) => {
           personsSkipped++
           continue
         }
-        const photoPath = photoPathForPerson(indi, objeByXref, { primaryOnly: software === 'parenthese' })
+        const photoPath = photoPathForPerson(indi, objeByXref, { primaryOnly: software === 'linaje' })
 
         const existing = reusablePersons.get(personKey(personFirstName, personLastName, birthDate, deathDate))?.shift()
         if (existing) {

@@ -59,18 +59,18 @@ describe.skipIf(!TEST_DB)('cas limites du compte provisoire et de l’adresse, v
   describe('session provisoire', () => {
     it('le cookie posé à la création rend la session quand le stockage de la page est vide', async () => {
       const { userId, cookie } = await provisional('safari')
-      expect(cookie).toMatch(/^parenthese_provisoire=/)
+      expect(cookie).toMatch(/^linaje_provisoire=/)
       const resumed = await call('POST', '/auth/provisional/resume', { cookie })
       expect(resumed.status).toBe(200)
       expect(resumed.body.user.id).toBe(userId)
       expect(resumed.body.user.provisional).toBe(true)
-      expect(resumed.cookie).toMatch(/^parenthese_provisoire=/)
+      expect(resumed.cookie).toMatch(/^linaje_provisoire=/)
       expect((await call('GET', '/auth/me', { token: resumed.body.token })).body.user.id).toBe(userId)
     })
 
     it('sans session ni cookie, rien à reprendre', async () => {
       expect((await call('POST', '/auth/provisional/resume')).status).toBe(401)
-      expect((await call('POST', '/auth/provisional/resume', { cookie: 'parenthese_provisoire=abime' })).status).toBe(401)
+      expect((await call('POST', '/auth/provisional/resume', { cookie: 'linaje_provisoire=abime' })).status).toBe(401)
     })
 
     it('chaque visite fait repartir les 30 jours et dit la visite d’avant', async () => {
@@ -90,7 +90,7 @@ describe.skipIf(!TEST_DB)('cas limites du compte provisoire et de l’adresse, v
       const { token, cookie } = await provisional('garde')
       const kept = await call('POST', '/auth/keep', { token, cookie, payload: { email: `garde-${run}@exemple.fr`, password: 'mot-de-passe-solide' } })
       expect(kept.status).toBe(200)
-      expect(kept.cookie).toBe('parenthese_provisoire=')
+      expect(kept.cookie).toBe('linaje_provisoire=')
       expect((await call('POST', '/auth/provisional/resume', { cookie })).status).toBe(401)
     })
 

@@ -1,6 +1,6 @@
 name: Deploy Hostinger
 
-# Déploie Parenthèse sur le VPS quand le workflow « CI » a réussi sur un push sur main, ou à la main.
+# Déploie Linaje sur le VPS quand le workflow « CI » a réussi sur un push sur main, ou à la main.
 # Le travail est fait sur le serveur par deploy/deploy.sh, incrémental et verrouillé : seules les parties
 # modifiées sont reconstruites, et un run sans changement ne reconstruit rien.
 # Le serveur déploie le commit exact que la CI a validé (head_sha du run), jamais la tête de main au
@@ -34,14 +34,14 @@ jobs:
   deploy:
     # Uniquement sur le dépôt d'origine (jamais sur un fork), et après une CI réussie sur un vrai push sur main.
     if: >-
-      github.repository == 'IliesAllali/parenthese' &&
+      github.repository == 'toloDev87/linaje' &&
       (
         github.event_name == 'workflow_dispatch' ||
         (
           github.event.workflow_run.conclusion == 'success' &&
           github.event.workflow_run.event == 'push' &&
           github.event.workflow_run.head_branch == 'main' &&
-          github.event.workflow_run.head_repository.full_name == 'IliesAllali/parenthese'
+          github.event.workflow_run.head_repository.full_name == 'toloDev87/linaje'
         )
       )
     runs-on: ubuntu-latest
@@ -88,9 +88,9 @@ jobs:
           # backend/.env vit sur le serveur, jamais dans GitHub (dépôt public)
           ssh -p "$PORT" -o StrictHostKeyChecking=yes -o ServerAliveInterval=30 "$HOSTINGER_USER@$HOSTINGER_HOST" "FORCE_FULL=$FORCE_FULL DEPLOY_SHA=$DEPLOY_SHA bash -s" <<'EOF'
           set -euo pipefail
-          cd /var/www/parenthese
+          cd /var/www/linaje
           # Sous le même verrou que deploy.sh : récupération du code, puis déploiement
-          flock -w 900 /tmp/parenthese-deploy.lock env PARENTHESE_DEPLOY_LOCKED=1 FORCE_FULL="$FORCE_FULL" DEPLOY_SHA="$DEPLOY_SHA" bash -c '
+          flock -w 900 /tmp/linaje-deploy.lock env LINAJE_DEPLOY_LOCKED=1 FORCE_FULL="$FORCE_FULL" DEPLOY_SHA="$DEPLOY_SHA" bash -c '
             set -euo pipefail
             git fetch -q origin main
             # Le commit validé doit appartenir à main

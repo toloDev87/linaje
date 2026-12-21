@@ -160,7 +160,7 @@ export async function renderLinkPreview(tree: PreviewTree, storageRoot: string):
   const titleTop = Math.round(HEIGHT / 2 - titleH / 2 - 30)
   const titleImage = title.info.height > 330 ? await sharp(title.data).extract({ left: 0, top: 0, width: title.info.width, height: 330 }).png().toBuffer() : title.data
 
-  const logo = await sharp(await readFile(path.join(ASSETS, 'parenthese-logo.svg'))).resize({ height: 30 }).png().toBuffer()
+  const logo = await sharp(await readFile(path.join(ASSETS, 'linaje-logo.svg'))).resize({ height: 30 }).png().toBuffer()
 
   return sharp({ create: { width: WIDTH, height: HEIGHT, channels: 4, background: BG } })
     .composite([

@@ -2,7 +2,7 @@ import { Play } from 'lucide-react'
 import { useVideoThumbnail } from '../hooks/useVideoThumbnail.js'
 import './VideoThumb.css'
 
-// Vignette d'une vidéo YouTube : sa miniature, servie par Parenthèse (le navigateur ne contacte YouTube qu'à la
+// Vignette d'une vidéo YouTube : sa miniature, servie par Linaje (le navigateur ne contacte YouTube qu'à la
 // lecture), le triangle de lecture par-dessus. Sans miniature, ou si elle ne se charge pas : le fond sombre et le
 // triangle seuls, comme avant.
 export default function VideoThumb({ src, className = '', iconSize = 18 }) {

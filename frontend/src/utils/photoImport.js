@@ -147,7 +147,7 @@ export async function prepareImageForUpload(file) {
 }
 
 // Les chemins de l'import, gardés sur l'appareil pour rouvrir l'étape plus tard (rien côté serveur)
-const REFS_KEY = (treeId) => `parenthese_photo_refs:${treeId}`
+const REFS_KEY = (treeId) => `linaje_photo_refs:${treeId}`
 
 export function savePhotoRefs(treeId, refs) {
   if (!treeId) return
@@ -160,7 +160,7 @@ export function savePhotoRefs(treeId, refs) {
 }
 
 // Les autres fichiers cités (actes, photos de famille) : gardés à part, pour rouvrir l'étape plus tard
-const MEDIA_REFS_KEY = (treeId) => `parenthese_media_refs:${treeId}`
+const MEDIA_REFS_KEY = (treeId) => `linaje_media_refs:${treeId}`
 
 export function saveMediaRefs(treeId, refs) {
   if (!treeId) return

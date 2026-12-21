@@ -90,7 +90,7 @@ model User {
   // au bout de 30 jours (lib/provisional-account.ts). Il reçoit un email quand la personne garde son arbre.
   email                         String?               @unique
   firstName                     String?
-  // Vide pour un compte né d'une connexion OIDC : il n'a pas de mot de passe Parenthèse
+  // Vide pour un compte né d'une connexion OIDC : il n'a pas de mot de passe Linaje
   passwordHash                  String?
   lastOpenedTreeId              String?
   lastOpenedAccessMode          String?
@@ -128,7 +128,7 @@ model PasswordResetToken {
   @@map("password_reset_tokens")
 }
 
-// Compte d'un fournisseur OIDC relié à un compte Parenthèse : l'émetteur et le « sub » de l'ID token, jamais l'email,
+// Compte d'un fournisseur OIDC relié à un compte Linaje : l'émetteur et le « sub » de l'ID token, jamais l'email,
 // qui peut changer chez le fournisseur.
 model UserIdentity {
   id        String   @id @default(cuid())
@@ -235,7 +235,7 @@ model TreeMembership {
   @@map("tree_memberships")
 }
 
-// Invitation à co-gérer un arbre (issue #145) : le propriétaire donne une adresse, Parenthèse un lien à transmettre.
+// Invitation à co-gérer un arbre (issue #145) : le propriétaire donne une adresse, Linaje un lien à transmettre.
 // Seule l'empreinte du jeton est gardée ; « Copier le lien » en tire un nouveau. Acceptée, elle donne le rôle admin
 // (co-gestionnaire). Le lien sert une fois, jusqu'à expiresAt.
 model TreeInvitation {

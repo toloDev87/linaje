@@ -95,7 +95,7 @@ export default {
   'Le format de fichier ne correspond pas au type de média choisi.': 'The file format does not match the media type you chose.',
   'Ajoutez le texte de la citation.': 'Add the text of the quote.',
   "L'arbre n'a plus de place pour de nouveaux souvenirs. Son propriétaire peut en supprimer.": 'This tree has no room left for new memories. Its owner can delete some.',
-  "Parenthèse manque de place pour le moment. Réessayez plus tard.": "Parenthèse is short on space right now. Try again later.",
+  "Linaje manque de place pour le moment. Réessayez plus tard.": "Linaje is short on space right now. Try again later.",
   "Un arbre pas encore gardé a peu de place pour les souvenirs. Gardez votre arbre pour en ajouter d’autres.": "A tree you haven't kept yet has little room for memories. Keep your tree to add more.",
   "Nom d'arbre invalide : entre 2 et 120 caractères.": 'Invalid tree name: between 2 and 120 characters.',
   'Mots de passe invalides : entre 8 et 128 caractères.': 'Invalid passwords: between 8 and 128 characters.',
@@ -108,5 +108,5 @@ export default {
   // App.jsx : enregistrement automatique en quittant une fiche
   'Modifications de {name} enregistrées': 'Changes to {name} saved',
   "Ce fichier est trop gros pour être importé d’un coup : au-delà de 20 000 personnes ou de 10 Mo. Exportez une partie de l’arbre depuis votre logiciel, une branche par exemple, puis importez-la.": "This file is too large to import in one go: over 20,000 people or 10 MB. Export part of the tree from your software, a branch for example, then import it.",
-  "Un autre import est en cours sur Parenthèse. Réessayez dans une minute.": "Another import is running on Parenthèse. Try again in a minute.",
+  "Un autre import est en cours sur Linaje. Réessayez dans une minute.": "Another import is running on Linaje. Try again in a minute.",
 }

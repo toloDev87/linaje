@@ -4,7 +4,7 @@
 
 ## Contexte
 
-Un design system peut se piloter depuis un outil de design (variables Figma exportées vers le code) ou depuis le dépôt (tokens dans le code, exportés vers l'outil de design). Parenthèse est en code ouvert : ses contributeurs travaillent sur GitHub, la plupart sans compte Figma, et les agents de code lisent des fichiers, pas des maquettes.
+Un design system peut se piloter depuis un outil de design (variables Figma exportées vers le code) ou depuis le dépôt (tokens dans le code, exportés vers l'outil de design). Linaje est en code ouvert : ses contributeurs travaillent sur GitHub, la plupart sans compte Figma, et les agents de code lisent des fichiers, pas des maquettes.
 
 ## Décision
 

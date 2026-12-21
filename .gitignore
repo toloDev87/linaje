@@ -26,7 +26,7 @@ Thumbs.db
 .claude/*
 !.claude/skills/
 .claude/skills/*
-!.claude/skills/parenthese-ui/
+!.claude/skills/linaje-ui/
 
 # Windows reserved device-file alias accidentally listed by some shells
 NUL

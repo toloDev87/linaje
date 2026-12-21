@@ -96,7 +96,7 @@ async function writeMediaFile(treeId: string, relativePath: string): Promise<str
 }
 
 beforeAll(async () => {
-  storageRoot = await mkdtemp(path.join(tmpdir(), 'parenthese-purge-'))
+  storageRoot = await mkdtemp(path.join(tmpdir(), 'linaje-purge-'))
   applyTestEnv()
 
   const authModule = await import('../src/lib/auth.js')

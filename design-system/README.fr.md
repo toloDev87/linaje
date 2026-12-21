@@ -1,8 +1,8 @@
-# Design system de Parenthèse
+# Design system de Linaje
 
 [English version](README.md)
 
-La direction artistique de Parenthèse (terracotta sur papier chaud, Newsreader et DM Sans) écrite une seule fois, en tokens, et générée dans le CSS que lit l'app. Humains et agents de code lisent la même source.
+La direction artistique de Linaje (terracotta sur papier chaud, Newsreader et DM Sans) écrite une seule fois, en tokens, et générée dans le CSS que lit l'app. Humains et agents de code lisent la même source.
 
 ```
 design-system/
@@ -55,7 +55,7 @@ Quand la marge dépasse le rayon extérieur, l'élément intérieur prend son pr
 
 1. Vérifier qu'un token existant ne fait pas déjà l'affaire. L'[inventaire](inventaire/index.html) montre les valeurs en usage et le token le plus proche de chacune.
 2. Ajouter la valeur brute dans `primitives.tokens.json` si elle est nouvelle, puis le rôle dans `semantic.tokens.json` qui pointe vers elle (`"$value": "{color.terracotta.700}"`), avec une `$description` qui dit quand s'en servir.
-3. Un nouveau token sémantique prend le nom de son chemin : `color.border.strong` devient `--pz-color-border-strong`. Les tokens d'avant ce système gardent leur nom historique par `$extensions["io.parenthese"].var` (voir [decisions/0002](decisions/0002-keep-pz-names.fr.md)).
+3. Un nouveau token sémantique prend le nom de son chemin : `color.border.strong` devient `--pz-color-border-strong`. Les tokens d'avant ce système gardent leur nom historique par `$extensions["io.linaje"].var` (voir [decisions/0002](decisions/0002-keep-pz-names.fr.md)).
 4. Reconstruire, et commiter le JSON avec les `tokens.css` et `tokens.js` générés :
 
 ```bash

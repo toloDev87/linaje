@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest'
 import VideoThumb from './VideoThumb.jsx'
 import LifeTimeline from './LifeTimeline.jsx'
 
-// Miniature d'une vidéo YouTube (live du 22/11) : servie par Parenthèse, le triangle de lecture par-dessus
+// Miniature d'une vidéo YouTube (live du 22/11) : servie par Linaje, le triangle de lecture par-dessus
 const clean = (html) => html.replaceAll('&amp;', '&')
 const thumbUrl = '/api/trees/t1/media/m1/thumbnail?token=abc'
 

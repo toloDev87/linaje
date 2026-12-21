@@ -6,7 +6,7 @@ const MAX_KEPT = 30
 // Au-delà, une proposition jamais relue n'est plus dessinée (le relecteur l'a peut-être oubliée, pas la famille)
 const MAX_AGE_MS = 60 * 24 * 60 * 60 * 1000
 
-const keyOf = (treeId) => `parenthese-propositions-${treeId}`
+const keyOf = (treeId) => `linaje-propositions-${treeId}`
 
 export function readSentProposals(treeId, now = Date.now()) {
   if (!treeId) return []

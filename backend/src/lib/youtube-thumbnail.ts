@@ -3,7 +3,7 @@ import { sniffMimeType } from './media-files.js'
 import { storeMediaThumbnail } from './media-thumbnail.js'
 
 // Miniature d'une vidéo YouTube posée sur une personne. Le serveur la va chercher une fois chez i.ytimg.com et la
-// garde avec les autres fichiers de l'arbre : le navigateur de la famille la reçoit de Parenthèse, et ne contacte
+// garde avec les autres fichiers de l'arbre : le navigateur de la famille la reçoit de Linaje, et ne contacte
 // YouTube qu'au moment où quelqu'un lance la vidéo. Sans accès à Internet, rien n'arrive et la bande de film reste.
 
 const VIDEO_ID_RE = /^[A-Za-z0-9_-]{11}$/

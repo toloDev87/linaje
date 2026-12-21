@@ -12,7 +12,7 @@ const wash = hexOf('color.accent.50')
 
 const sans = '"DM Sans", system-ui, sans-serif'
 
-export const parenthese = (extra = {}) => create({
+export const linaje = (extra = {}) => create({
   base: 'light',
   colorPrimary: accent,
   colorSecondary: accent,

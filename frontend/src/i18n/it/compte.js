@@ -24,7 +24,7 @@ export default {
   "Créer mon compte": 'Crea il mio conto',
   "Se connecter": 'Accedi',
   "En créant un compte, vous acceptez {slot}.": 'Creando un conto, accetti {slot}.',
-  "la façon dont Parenthèse traite vos données": 'il modo in cui Parenthèse tratta i tuoi dati',
+  "la façon dont Linaje traite vos données": 'il modo in cui Linaje tratta i tuoi dati',
   "ou": 'oppure',
   "Pas encore de compte ?": 'Non hai ancora un conto?',
   "Cette instance n'accepte plus de nouveaux comptes. Demandez à la personne qui l'héberge.": 'Questa istanza non accetta più nuovi conti. Rivolgiti alla persona che la ospita.',
@@ -39,7 +39,7 @@ export default {
   "Le fournisseur de connexion ne répond pas. Réessayez dans un moment.": 'Il fornitore di accesso non risponde. Riprova tra poco.',
   "Le fournisseur de connexion": "Il fornitore di accesso",
   "{name} a refusé la connexion. Votre compte n'a peut-être pas accès à cette instance.": "{name} ha rifiutato l'accesso. Forse il tuo account non ha accesso a questa istanza.",
-  "{name} ne reconnaît pas Parenthèse. La personne qui héberge l'instance doit vérifier l'identifiant et le secret du client.": "{name} non riconosce Parenthèse. Chi ospita questa istanza deve controllare l'ID client e il secret.",
+  "{name} ne reconnaît pas Linaje. La personne qui héberge l'instance doit vérifier l'identifiant et le secret du client.": "{name} non riconosce Linaje. Chi ospita questa istanza deve controllare l'ID client e il secret.",
   "La connexion n'a pas abouti. Réessayez.": 'Accesso non riuscito. Riprova.',
   "Vos *arbres*": 'I tuoi *alberi*',
   "Aucun arbre pour le moment.": 'Non hai ancora nessun albero.',
@@ -214,7 +214,7 @@ export default {
 
   'Se connecter aussi avec {name}': 'Accedi anche con {name}',
   'Connexion avec {name} reliée à ce compte.': 'L’accesso con {name} è collegato a questo conto.',
-  'Ce compte du fournisseur est déjà relié à un autre compte Parenthèse.': 'Questo conto del fornitore è già collegato a un altro conto Parenthèse.',
+  'Ce compte du fournisseur est déjà relié à un autre compte Linaje.': 'Questo conto del fornitore è già collegato a un altro conto Linaje.',
   'Le lien pour relier le compte a expiré. Recommencez depuis votre compte.': 'Il link per collegare il conto è scaduto. Ricomincia dal tuo conto.',
 
   "Pour l'envoyer, <em>gardez votre arbre</em>": 'Per inviarlo, <em>conserva il tuo albero</em>',

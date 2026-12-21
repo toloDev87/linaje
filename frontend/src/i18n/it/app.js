@@ -93,7 +93,7 @@ export default {
   'Le format de fichier ne correspond pas au type de média choisi.': 'Il formato del documento non corrisponde al tipo di contenuto selezionato.',
   'Ajoutez le texte de la citation.': 'Aggiungi il testo della citazione.',
   "L'arbre n'a plus de place pour de nouveaux souvenirs. Son propriétaire peut en supprimer.": 'L’albero non ha più spazio per nuovi ricordi. Il proprietario può eliminarne alcuni.',
-  "Parenthèse manque de place pour le moment. Réessayez plus tard.": "Parenthèse ha poco spazio al momento. Riprova più tardi.",
+  "Linaje manque de place pour le moment. Réessayez plus tard.": "Linaje ha poco spazio al momento. Riprova più tardi.",
   "Un arbre pas encore gardé a peu de place pour les souvenirs. Gardez votre arbre pour en ajouter d’autres.": "Un albero non ancora conservato ha poco spazio per i ricordi. Conserva il tuo albero per aggiungerne altri.",
   "Nom d'arbre invalide : entre 2 et 120 caractères.": 'Nome dell’albero non valido: da 2 a 120 caratteri.',
   'Mots de passe invalides : entre 8 et 128 caractères.': 'Password non valide: da 8 a 128 caratteri.',
@@ -106,5 +106,5 @@ export default {
   // App.jsx : enregistrement automatique en quittant une fiche
   'Modifications de {name} enregistrées': 'Modifiche a {name} salvate',
   "Ce fichier est trop gros pour être importé d’un coup : au-delà de 20 000 personnes ou de 10 Mo. Exportez une partie de l’arbre depuis votre logiciel, une branche par exemple, puis importez-la.": 'Questo documento è troppo grande da importare in una sola volta: oltre 20.000 persone o 10 MB. Esporta una parte dell’albero dal tuo software, ad esempio un ramo, poi importala.',
-  "Un autre import est en cours sur Parenthèse. Réessayez dans une minute.": 'È già in corso un’altra importazione su Parenthèse. Riprova tra un minuto.',
+  "Un autre import est en cours sur Linaje. Réessayez dans une minute.": 'È già in corso un’altra importazione su Linaje. Riprova tra un minuto.',
  }

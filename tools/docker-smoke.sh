@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Test de fumée d'une instance Parenthèse, par le port web uniquement, comme un vrai utilisateur.
+# Test de fumée d'une instance Linaje, par le port web uniquement, comme un vrai utilisateur.
 #
 #   bash tools/docker-smoke.sh                        instance sur http://localhost
 #   bash tools/docker-smoke.sh http://localhost:8080  si WEB_PORT=8080

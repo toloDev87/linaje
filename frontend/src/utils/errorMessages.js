@@ -83,7 +83,7 @@ export function getAccountErrorMessage(error, providerName = '') {
   }
 
   if (errorCode === 'photo_heic_unsupported') {
-    return t("Cette photo est au format HEIC, que Parenthèse ne lit pas encore. Envoyez-la en JPEG, ou faites-en une capture d'écran.")
+    return t("Cette photo est au format HEIC, que Linaje ne lit pas encore. Envoyez-la en JPEG, ou faites-en une capture d'écran.")
   }
 
   if (errorCode === 'invalid_avatar_mime_type') {
@@ -111,7 +111,7 @@ export function getAccountErrorMessage(error, providerName = '') {
   }
 
   if (errorCode === 'invalid_annotation_photo_mime_type') {
-    return t('Ce fichier n’est pas une photo que Parenthèse sait afficher (JPEG, PNG, WebP ou GIF).')
+    return t('Ce fichier n’est pas une photo que Linaje sait afficher (JPEG, PNG, WebP ou GIF).')
   }
 
   // Import GEDCOM : fichier au-delà des limites du serveur, ou un autre import en cours sur l'instance
@@ -120,7 +120,7 @@ export function getAccountErrorMessage(error, providerName = '') {
   }
 
   if (errorCode === 'gedcom_import_busy') {
-    return t('Un autre import est en cours sur Parenthèse. Réessayez dans une minute.')
+    return t('Un autre import est en cours sur Linaje. Réessayez dans une minute.')
   }
 
   if (errorCode === 'provisional_quota_exceeded') {
@@ -128,7 +128,7 @@ export function getAccountErrorMessage(error, providerName = '') {
   }
 
   if (errorCode === 'storage_full') {
-    return t('Parenthèse manque de place pour le moment. Réessayez plus tard.')
+    return t('Linaje manque de place pour le moment. Réessayez plus tard.')
   }
 
   if (errorCode === 'storage_quota_exceeded') {
@@ -149,7 +149,7 @@ export function getAccountErrorMessage(error, providerName = '') {
   }
 
   if (errorCode === 'oidc_identity_taken') {
-    return t('Ce compte du fournisseur est déjà relié à un autre compte Parenthèse.')
+    return t('Ce compte du fournisseur est déjà relié à un autre compte Linaje.')
   }
 
   if (errorCode === 'oidc_link_expired') {
@@ -181,7 +181,7 @@ export function getAccountErrorMessage(error, providerName = '') {
   }
 
   if (errorCode === 'oidc_client_rejected') {
-    return t("{name} ne reconnaît pas Parenthèse. La personne qui héberge l'instance doit vérifier l'identifiant et le secret du client.", { name: providerName || t('Le fournisseur de connexion') })
+    return t("{name} ne reconnaît pas Linaje. La personne qui héberge l'instance doit vérifier l'identifiant et le secret du client.", { name: providerName || t('Le fournisseur de connexion') })
   }
 
   if (errorCode === 'oidc_failed' || errorCode === 'invalid_handoff') {

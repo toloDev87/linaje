@@ -58,7 +58,7 @@ const toCss = {
   number: (v) => String(v),
 }
 
-const varName = (token) => token.$extensions?.['io.parenthese']?.var ?? `--pz-${token.path.join('-')}`
+const varName = (token) => token.$extensions?.['io.linaje']?.var ?? `--pz-${token.path.join('-')}`
 
 function themeName(token) {
   const entry = THEME[token.path[0]]

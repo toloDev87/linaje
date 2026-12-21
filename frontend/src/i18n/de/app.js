@@ -87,7 +87,7 @@ export default {
   "Le format de fichier ne correspond pas au type de média choisi.": "Das Dateiformat passt nicht zur gewählten Medienart.",
   "Ajoutez le texte de la citation.": "Füge den Text des Zitats hinzu.",
   "L'arbre n'a plus de place pour de nouveaux souvenirs. Son propriétaire peut en supprimer.": "In diesem Stammbaum ist kein Platz mehr für neue Erinnerungen. Der Eigentümer kann welche löschen.",
-  "Parenthèse manque de place pour le moment. Réessayez plus tard.": "Parenthèse hat gerade zu wenig Speicherplatz. Versuch es später noch einmal.",
+  "Linaje manque de place pour le moment. Réessayez plus tard.": "Linaje hat gerade zu wenig Speicherplatz. Versuch es später noch einmal.",
   "Un arbre pas encore gardé a peu de place pour les souvenirs. Gardez votre arbre pour en ajouter d’autres.": "Ein noch nicht behaltener Stammbaum hat wenig Platz für Erinnerungen. Behalte deinen Stammbaum, um weitere hinzuzufügen.",
   "Nom d'arbre invalide : entre 2 et 120 caractères.": "Ungültiger Name des Stammbaums: 2 bis 120 Zeichen.",
   "Mots de passe invalides : entre 8 et 128 caractères.": "Ungültige Passwörter: 8 bis 128 Zeichen.",
@@ -100,5 +100,5 @@ export default {
   // App.jsx : enregistrement automatique en quittant une fiche
   "Modifications de {name} enregistrées": "Änderungen an {name} gespeichert",
   "Ce fichier est trop gros pour être importé d’un coup : au-delà de 20 000 personnes ou de 10 Mo. Exportez une partie de l’arbre depuis votre logiciel, une branche par exemple, puis importez-la.": "Diese Datei ist zu groß für einen einzigen Import: über 20 000 Personen oder 10 MB. Exportiere einen Teil des Stammbaums aus deinem Programm, zum Beispiel einen Zweig, und importiere ihn dann.",
-  "Un autre import est en cours sur Parenthèse. Réessayez dans une minute.": "Gerade läuft ein anderer Import auf Parenthèse. Versuche es in einer Minute noch einmal.",
+  "Un autre import est en cours sur Linaje. Réessayez dans une minute.": "Gerade läuft ein anderer Import auf Linaje. Versuche es in einer Minute noch einmal.",
 }

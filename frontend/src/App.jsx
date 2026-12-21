@@ -528,7 +528,7 @@ let oidcSignIn = null
 const KEEP_PROMPT_AT = isInAppBrowser() ? 1 : 5
 const KEEP_RETURN_AFTER_MS = 23 * 24 * 60 * 60 * 1000
 const PROVISIONAL_NOTICE_HIDDEN_KEY = 'pz-provisional-notice-hidden'
-const KEEP_ASKED_KEY = 'parenthese_keep_asked'
+const KEEP_ASKED_KEY = 'linaje_keep_asked'
 function hasAskedToKeep(userId) {
   try { return localStorage.getItem(KEEP_ASKED_KEY) === userId } catch { return false }
 }
@@ -536,7 +536,7 @@ function markAskedToKeep(userId) {
   try { localStorage.setItem(KEEP_ASKED_KEY, userId) } catch { /* stockage refusé : la feuille reviendra */ }
 }
 // Raison de la feuille gardée le temps de l'aller-retour chez le fournisseur, lue une seule fois
-const KEEP_REASON_KEY = 'parenthese_keep_reason'
+const KEEP_REASON_KEY = 'linaje_keep_reason'
 function rememberPendingKeepReason(reason) {
   try { sessionStorage.setItem(KEEP_REASON_KEY, reason) } catch { /* sans stockage, l'envoi ne reprend pas tout seul */ }
 }

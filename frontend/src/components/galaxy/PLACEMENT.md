@@ -92,7 +92,7 @@ Une fois les blocs posés, quatre retouches rapprochent chaque enfant de ses par
 
 Une capture d'écran montre une partie de la vue, sans noms lisibles ni coordonnées. Pour regarder un placement entier, ou le faire lire à un assistant, on l'exporte puis on le dessine avec le banc.
 
-1. **Exporter depuis l'app.** Sur la vue voulue, `Alt+Maj+P` télécharge `placement-<id du centre>.json` : ce que l'écran a calculé (personnes de la vue, sentiers compris, nœuds, fils). Depuis la console : `window.parenthesePlacement()`. Le fichier contient les noms de la famille : il reste sur la machine.
+1. **Exporter depuis l'app.** Sur la vue voulue, `Alt+Maj+P` télécharge `placement-<id du centre>.json` : ce que l'écran a calculé (personnes de la vue, sentiers compris, nœuds, fils). Depuis la console : `window.linajePlacement()`. Le fichier contient les noms de la famille : il reste sur la machine.
 2. **Le dessiner.** Dans `tools/layout-bench` : `node --import ./register.mjs voir.mjs <placement.json>`. Dans `out/`, on obtient :
    - `voir-<nom>.png` : la vue entière ;
    - des tranches de 1 600 px quand la vue est plus large ;

@@ -7,7 +7,7 @@ import type { FastifyInstance, FastifyReply, FastifyRequest } from 'fastify'
 // répond au second essai avec la réponse du premier, sans rien recréer. Deux essais simultanés : le second attend
 // le premier.
 //
-// En mémoire, sur une seule instance de l'API (le cas de Parenthèse et de l'auto-hébergement) : un redémarrage
+// En mémoire, sur une seule instance de l'API (le cas de Linaje et de l'auto-hébergement) : un redémarrage
 // oublie les clés, ce qui ne recrée de doublon que si un essai tombe pile pendant le redémarrage.
 
 // Les créations faites par la famille : propositions, souvenirs, photos posées sur l'arbre, moments. Et les mots et

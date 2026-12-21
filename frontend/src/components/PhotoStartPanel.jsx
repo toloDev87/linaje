@@ -191,18 +191,18 @@ export default function PhotoStartPanel({
   const foundTotal = (found?.matches.length || 0) + foundMedia.length
   const intro = () => {
     if (zipMode) {
-      return t('Votre zip contient le fichier .ged et les photos ou actes qu’il cite. Parenthèse les a retrouvés, il ne reste qu’à les ajouter. Les portraits vont sur chaque fiche, le reste rejoint les souvenirs.')
+      return t('Votre zip contient le fichier .ged et les photos ou actes qu’il cite. Linaje les a retrouvés, il ne reste qu’à les ajouter. Les portraits vont sur chaque fiche, le reste rejoint les souvenirs.')
     }
     if (remaining.length > 0 && remainingMedia.length > 0) {
       const others = plural(remainingMedia.length, '1 autre fichier, un acte ou une photo de famille', '{n} autres fichiers, actes ou photos de famille')
       return remaining.length === 1
-        ? t('Votre logiciel associait une photo à 1 personne, et citait {others}. Choisissez le dossier où il les range, Parenthèse place le portrait et ajoute le reste aux souvenirs.', { others })
-        : t('Votre logiciel associait une photo à {n} personnes, et citait {others}. Choisissez le dossier où il les range, Parenthèse place les portraits et ajoute le reste aux souvenirs.', { n: remaining.length, others })
+        ? t('Votre logiciel associait une photo à 1 personne, et citait {others}. Choisissez le dossier où il les range, Linaje place le portrait et ajoute le reste aux souvenirs.', { others })
+        : t('Votre logiciel associait une photo à {n} personnes, et citait {others}. Choisissez le dossier où il les range, Linaje place les portraits et ajoute le reste aux souvenirs.', { n: remaining.length, others })
     }
     if (remainingMedia.length > 0) {
-      return plural(remainingMedia.length, 'Votre logiciel citait 1 fichier, un acte ou une photo de famille. Choisissez le dossier où il le range, Parenthèse l’ajoute aux souvenirs.', 'Votre logiciel citait {n} fichiers, actes ou photos de famille. Choisissez le dossier où il les range, Parenthèse les ajoute aux souvenirs de chaque personne.')
+      return plural(remainingMedia.length, 'Votre logiciel citait 1 fichier, un acte ou une photo de famille. Choisissez le dossier où il le range, Linaje l’ajoute aux souvenirs.', 'Votre logiciel citait {n} fichiers, actes ou photos de famille. Choisissez le dossier où il les range, Linaje les ajoute aux souvenirs de chaque personne.')
     }
-    return plural(remaining.length, 'Votre logiciel associait une photo à 1 personne. Choisissez le dossier où il la range, Parenthèse place le portrait.', 'Votre logiciel associait une photo à {n} personnes. Choisissez le dossier où il les range, Parenthèse place chaque portrait.')
+    return plural(remaining.length, 'Votre logiciel associait une photo à 1 personne. Choisissez le dossier où il la range, Linaje place le portrait.', 'Votre logiciel associait une photo à {n} personnes. Choisissez le dossier où il les range, Linaje place chaque portrait.')
   }
   const foundSummary = () => {
     if (foundMedia.length === 0) return plural(found.matches.length, '1 photo retrouvée sur {k}.', '{n} photos retrouvées sur {k}.', { k: remaining.length })

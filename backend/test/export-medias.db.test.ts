@@ -66,7 +66,7 @@ describe.skipIf(!TEST_DB)('export avec les médias (vraie base)', () => {
   let photo: Buffer
 
   beforeAll(async () => {
-    storage = await mkdtemp(path.join(os.tmpdir(), 'parenthese-export-'))
+    storage = await mkdtemp(path.join(os.tmpdir(), 'linaje-export-'))
     process.env.NODE_ENV = 'test'
     process.env.DATABASE_URL = TEST_DB
     process.env.JWT_SECRET = 'test-secret-with-sufficient-length'
@@ -132,7 +132,7 @@ describe.skipIf(!TEST_DB)('export avec les médias (vraie base)', () => {
     const copyId = await newTree(owner.token, 'Copie Martin')
     const imported = await call('POST', `/trees/${copyId}/import/gedcom`, owner.token, { content: gedcom })
     expect(imported.status).toBe(200)
-    expect(imported.body.software).toBe('parenthese')
+    expect(imported.body.software).toBe('linaje')
     expect(imported.body.photoRefs.map((ref: { file: string }) => ref.file)).toEqual(['medias/Anne Martin/Portrait.jpg'])
     expect(imported.body.mediaRefs.map((ref: { file: string }) => ref.file).sort()).toEqual(paths.filter((p) => p.startsWith('medias/') && !p.endsWith('Portrait.jpg')).sort())
     expect(imported.body.mediaRefs.find((ref: { file: string }) => ref.file.includes('Noël'))).toMatchObject({ caption: 'Noël 1962 / chez Mamie', source: 'Album de Jean' })

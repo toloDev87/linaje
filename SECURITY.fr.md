@@ -21,6 +21,6 @@ Sur parenthese.io, testez uniquement avec votre propre compte et vos propres arb
 
 ## Délai de réponse
 
-Parenthèse est maintenu par une seule personne. Vous recevrez un accusé de réception dès que possible, en général sous une semaine. Les failles graves passent avant tout le reste. Une fois le correctif publié, la faille peut être décrite publiquement, en laissant aux auto-hébergeurs le temps de mettre à jour.
+Linaje est maintenu par une seule personne. Vous recevrez un accusé de réception dès que possible, en général sous une semaine. Les failles graves passent avant tout le reste. Une fois le correctif publié, la faille peut être décrite publiquement, en laissant aux auto-hébergeurs le temps de mettre à jour.
 
 Seule la dernière version de la branche `main` reçoit des correctifs.

@@ -273,7 +273,7 @@ export default {
   "1 souvenir sélectionné": "1 Erinnerung ausgewählt",
   "{n} souvenirs sélectionnés": "{n} Erinnerungen ausgewählt",
   "Photo : 5 Mo · Vidéo : 20 Mo": "Foto: 5 MB · Video: 20 MB",
-  "Vos médias seront copiés dans Parenthèse.": "Deine Medien werden in Parenthèse kopiert.",
+  "Vos médias seront copiés dans Linaje.": "Deine Medien werden in Linaje kopiert.",
   "Choisir ce souvenir": "Diese Erinnerung wählen",
   "Fichier trop volumineux (photo : 5 Mo, vidéo : 20 Mo).": "Datei zu groß (Foto: 5 MB, Video: 20 MB).",
   "Média introuvable dans Immich.": "Medium in Immich nicht gefunden.",

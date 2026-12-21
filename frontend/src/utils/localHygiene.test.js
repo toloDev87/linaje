@@ -14,7 +14,7 @@ function memoryStorage(initial) {
 }
 
 const KEPT = {
-  parenthese_contributor_name: 'Camille',
+  linaje_contributor_name: 'Camille',
   'pz-locale': 'en',
   family_welcome_seen_t1: '1',
   tree_access_token_t1: 'share-token',

@@ -1,7 +1,7 @@
 import PzBusy from '../components/PzBusy.jsx'
 
 /**
- * The button of Parenthèse: a pill, as tall as a field so they line up. One primary button per window.
+ * The button of Linaje: a pill, as tall as a field so they line up. One primary button per window.
  *
  * @param {object} props
  * @param {'primary' | 'secondary' | 'soft' | 'accent' | 'ghost' | 'danger' | 'danger-ghost'} [props.variant='primary'] What the button weighs: primary for the one action of a window, secondary or ghost beside it, danger for what cannot be undone.

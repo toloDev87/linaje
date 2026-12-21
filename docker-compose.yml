@@ -1,33 +1,33 @@
-# Parenthèse auto-hébergé : base PostgreSQL, API, front servi par nginx.
+# Linaje auto-hébergé : base PostgreSQL, API, front servi par nginx.
 # Configuration dans le fichier .env à la racine (copiez .env.example).
 #   docker compose up -d          démarrer
 #   docker compose logs -f api    suivre l'API
 #   docker compose down           arrêter (les volumes db-data et media sont conservés)
 #   bash tools/docker-smoke.sh    vérifier l'installation
-# Les images de l'API et du front sont publiées sur ghcr.io (version choisie par PARENTHESE_VERSION,
+# Les images de l'API et du front sont publiées sur ghcr.io (version choisie par LINAJE_VERSION,
 # `latest` par défaut) : ce fichier et le .env suffisent, sans le code. Si l'image est introuvable,
 # compose la construit depuis les sources (dépôt cloné) ; `--build` force cette construction.
 
-name: parenthese
+name: linaje
 
 services:
   db:
     image: postgres:16-alpine
     restart: unless-stopped
     environment:
-      POSTGRES_USER: ${POSTGRES_USER:-parenthese}
+      POSTGRES_USER: ${POSTGRES_USER:-linaje}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Renseignez POSTGRES_PASSWORD dans .env}
-      POSTGRES_DB: ${POSTGRES_DB:-parenthese}
+      POSTGRES_DB: ${POSTGRES_DB:-linaje}
     volumes:
       - db-data:/var/lib/postgresql/data
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-parenthese} -d ${POSTGRES_DB:-parenthese}"]
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-linaje} -d ${POSTGRES_DB:-linaje}"]
       interval: 5s
       timeout: 5s
       retries: 12
 
   api:
-    image: ghcr.io/iliesallali/parenthese-api:${PARENTHESE_VERSION:-latest}
+    image: ghcr.io/tolodev87/linaje-api:${LINAJE_VERSION:-latest}
     build: ./backend
     restart: unless-stopped
     depends_on:
@@ -39,7 +39,7 @@ services:
     environment:
       NODE_ENV: production
       PORT: "4000"
-      DATABASE_URL: postgresql://${POSTGRES_USER:-parenthese}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB:-parenthese}
+      DATABASE_URL: postgresql://${POSTGRES_USER:-linaje}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB:-linaje}
       MEDIA_STORAGE_PATH: /app/storage/media
     volumes:
       - media:/app/storage/media
@@ -55,7 +55,7 @@ services:
       start_period: 120s
 
   web:
-    image: ghcr.io/iliesallali/parenthese-web:${PARENTHESE_VERSION:-latest}
+    image: ghcr.io/tolodev87/linaje-web:${LINAJE_VERSION:-latest}
     build:
       context: .
       dockerfile: Dockerfile.web

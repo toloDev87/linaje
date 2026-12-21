@@ -8,7 +8,7 @@ Les 30 variables `--pz-*` servaient plus de 1 200 fois dans le front à l'arriv�
 
 ## Décision
 
-Chaque variable existante garde exactement son nom et sa valeur. Les tokens sémantiques sont nommés d'après leur rôle dans le JSON (`color.text.default`), et le nom CSS historique leur est attaché par `"$extensions": { "io.parenthese": { "var": "--pz-ink" } }`.
+Chaque variable existante garde exactement son nom et sa valeur. Les tokens sémantiques sont nommés d'après leur rôle dans le JSON (`color.text.default`), et le nom CSS historique leur est attaché par `"$extensions": { "io.linaje": { "var": "--pz-ink" } }`.
 
 Un token ajouté désormais n'a pas cette extension : son nom CSS est son chemin, `color.border.strong` donne `--pz-color-border-strong`.
 

@@ -1,10 +1,10 @@
-# Parenthèse
+# Linaje
 
-[![CI](https://github.com/IliesAllali/parenthese/actions/workflows/ci.yml/badge.svg)](https://github.com/IliesAllali/parenthese/actions/workflows/ci.yml)
+[![CI](https://github.com/toloDev87/linaje/actions/workflows/ci.yml/badge.svg)](https://github.com/toloDev87/linaje/actions/workflows/ci.yml)
 
 A family tree you explore like a map, with the photos, videos and voices of each person. Share it with one link and a password: relatives look around without an account and add what they know.
 
-Website: [parenthese.io/en](https://parenthese.io/en/) · Demo, no account needed: [app.parenthese.io](https://app.parenthese.io/?demo&lang=en) · [Version française](README.fr.md)
+**Linaje** is a fork of [Parenthèse](https://github.com/IliesAllali/parenthese) by Ilies Allali, adapted for Spanish-speaking families (Spanish interface, Spanish surnames). The original project's site and demo are at [parenthese.io/en](https://parenthese.io/en/) and [app.parenthese.io](https://app.parenthese.io/?demo&lang=en). · [Version française](README.fr.md)
 
 ![The demo tree, with Jean Dupont's profile open and his photos](docs/demo-tree.png)
 
@@ -33,17 +33,17 @@ Website: [parenthese.io/en](https://parenthese.io/en/) · Demo, no account neede
 Requirement: Docker with the Compose plugin (`docker compose version` must answer).
 
 ```bash
-git clone https://github.com/IliesAllali/parenthese.git
-cd parenthese
+git clone https://github.com/toloDev87/linaje.git
+cd linaje
 cp .env.example .env
 ```
 
-You can also skip the clone. The API and front-end images are published on GitHub's registry (`ghcr.io/iliesallali/parenthese-api` and `ghcr.io/iliesallali/parenthese-web`, for amd64 and arm64), so two files are enough:
+You can also skip the clone. The API and front-end images are published on GitHub's registry (`ghcr.io/tolodev87/linaje-api` and `ghcr.io/tolodev87/linaje-web`, for amd64 and arm64), so two files are enough:
 
 ```bash
-mkdir parenthese && cd parenthese
-curl -fsSLO https://raw.githubusercontent.com/IliesAllali/parenthese/main/docker-compose.yml
-curl -fsSL https://raw.githubusercontent.com/IliesAllali/parenthese/main/.env.example -o .env
+mkdir linaje && cd linaje
+curl -fsSLO https://raw.githubusercontent.com/toloDev87/linaje/main/docker-compose.yml
+curl -fsSL https://raw.githubusercontent.com/toloDev87/linaje/main/.env.example -o .env
 ```
 
 Open `.env` and fill in the two empty values:
@@ -87,11 +87,11 @@ Only the first name, last name and birth year leave the server, and the panel sa
 
 *Used with Pocket ID on a real setup (#153).*
 
-Parenthèse can hand sign-in to an OpenID Connect provider you already run (Authentik, Authelia, Keycloak, Pocket ID, Zitadel…), so your family reuses one account and its two-factor settings. Create an OIDC application (confidential client, authorization code flow) whose redirect URI is the public address of Parenthèse followed by `/auth/oidc/callback`, then set in `.env`:
+Linaje can hand sign-in to an OpenID Connect provider you already run (Authentik, Authelia, Keycloak, Pocket ID, Zitadel…), so your family reuses one account and its two-factor settings. Create an OIDC application (confidential client, authorization code flow) whose redirect URI is the public address of Linaje followed by `/auth/oidc/callback`, then set in `.env`:
 
 ```bash
-OIDC_ISSUER=https://auth.your-domain.com/application/o/parenthese/   # exactly as the provider announces it
-OIDC_CLIENT_ID=parenthese
+OIDC_ISSUER=https://auth.your-domain.com/application/o/linaje/   # exactly as the provider announces it
+OIDC_CLIENT_ID=linaje
 OIDC_CLIENT_SECRET=...                                               # empty for a public client (PKCE only)
 OIDC_REDIRECT_URI=https://tree.your-domain.com/auth/oidc/callback
 OIDC_PROVIDER_NAME=Authentik                                         # shown on the button
@@ -99,9 +99,9 @@ OIDC_PROVIDER_NAME=Authentik                                         # shown on 
 
 The `api` container talks to the provider itself, to read its configuration and exchange the sign-in code. If your Docker network is marked `internal`, give `api` a network that can reach the provider, not just `web`.
 
-The sign-in screen then shows "Sign in with Authentik". On a first sign-in, Parenthèse links the provider account to the Parenthèse account with the same email, or creates one when `ALLOW_REGISTRATION` allows it. With registration closed, the provider only signs in people who already have an account (the first account of an empty instance is still accepted). Emails are only trusted when the provider marks them verified (`email_verified`); `OIDC_REQUIRE_VERIFIED_EMAIL=false` lifts that check, for a provider that doesn't send the claim and where nobody picks their own address. Once linked, an account stays tied to the provider's user id, not to the email.
+The sign-in screen then shows "Sign in with Authentik". On a first sign-in, Linaje links the provider account to the Linaje account with the same email, or creates one when `ALLOW_REGISTRATION` allows it. With registration closed, the provider only signs in people who already have an account (the first account of an empty instance is still accepted). Emails are only trusted when the provider marks them verified (`email_verified`); `OIDC_REQUIRE_VERIFIED_EMAIL=false` lifts that check, for a provider that doesn't send the claim and where nobody picks their own address. Once linked, an account stays tied to the provider's user id, not to the email.
 
-`PASSWORD_LOGIN=false` removes Parenthèse passwords altogether: sign-in goes through the provider only (the API refuses to start without `OIDC_ISSUER`). Accounts created through the provider have no password; to delete one, its owner types their email instead. Accounts that already have a password are not linked to the provider by email: before switching, each owner opens their account and clicks « Se connecter aussi avec … » ("Also sign in with …"), then signs in with the provider once. `OIDC_SCOPES` (default `openid email profile`) and `OIDC_APP_URL` (where the app opens after sign-in, by default the origin of `OIDC_REDIRECT_URI`) rarely need changing.
+`PASSWORD_LOGIN=false` removes Linaje passwords altogether: sign-in goes through the provider only (the API refuses to start without `OIDC_ISSUER`). Accounts created through the provider have no password; to delete one, its owner types their email instead. Accounts that already have a password are not linked to the provider by email: before switching, each owner opens their account and clicks « Se connecter aussi avec … » ("Also sign in with …"), then signs in with the provider once. `OIDC_SCOPES` (default `openid email profile`) and `OIDC_APP_URL` (where the app opens after sign-in, by default the origin of `OIDC_REDIRECT_URI`) rarely need changing.
 
 A self-hosted instance sends no analytics. Usage tracking on parenthese.io only turns on when a PostHog key is provided at build time, which this setup does not do.
 
@@ -121,33 +121,33 @@ To check that an installation works end to end, run `bash tools/docker-smoke.sh 
 
 ### Single container (Unraid, NAS)
 
-For systems that install one container per app, `ghcr.io/iliesallali/parenthese-aio` runs the database, the API and the front end together:
+For systems that install one container per app, `ghcr.io/tolodev87/linaje-aio` runs the database, the API and the front end together:
 
 ```bash
-docker run -d --name parenthese --restart unless-stopped -p 8080:80 -v /path/to/appdata/parenthese:/data ghcr.io/iliesallali/parenthese-aio
+docker run -d --name linaje --restart unless-stopped -p 8080:80 -v /path/to/appdata/linaje:/data ghcr.io/tolodev87/linaje-aio
 ```
 
-There is nothing to fill in. On first start the container creates the database, its password and the session key in `/data`, and reuses them afterwards. Photos and videos go to `/data/media`. To close account creation, add `-e ALLOW_REGISTRATION=false` (on Unraid, set "Allow registration" to `false`). Back up the whole `/data` folder with the container stopped, or dump the database while it runs with `docker exec parenthese runuser -u postgres -- pg_dump parenthese > parenthese.sql`. The database is PostgreSQL 15 here, the compose setup uses 16.
+There is nothing to fill in. On first start the container creates the database, its password and the session key in `/data`, and reuses them afterwards. Photos and videos go to `/data/media`. To close account creation, add `-e ALLOW_REGISTRATION=false` (on Unraid, set "Allow registration" to `false`). Back up the whole `/data` folder with the container stopped, or dump the database while it runs with `docker exec linaje runuser -u postgres -- pg_dump linaje > linaje.sql`. The database is PostgreSQL 15 here, the compose setup uses 16.
 
 ### Where the data lives
 
 Two Docker volumes, kept across restarts and updates:
 
-- `parenthese_db-data`: the PostgreSQL database (people, links, accounts, contributions).
-- `parenthese_media`: the uploaded files (photos, videos, audio, documents).
+- `linaje_db-data`: the PostgreSQL database (people, links, accounts, contributions).
+- `linaje_media`: the uploaded files (photos, videos, audio, documents).
 
 ### Backups
 
 With Docker, a backup takes two commands, run from the repository folder:
 
 ```bash
-docker compose exec -T db pg_dump -U parenthese -Fc parenthese > parenthese-db-$(date +%F).dump
-docker run --rm -v parenthese_media:/data -v "$PWD":/backup alpine tar -czf /backup/parenthese-media-$(date +%F).tar.gz -C /data .
+docker compose exec -T db pg_dump -U linaje -Fc linaje > linaje-db-$(date +%F).dump
+docker run --rm -v linaje_media:/data -v "$PWD":/backup alpine tar -czf /backup/linaje-media-$(date +%F).tar.gz -C /data .
 ```
 
 The first command saves the database. It holds the people, their links, the accounts and the contributions, plus the record of which photo, video or recording belongs to whom. The second saves the files themselves. You need both. Restore only the database and the memories point to files that are gone. Restore only the archive and you get a folder of files with no names attached. The exports in the tree settings are not a backup either. They move the tree to another genealogy program, with its media if you take the zip, and leave the accounts, the contributions and the annotations behind.
 
-Adjust `-U parenthese` and the database name if you changed `POSTGRES_USER` or `POSTGRES_DB`. To restore the database, run `docker compose exec -T db pg_restore -U parenthese -d parenthese --clean --if-exists < parenthese-db-YYYY-MM-DD.dump`, then extract the media archive into the volume with the same `docker run` command, using `tar -xzf` instead of `-czf`.
+Adjust `-U linaje` and the database name if you changed `POSTGRES_USER` or `POSTGRES_DB`. To restore the database, run `docker compose exec -T db pg_restore -U linaje -d linaje --clean --if-exists < linaje-db-YYYY-MM-DD.dump`, then extract the media archive into the volume with the same `docker run` command, using `tar -xzf` instead of `-czf`.
 
 The `deploy/backup.sh` script does the same (PostgreSQL dump, media archive, checksums, rotation, optional S3 upload) for an installation without Docker. It reads `backend/.env` and needs `pg_dump` on the machine. It is configured through the `BACKUP_ROOT`, `BACKUP_RETENTION_DAYS` and `BACKUP_S3_BUCKET` variables.
 
@@ -157,7 +157,7 @@ The `deploy/backup.sh` script does the same (PostgreSQL dump, media archive, che
 docker compose pull && docker compose up -d
 ```
 
-`latest` follows the main branch. To stay on a version, set `PARENTHESE_VERSION` in `.env` (for example `1.0`). From a clone, `git pull && docker compose up -d --build` builds from the source instead.
+`latest` follows the main branch. To stay on a version, set `LINAJE_VERSION` in `.env` (for example `1.0`). From a clone, `git pull && docker compose up -d --build` builds from the source instead.
 
 Database migrations apply on their own when the API starts, and a migration cannot be undone. Run the two backup commands above before each update. The all-in-one image does it by itself: before applying a migration, it copies the database to `/data/backups` and keeps the last five copies.
 
@@ -178,12 +178,12 @@ npm --prefix backend run dev
 On any system with Docker, a throwaway database replaces `db:bootstrap`:
 
 ```bash
-docker run -d --name parenthese-dev-db -p 5432:5432 -e POSTGRES_USER=postgres -e POSTGRES_PASSWORD=postgres -e POSTGRES_DB=genealogy postgres:16
+docker run -d --name linaje-dev-db -p 5432:5432 -e POSTGRES_USER=postgres -e POSTGRES_PASSWORD=postgres -e POSTGRES_DB=genealogy postgres:16
 npm --prefix backend run prisma:deploy
 npm --prefix backend run dev
 ```
 
-Before `prisma:deploy`, `backend/.env` must exist (a copy of `backend/.env.example`) with `DATABASE_URL="postgresql://postgres:postgres@localhost:5432/genealogy"`, matching those credentials. `docker stop parenthese-dev-db` stops the database, `docker start parenthese-dev-db` restarts it with its data.
+Before `prisma:deploy`, `backend/.env` must exist (a copy of `backend/.env.example`) with `DATABASE_URL="postgresql://postgres:postgres@localhost:5432/genealogy"`, matching those credentials. `docker stop linaje-dev-db` stops the database, `docker start linaje-dev-db` restarts it with its data.
 
 The API listens on [http://localhost:4000](http://localhost:4000) and answers `{ "ok": true }` on `/health`.
 
@@ -233,6 +233,6 @@ The code is published under [PolyForm Noncommercial 1.0.0](LICENSE). In plain wo
 
 - You can read the code, change it and self-host it for non-commercial use, for your family or a nonprofit for example.
 - You cannot build a paid service from this code.
-- The Parenthèse name and logo remain the property of Ilies Allali.
+- The Parenthèse name and logo remain the property of Ilies Allali; the Linaje name and logo belong to this fork.
 
 The license text is what counts.

@@ -1,11 +1,11 @@
 import { addons } from 'storybook/manager-api'
-import { parenthese } from './theme.js'
+import { linaje } from './theme.js'
 
 addons.setConfig({
-  theme: parenthese({
-    brandTitle: 'Parenthèse design system',
-    brandImage: './brand/parenthese-logo.svg',
-    brandUrl: 'https://github.com/IliesAllali/parenthese',
+  theme: linaje({
+    brandTitle: 'Linaje design system',
+    brandImage: './brand/linaje-logo.svg',
+    brandUrl: 'https://github.com/toloDev87/linaje',
     brandTarget: '_blank',
   }),
   sidebar: { showRoots: true },
@@ -13,5 +13,5 @@ addons.setConfig({
 
 const title = document.querySelector('title')
 if (title) new MutationObserver(() => {
-  if (document.title.endsWith('Storybook')) document.title = document.title.replace(/Storybook$/, 'Parenthèse')
+  if (document.title.endsWith('Storybook')) document.title = document.title.replace(/Storybook$/, 'Linaje')
 }).observe(title, { childList: true })

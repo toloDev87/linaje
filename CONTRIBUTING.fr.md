@@ -1,8 +1,8 @@
-# Contribuer à Parenthèse
+# Contribuer à Linaje
 
 [English version](CONTRIBUTING.md)
 
-Parenthèse est maintenu par une seule personne. Les retours sont les bienvenus, et quelques repères font gagner du temps à tout le monde.
+Linaje est maintenu par une seule personne. Les retours sont les bienvenus, et quelques repères font gagner du temps à tout le monde.
 
 ## Avant d'écrire du code
 
@@ -42,7 +42,7 @@ Si vous touchez à Docker ou à nginx, lancez `docker compose up -d --build` pui
 
 ## Licence des contributions
 
-Parenthèse est publié sous [PolyForm Noncommercial 1.0.0](LICENSE) et le reste.
+Linaje est publié sous [PolyForm Noncommercial 1.0.0](LICENSE) et le reste.
 
 En ouvrant une pull request, vous
 

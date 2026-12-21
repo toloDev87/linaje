@@ -1,4 +1,4 @@
-import logoUrl from '../assets/parenthese-logo.svg?url'
+import logoUrl from '../assets/linaje-logo.svg?url'
 import './AccountScreens.css'
 import LanguageSwitch from './navbar/LanguageSwitch'
 import { t } from '../i18n/index.js'
@@ -6,7 +6,7 @@ import { t } from '../i18n/index.js'
 const EntryChoice = ({ onFamilyLink, onLogin, onRegister }) => (
   <div className="entry-choice pz-screen">
     <div className="pz-screen-inner">
-      <img src={logoUrl} alt="Parenthèse" className="pz-screen-logo" />
+      <img src={logoUrl} alt="Linaje" className="pz-screen-logo" />
 
       <h1 className="pz-title entry-choice-title">{t('Que voulez-vous faire ?')}</h1>
 

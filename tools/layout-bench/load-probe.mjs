@@ -39,7 +39,7 @@ function topFunctions(profile, n) {
 
 async function once() {
   const port = 9333 + Math.floor(Math.random() * 400)
-  const profileDir = mkdtempSync(path.join(tmpdir(), 'parenthese-load-'))
+  const profileDir = mkdtempSync(path.join(tmpdir(), 'linaje-load-'))
   const browser = spawn(BRAVE, ['--headless=new', `--remote-debugging-port=${port}`, `--user-data-dir=${profileDir}`, `--window-size=${W},${H}`,
     '--no-first-run', '--disable-extensions', '--disable-features=Translate,BraveRewards,BraveAds', 'about:blank'], { stdio: 'ignore' })
   try {

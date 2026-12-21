@@ -279,7 +279,7 @@ beforeAll(async () => {
   // L'instance de l'arbre fait partie de la liste autorisée par l'opérateur.
   process.env.IMMICH_ALLOWED_API_URLS = 'http://immich.test,Partage=http://immich.test/immich'
 
-  storageRoot = await mkdtemp(path.join(os.tmpdir(), 'parenthese-immich-'))
+  storageRoot = await mkdtemp(path.join(os.tmpdir(), 'linaje-immich-'))
   process.env.MEDIA_STORAGE_PATH = storageRoot
   // Quota serré pour le tester : le disque est mesuré en vrai (taille du dossier de l'arbre).
   process.env.MEDIA_QUOTA_PER_TREE_MB = '1'

@@ -241,9 +241,9 @@ jobs:
       # Un second front qui joint l'API par le nom de son conteneur (API_UPSTREAM), comme sur Umbrel.
       - name: Front avec une autre adresse d'API
         run: |
-          WEB_IMAGE="$(docker compose config --images | grep parenthese-web)"
+          WEB_IMAGE="$(docker compose config --images | grep linaje-web)"
           API_CONTAINER="$(docker compose ps -q api | xargs docker inspect -f '{{.Name}}' | tr -d /)"
-          docker run -d --name web-upstream --network parenthese_default -p 8081:80 \
+          docker run -d --name web-upstream --network linaje_default -p 8081:80 \
             -e API_UPSTREAM="$API_CONTAINER:4000" "$WEB_IMAGE"
           sleep 3
           docker exec web-upstream grep -q "http://$API_CONTAINER:4000" /etc/nginx/conf.d/default.conf
@@ -274,10 +274,10 @@ jobs:
           persist-credentials: false
 
       - name: Construction
-        run: DOCKER_BUILDKIT=1 docker build -f Dockerfile.aio -t parenthese-aio:test .
+        run: DOCKER_BUILDKIT=1 docker build -f Dockerfile.aio -t linaje-aio:test .
 
       - name: Démarrage, sans aucune variable
-        run: docker run -d --name aio -p 8080:80 -v aio-data:/data parenthese-aio:test
+        run: docker run -d --name aio -p 8080:80 -v aio-data:/data linaje-aio:test
 
       - name: Test de fumée par le port web
         run: bash tools/docker-smoke.sh http://localhost:8080
@@ -291,7 +291,7 @@ jobs:
           docker logs aio 2>&1 | grep -c "première installation" | grep -qx 1
           # Base à jour au redémarrage : pas de sauvegarde avant migration, mais pg_dump marche dans l'image
           [ -z "$(docker exec aio ls -A /data/backups 2>/dev/null)" ]
-          [ "$(docker exec aio runuser -u postgres -- pg_dump -Fc parenthese | wc -c)" -gt 1000 ]
+          [ "$(docker exec aio runuser -u postgres -- pg_dump -Fc linaje | wc -c)" -gt 1000 ]
 
       - name: Journaux en cas d'échec
         if: failure()

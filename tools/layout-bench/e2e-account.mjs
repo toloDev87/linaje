@@ -55,7 +55,7 @@ class CDP {
 
 async function launchBrowser(label) {
   const port = 9400 + Math.floor(Math.random() * 300)
-  const profileDir = mkdtempSync(path.join(tmpdir(), `parenthese-e2e-${label}-`))
+  const profileDir = mkdtempSync(path.join(tmpdir(), `linaje-e2e-${label}-`))
   const proc = spawn(BRAVE, ['--headless=new', `--remote-debugging-port=${port}`, `--user-data-dir=${profileDir}`, '--window-size=1400,900', '--no-first-run', '--disable-extensions', '--disable-features=Translate,BraveRewards,BraveAds', 'about:blank'], { stdio: 'ignore' })
   let version
   for (let i = 0; i < 100 && !version; i++) { try { const r = await fetch(`http://127.0.0.1:${port}/json/version`); if (r.ok) version = await r.json() } catch {} ; if (!version) await sleep(200) }

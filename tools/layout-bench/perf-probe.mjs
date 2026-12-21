@@ -14,7 +14,7 @@ const BRAVE = process.env.BRAVE_PATH || 'C:\\Program Files\\BraveSoftware\\Brave
 const PORT = 9333 + Math.floor(Math.random() * 200) // port distinct par run (instance headless précédente parfois encore vivante)
 if (!PASSWORD) { console.error("TREE_PASSWORD manquant"); process.exit(1) }
 
-const profileDir = mkdtempSync(path.join(tmpdir(), 'parenthese-perf-'))
+const profileDir = mkdtempSync(path.join(tmpdir(), 'linaje-perf-'))
 const browser = spawn(BRAVE, [
   '--headless=new', `--remote-debugging-port=${PORT}`, `--user-data-dir=${profileDir}`,
   '--window-size=1600,900', `--force-device-scale-factor=${DPR}`, '--no-first-run', '--disable-extensions',

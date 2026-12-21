@@ -70,7 +70,7 @@ beforeAll(async () => {
   process.env.JWT_TREE_ACCESS_EXPIRES_IN = '24h'
   process.env.CORS_ORIGIN = 'http://localhost:5173'
 
-  storageRoot = await mkdtemp(path.join(os.tmpdir(), 'parenthese-crop-'))
+  storageRoot = await mkdtemp(path.join(os.tmpdir(), 'linaje-crop-'))
   process.env.MEDIA_STORAGE_PATH = storageRoot
 
   const module = await import('../src/app.js')

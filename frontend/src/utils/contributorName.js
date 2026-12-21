@@ -1,5 +1,5 @@
 // Prénom de la personne qui contribue, retenu sur cet appareil pour ne pas le redemander.
-const STORAGE_KEY = 'parenthese_contributor_name'
+const STORAGE_KEY = 'linaje_contributor_name'
 
 export function readContributorName() {
   try {

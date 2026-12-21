@@ -1,6 +1,6 @@
 // Reçoit un placement exporté par l'app ouverte en local et l'écrit dans out/.
 // Usage : node recevoir.mjs [port=5878], puis dans la page :
-//   fetch('http://localhost:5878', { method: 'POST', body: JSON.stringify(window.parenthesePlacement()) })
+//   fetch('http://localhost:5878', { method: 'POST', body: JSON.stringify(window.linajePlacement()) })
 import { createServer } from 'node:http'
 import { mkdirSync, writeFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'

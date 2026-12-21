@@ -11,10 +11,10 @@ DATA_DIR=/data
 PGDATA="$DATA_DIR/postgres"
 MEDIA_DIR="$DATA_DIR/media"
 SECRETS_DIR="$DATA_DIR/secrets"
-DB_NAME=parenthese
-DB_USER=parenthese
+DB_NAME=linaje
+DB_USER=linaje
 
-log() { echo "[parenthese] $*" >&2; }
+log() { echo "[linaje] $*" >&2; }
 
 mkdir -p "$MEDIA_DIR" "$SECRETS_DIR" /run/postgresql
 chmod 700 "$SECRETS_DIR"
@@ -83,7 +83,7 @@ cd /app
 if [ "$FIRST_START" = 0 ] && ! runuser -u node -- env PATH="$PATH" prisma migrate status >/dev/null 2>&1; then
   mkdir -p "$DATA_DIR/backups"
   chmod 700 "$DATA_DIR/backups"
-  dump="$DATA_DIR/backups/parenthese-avant-migration-$(date -u +%Y%m%dT%H%M%SZ).dump"
+  dump="$DATA_DIR/backups/linaje-avant-migration-$(date -u +%Y%m%dT%H%M%SZ).dump"
   log "migration en attente : sauvegarde de la base dans $dump"
   if ! (umask 077 && runuser -u postgres -- pg_dump -Fc "$DB_NAME" > "$dump"); then
     rm -f "$dump"
@@ -91,7 +91,7 @@ if [ "$FIRST_START" = 0 ] && ! runuser -u node -- env PATH="$PATH" prisma migrat
     stop_all
     exit 1
   fi
-  ls -1t "$DATA_DIR"/backups/parenthese-avant-migration-*.dump | tail -n +6 | xargs -r rm -f
+  ls -1t "$DATA_DIR"/backups/linaje-avant-migration-*.dump | tail -n +6 | xargs -r rm -f
 fi
 
 log "migrations"

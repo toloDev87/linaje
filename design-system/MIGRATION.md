@@ -2,7 +2,7 @@
 
 [Version française](MIGRATION.fr.md)
 
-In December 2026 the CSS and the canvas of Parenthèse moved from values written by hand to the tokens of the design system. This page says how each value was replaced, what is left and why.
+In December 2026 the CSS and the canvas of Linaje moved from values written by hand to the tokens of the design system. This page says how each value was replaced, what is left and why.
 
 ## How a value was replaced
 

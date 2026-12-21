@@ -2,7 +2,7 @@
 // Usage : TREE_PASSWORD='...' node fetch-fixture.mjs <slug> [nomFixture]
 import { writeFileSync } from 'node:fs'
 
-const BASE = process.env.PARENTHESE_BASE || 'https://app.parenthese.io'
+const BASE = process.env.LINAJE_BASE || 'https://app.parenthese.io'
 const [slug, fixtureName = 'famille'] = process.argv.slice(2)
 const PASSWORD = process.env.TREE_PASSWORD
 if (!slug || !PASSWORD) { console.error("Usage : TREE_PASSWORD='...' node fetch-fixture.mjs <slug> [nomFixture]"); process.exit(1) }

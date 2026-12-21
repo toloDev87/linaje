@@ -28,7 +28,7 @@ function shell({ file, title, question, body }) {
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Parenthèse · ${esc(title)}</title>
+<title>Linaje · ${esc(title)}</title>
 <link rel="stylesheet" href="../../frontend/src/assets/fonts/fonts.css">
 <style>
 :root { --bg:#fbfaf7; --surface:#fff; --ink:#2a2622; --ink2:#4f4841; --muted:#6b645d; --faint:#9a948d; --line:#ebe6df; --soft:#f2eee8;

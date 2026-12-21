@@ -1,6 +1,6 @@
 # Déploiement de parenthese.io
 
-Ce document concerne l'instance hébergée par Ilies Allali. Pour installer Parenthèse chez vous, suivez plutôt la section « Auto-héberger » du [README](../README.fr.md) (Docker).
+Ce document concerne l'instance hébergée par Ilies Allali. Pour installer Linaje chez vous, suivez plutôt la section « Auto-héberger » du [README](../README.fr.md) (Docker).
 
 ## Principe
 
@@ -17,11 +17,11 @@ Chaque push sur `main` lance d'abord la CI (`.github/workflows/ci.yml`). Si elle
 ## Ce qui vit sur le serveur, hors du dépôt
 
 - `backend/.env` : configuration de production de l'API (voir `backend/.env.production.example`)
-- `/etc/parenthese/build.env` : variables de build du front (`VITE_POSTHOG_KEY`, `VITE_POSTHOG_HOST`)
-- `/etc/cron.d/parenthese-backup` : sauvegarde nocturne par `deploy/backup.sh`
+- `/etc/linaje/build.env` : variables de build du front (`VITE_POSTHOG_KEY`, `VITE_POSTHOG_HOST`)
+- `/etc/cron.d/linaje-backup` : sauvegarde nocturne par `deploy/backup.sh`
 - `/etc/genealogy/backup.env` (facultatif) : rétention et envoi S3 des sauvegardes
-- `/usr/local/sbin/parenthese-ssh-deploy` : copie de `deploy/ssh-deploy.sh`, commande forcée de la clé de déploiement (voir plus bas)
-- le compte `parenthese-build`, créé par `deploy/deploy.sh` au premier passage : `npm ci` et les builds tournent sous lui, jamais en root, et il possède seul `node_modules`, `backend/dist`, `backend/src/generated` et `frontend/dist`. Les migrations tournent sous `parenthese`, le compte de l'API.
+- `/usr/local/sbin/linaje-ssh-deploy` : copie de `deploy/ssh-deploy.sh`, commande forcée de la clé de déploiement (voir plus bas)
+- le compte `linaje-build`, créé par `deploy/deploy.sh` au premier passage : `npm ci` et les builds tournent sous lui, jamais en root, et il possède seul `node_modules`, `backend/dist`, `backend/src/generated` et `frontend/dist`. Les migrations tournent sous `linaje`, le compte de l'API.
 
 ## Prérequis du serveur
 
@@ -36,13 +36,13 @@ Node 20, `pm2` en global, PostgreSQL joignable par `DATABASE_URL`, nginx configu
 La clé de GitHub ne doit pouvoir que déployer un commit de `main`, jamais lancer une autre commande sur le serveur. On la lie à `deploy/ssh-deploy.sh`, copié hors du dépôt parce que le déploiement réécrit le dépôt :
 
 ```
-install -m 755 -o root -g root /var/www/parenthese/deploy/ssh-deploy.sh /usr/local/sbin/parenthese-ssh-deploy
+install -m 755 -o root -g root /var/www/linaje/deploy/ssh-deploy.sh /usr/local/sbin/linaje-ssh-deploy
 ```
 
-Puis, dans `authorized_keys`, devant la ligne de la clé `github-actions-parenthese-public` :
+Puis, dans `authorized_keys`, devant la ligne de la clé `github-actions-linaje-public` :
 
 ```
-command="/usr/local/sbin/parenthese-ssh-deploy",no-port-forwarding,no-agent-forwarding,no-X11-forwarding,no-pty ssh-ed25519 AAAA… github-actions-parenthese-public
+command="/usr/local/sbin/linaje-ssh-deploy",no-port-forwarding,no-agent-forwarding,no-X11-forwarding,no-pty ssh-ed25519 AAAA… github-actions-linaje-public
 ```
 
 Le workflow n'a pas à changer. Après une mise à jour de `deploy/ssh-deploy.sh`, refaire l'`install`.

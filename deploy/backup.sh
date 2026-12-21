@@ -1,7 +1,7 @@
 #!/bin/bash
-# Parenthèse : sauvegarde de la base et des médias.
+# Linaje : sauvegarde de la base et des médias.
 #
-# Lancé chaque nuit par cron sur le VPS (/etc/cron.d/parenthese-backup), sans dépendre d'une connexion SSH depuis GitHub.
+# Lancé chaque nuit par cron sur le VPS (/etc/cron.d/linaje-backup), sans dépendre d'une connexion SSH depuis GitHub.
 # La base est sauvegardée à chaque passage. L'archive des médias n'est refaite que si les médias ont
 # changé (sinon une archive identique par jour), et seules les
 # BACKUP_MEDIA_KEEP dernières archives sont gardées.
@@ -58,7 +58,7 @@ mkdir -p "$DB_DIR" "$MEDIA_DIR" "$META_DIR"
 DB_BACKUP_FILE="$DB_DIR/genealogy-db-$TIMESTAMP.dump"
 CHECKSUM_FILE="$META_DIR/genealogy-$TIMESTAMP.sha256"
 
-echo "[$(date -u +%FT%TZ)] Sauvegarde Parenthèse"
+echo "[$(date -u +%FT%TZ)] Sauvegarde Linaje"
 
 echo "[1/5] Backup PostgreSQL..."
 pg_dump "$DATABASE_URL" --format=custom --file "$DB_BACKUP_FILE"

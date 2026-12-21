@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import logoUrl from '../assets/parenthese-logo.svg?url'
+import logoUrl from '../assets/linaje-logo.svg?url'
 import './AccountScreens.css'
 import PzBusy from './PzBusy.jsx'
 import ProviderButton from './ProviderButton.jsx'
@@ -33,7 +33,7 @@ export const InvitationDoors = ({ invitation, providerErrorMessage = '', onOidcL
       {invitation.oidc && invitation.passwordLogin && <div className="pz-divider">{t('ou')}</div>}
       {invitation.passwordLogin && (
         <>
-          <button type="button" className={`pz-btn pz-btn--block ${invitation.oidc ? 'pz-btn--secondary' : 'pz-btn--primary'}`} onClick={() => choose('login')}>{t('J’ai déjà un compte Parenthèse')}</button>
+          <button type="button" className={`pz-btn pz-btn--block ${invitation.oidc ? 'pz-btn--secondary' : 'pz-btn--primary'}`} onClick={() => choose('login')}>{t('J’ai déjà un compte Linaje')}</button>
           <button type="button" className="pz-btn pz-btn--ghost pz-btn--block" onClick={() => choose('register')}>{t('Créer mon compte')}</button>
         </>
       )}
@@ -105,7 +105,7 @@ const InvitationScreen = ({
           <h1 className="pz-title">{t('Invitation')}</h1>
           <p className="pz-sub">{GONE[preview.error] || GONE.invitation_invalid}</p>
         </div>
-        <button type="button" className="pz-btn pz-btn--primary pz-btn--block" onClick={onOpenApp}>{t('Ouvrir Parenthèse')}</button>
+        <button type="button" className="pz-btn pz-btn--primary pz-btn--block" onClick={onOpenApp}>{t('Ouvrir Linaje')}</button>
       </>
     )
   } else {
@@ -184,7 +184,7 @@ const InvitationScreen = ({
   return (
     <div className="pz-screen invitation-screen">
       <div className="pz-screen-inner">
-        <img src={logoUrl} alt="Parenthèse" className="pz-screen-logo" />
+        <img src={logoUrl} alt="Linaje" className="pz-screen-logo" />
         <div className="pz-card pz-screen-card pz-auth">{body}</div>
       </div>
     </div>

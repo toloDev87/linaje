@@ -103,7 +103,7 @@ function KeepTreeSheet({
           {richText(
             t('En créant un compte, vous acceptez {slot}.'),
             <a href={PRIVACY_URL} target="_blank" rel="noopener noreferrer">
-              {t('la façon dont Parenthèse traite vos données')}
+              {t('la façon dont Linaje traite vos données')}
             </a>,
           )}
         </p>

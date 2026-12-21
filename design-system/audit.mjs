@@ -302,7 +302,7 @@ export function audit() {
 function summaryText(r) {
   const s = r.summary
   const lines = [
-    `Parenthèse design system audit, ${r.date}${r.commit ? ` (${r.commit})` : ''}`,
+    `Linaje design system audit, ${r.date}${r.commit ? ` (${r.commit})` : ''}`,
     `Scope: ${r.scope}`,
     `Files scanned: ${s.files}, of which ${s.cssFiles} CSS files (${s.cssLines} lines)`,
     `--pz-* tokens: ${s.tokens}, used ${s.tokenUses} times`,

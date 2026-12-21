@@ -4,7 +4,7 @@
 
 ## Texte
 
-L'inventaire comptait 26 tailles de texte. Parenthèse est lue par des généalogistes souvent âgés : l'échelle est celle de Tailwind, connue des contributeurs et des agents de code, avec le texte courant à 16 px : 12 · 14 · 16 · 18 · 20 · 24 · 30 · 36 (`xs` à `4xl`), en rem pour suivre la taille que le lecteur a choisie dans son navigateur.
+L'inventaire comptait 26 tailles de texte. Linaje est lue par des généalogistes souvent âgés : l'échelle est celle de Tailwind, connue des contributeurs et des agents de code, avec le texte courant à 16 px : 12 · 14 · 16 · 18 · 20 · 24 · 30 · 36 (`xs` à `4xl`), en rem pour suivre la taille que le lecteur a choisie dans son navigateur.
 
 Les styles utilisent un rôle, jamais un pas :
 

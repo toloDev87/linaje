@@ -21,6 +21,6 @@ On parenthese.io, test only with your own account and your own trees. Do not acc
 
 ## Response time
 
-Parenthèse is maintained by one person. You will get an acknowledgment as soon as possible, usually within a week. Serious vulnerabilities come before everything else. Once the fix is published, the vulnerability can be described publicly, leaving self-hosters time to update.
+Linaje is maintained by one person. You will get an acknowledgment as soon as possible, usually within a week. Serious vulnerabilities come before everything else. Once the fix is published, the vulnerability can be described publicly, leaving self-hosters time to update.
 
 Only the latest version of the `main` branch receives fixes.

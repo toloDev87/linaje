@@ -4,7 +4,7 @@
 
 ## Type
 
-The inventory counted 26 text sizes. Parenthèse is read by genealogists who are often older, so the scale is Tailwind's, known to contributors and to coding agents, with running text at 16 px: 12 · 14 · 16 · 18 · 20 · 24 · 30 · 36 (`xs` to `4xl`), in rem so the text follows the size the reader set in their browser.
+The inventory counted 26 text sizes. Linaje is read by genealogists who are often older, so the scale is Tailwind's, known to contributors and to coding agents, with running text at 16 px: 12 · 14 · 16 · 18 · 20 · 24 · 30 · 36 (`xs` to `4xl`), in rem so the text follows the size the reader set in their browser.
 
 Styles use a role, never a step:
 

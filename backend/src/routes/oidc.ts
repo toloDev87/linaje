@@ -26,8 +26,8 @@ import type { OidcClaimJwtPayload } from '../types/auth.js'
 // fragment (#oidc=…, jamais envoyé à un serveur ni écrit dans un journal) ; l'app l'échange une seule fois contre
 // une session sur /auth/oidc/exchange. Le cookie lie le retour au navigateur qui a commencé la connexion.
 
-const PENDING_COOKIE = 'parenthese_oidc'
-const LINK_COOKIE = 'parenthese_oidc_link'
+const PENDING_COOKIE = 'linaje_oidc'
+const LINK_COOKIE = 'linaje_oidc_link'
 const PENDING_MAX_AGE_S = 10 * 60
 const HANDOFF_TTL_S = 60
 const CLAIM_TTL_S = 10 * 60

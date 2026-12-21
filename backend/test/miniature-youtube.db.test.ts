@@ -99,7 +99,7 @@ describe.skipIf(!TEST_DB)('miniature d’une vidéo YouTube, vraie base', () => 
   const thumbnail = (mediaId: string, token?: string) => call('GET', `/trees/${treeId}/media/${mediaId}/thumbnail`, token)
   const stored = async (mediaId: string) => app.prisma.mediaItem.findUnique({ where: { id: mediaId }, select: { thumbPath: true } })
 
-  it("une vidéo ajoutée reçoit sa miniature, servie par Parenthèse et annoncée dans le graphe", async () => {
+  it("une vidéo ajoutée reçoit sa miniature, servie par Linaje et annoncée dans le graphe", async () => {
     const added = await addVideo(owner.token)
     expect(added.status).toBe(201)
     const mediaId = added.body.media.id as string

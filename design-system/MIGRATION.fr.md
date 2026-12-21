@@ -2,7 +2,7 @@
 
 [English version](MIGRATION.md)
 
-En décembre 2026, le CSS et le canevas de Parenthèse sont passés des valeurs écrites à la main aux tokens du design system. Cette page dit comment chaque valeur a été remplacée, ce qui reste et pourquoi.
+En décembre 2026, le CSS et le canevas de Linaje sont passés des valeurs écrites à la main aux tokens du design system. Cette page dit comment chaque valeur a été remplacée, ce qui reste et pourquoi.
 
 ## Comment une valeur a été remplacée
 

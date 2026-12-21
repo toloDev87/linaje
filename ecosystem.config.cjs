@@ -1,9 +1,9 @@
-const runAs = process.env.PARENTHESE_API_USER
+const runAs = process.env.LINAJE_API_USER
 
 module.exports = {
   apps: [
     {
-      name: 'parenthese-api',
+      name: 'linaje-api',
       cwd: './backend',
       script: 'dist/server.js',
       node_args: '--enable-source-maps',

@@ -96,7 +96,7 @@ const envSchema = z.object({
   // Un compte n'est créé ou relié par son email que si le fournisseur le dit vérifié (email_verified). À false
   // seulement pour un fournisseur qui ne l'envoie pas et où personne ne choisit lui-même son adresse.
   OIDC_REQUIRE_VERIFIED_EMAIL: z.string().default('true').transform(parseBooleanFlag('OIDC_REQUIRE_VERIFIED_EMAIL')),
-  // À false, plus de mot de passe Parenthèse : connexion par le fournisseur OIDC seulement
+  // À false, plus de mot de passe Linaje : connexion par le fournisseur OIDC seulement
   PASSWORD_LOGIN: z.string().default('true').transform(parseBooleanFlag('PASSWORD_LOGIN')),
   // Sources publiques que le panneau « Chercher quelqu'un » interroge depuis le serveur, séparées par des
   // virgules : deces (décès en France depuis 1970, INSEE par matchID), wikitree. Vide : aucun nom ne quitte

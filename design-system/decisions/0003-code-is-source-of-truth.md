@@ -4,7 +4,7 @@
 
 ## Context
 
-A design system can be led from a design tool (Figma variables exported to code) or from the repository (tokens in the code, exported to the design tool). Parenthèse is open source: its contributors work on GitHub, most of them without a Figma seat, and coding agents read files, not design files.
+A design system can be led from a design tool (Figma variables exported to code) or from the repository (tokens in the code, exported to the design tool). Linaje is open source: its contributors work on GitHub, most of them without a Figma seat, and coding agents read files, not design files.
 
 ## Decision
 

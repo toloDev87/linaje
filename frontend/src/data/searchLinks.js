@@ -1,7 +1,7 @@
 import { t } from '../i18n/index.js'
 
 // Liens utiles du panneau « Chercher quelqu'un » : des sites sans recherche qu'on peut interroger d'ici.
-// Le navigateur ouvre le site, rien ne passe par le serveur de Parenthèse. Quand le site le permet, l'adresse
+// Le navigateur ouvre le site, rien ne passe par le serveur de Linaje. Quand le site le permet, l'adresse
 // porte déjà le nom cherché. Ajouter un lien : un objet de plus, avec son pays et une phrase qui dit ce qu'on
 // y trouve.
 

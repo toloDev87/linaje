@@ -1,9 +1,9 @@
 ---
-name: parenthese-ui
-description: Build or change a screen of Parenthèse with its design system. Use when writing JSX or CSS in frontend/src, adding a window, a form, a panel or a card, or reviewing UI code for hard-coded values.
+name: linaje-ui
+description: Build or change a screen of Linaje with its design system. Use when writing JSX or CSS in frontend/src, adding a window, a form, a panel or a card, or reviewing UI code for hard-coded values.
 ---
 
-# Building a Parenthèse screen
+# Building a Linaje screen
 
 1. **Ask the Storybook first.** With `npm --prefix frontend run storybook` running, call the MCP server at `http://localhost:6006/mcp`: `docs-list`, then `docs-show` for each component you need. Use the props and stories it returns; don't guess an API.
 2. **Compose from `frontend/src/ui/`.** Dialog for a window (a sheet on a phone), Field for every input with its label and error, RadioGroup for one choice among a few, Button for actions (primary last, ghost to cancel), Card for surfaces, Badge for short labels and states (success, warning, danger tones), Tabs for sections, Portrait for a person.

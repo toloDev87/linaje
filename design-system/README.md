@@ -1,8 +1,8 @@
-# Parenthèse design system
+# Linaje design system
 
 [Version française](README.fr.md)
 
-The art direction of Parenthèse (terracotta on warm paper, Newsreader and DM Sans) written down once, as design tokens, and generated into the CSS the app reads. People and coding agents read the same source.
+The art direction of Linaje (terracotta on warm paper, Newsreader and DM Sans) written down once, as design tokens, and generated into the CSS the app reads. People and coding agents read the same source.
 
 ```
 design-system/
@@ -55,7 +55,7 @@ When the padding is larger than the outer radius, the inner element takes its ow
 
 1. Check that an existing token doesn't already do the job. The [inventory](inventaire/index.html) shows the values in use and the closest token for each.
 2. Add the raw value to `primitives.tokens.json` if it's new, then the role in `semantic.tokens.json` pointing to it (`"$value": "{color.terracotta.700}"`), with a `$description` that says when to use it.
-3. A new semantic token is named after its path: `color.border.strong` becomes `--pz-color-border-strong`. The tokens that existed before this system keep their historic names through `$extensions["io.parenthese"].var` (see [decisions/0002](decisions/0002-keep-pz-names.md)).
+3. A new semantic token is named after its path: `color.border.strong` becomes `--pz-color-border-strong`. The tokens that existed before this system keep their historic names through `$extensions["io.linaje"].var` (see [decisions/0002](decisions/0002-keep-pz-names.md)).
 4. Build, and commit the JSON together with the generated `tokens.css` and `tokens.js`:
 
 ```bash

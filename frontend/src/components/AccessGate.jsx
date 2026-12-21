@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import logoUrl from '../assets/parenthese-logo.svg?url'
+import logoUrl from '../assets/linaje-logo.svg?url'
 import './AccountScreens.css'
 import PzBusy from './PzBusy.jsx'
 import LanguageSwitch from './navbar/LanguageSwitch'
@@ -48,7 +48,7 @@ const AccessGate = ({
   return (
     <div className="access-gate pz-screen">
       <div className="pz-screen-inner">
-        <img src={logoUrl} alt="Parenthèse" className="pz-screen-logo" />
+        <img src={logoUrl} alt="Linaje" className="pz-screen-logo" />
 
         <form className="pz-card pz-screen-card" onSubmit={handleSubmit}>
           <div className="pz-auth-head">

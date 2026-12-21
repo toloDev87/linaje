@@ -1,4 +1,4 @@
-import logoUrl from '../assets/Parenthese logo.svg?url'
+import logoUrl from '../assets/linaje-icon.svg?url'
 import { initialOf } from './initial.js'
 import { cropViewport } from './portraitCrop.js'
 import { treeImageSrc } from './treeVisual.js'

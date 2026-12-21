@@ -20,7 +20,7 @@ export function isProvisional(user: { email: string | null }): boolean {
   return user.email === null
 }
 
-export const PROVISIONAL_COOKIE = 'parenthese_provisoire'
+export const PROVISIONAL_COOKIE = 'linaje_provisoire'
 export const PROVISIONAL_MAX_AGE_S = PROVISIONAL_DAYS * 24 * 60 * 60
 
 // La dernière visite, ou la création pour un compte qui n'est pas revenu depuis

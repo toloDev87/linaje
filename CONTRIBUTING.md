@@ -1,8 +1,8 @@
-# Contributing to Parenthèse
+# Contributing to Linaje
 
 [Version française](CONTRIBUTING.fr.md)
 
-Parenthèse is maintained by one person. Feedback is welcome, and a few pointers save everyone time. You can write in English or in French.
+Linaje is maintained by one person. Feedback is welcome, and a few pointers save everyone time. You can write in English or in French.
 
 ## Before writing code
 
@@ -42,7 +42,7 @@ If you touch Docker or nginx, run `docker compose up -d --build` then `bash tool
 
 ## License of contributions
 
-Parenthèse is published under [PolyForm Noncommercial 1.0.0](LICENSE), and stays under it.
+Linaje is published under [PolyForm Noncommercial 1.0.0](LICENSE), and stays under it.
 
 By opening a pull request, you:
 

@@ -1,9 +1,9 @@
 # syntax=docker/dockerfile:1
-# Parenthèse en un seul conteneur : PostgreSQL, API et front servi par nginx. Contexte de build : la racine du dépôt.
+# Linaje en un seul conteneur : PostgreSQL, API et front servi par nginx. Contexte de build : la racine du dépôt.
 # Pour les systèmes qui installent une application par conteneur (Unraid, NAS). docker-compose.yml reste
 # l'installation de référence, avec un conteneur par service.
 #
-#   docker run -d --name parenthese -p 8080:80 -v parenthese-data:/data ghcr.io/iliesallali/parenthese-aio
+#   docker run -d --name linaje -p 8080:80 -v linaje-data:/data ghcr.io/tolodev87/linaje-aio
 #
 # Tout ce qui doit survivre à une mise à jour vit dans /data : base (postgres/), photos et vidéos (media/),
 # secrets générés au premier démarrage (secrets/). Voir deploy/aio/entrypoint.sh.
@@ -80,8 +80,8 @@ RUN sed -i 's|http://api:4000|http://127.0.0.1:4000|g' /etc/nginx/conf.d/default
   && ! grep -q 'api:4000' /etc/nginx/conf.d/default.conf
 COPY --from=web-build /app/dist /usr/share/nginx/html
 
-COPY deploy/aio/entrypoint.sh /usr/local/bin/parenthese-aio
-RUN chmod 755 /usr/local/bin/parenthese-aio
+COPY deploy/aio/entrypoint.sh /usr/local/bin/linaje-aio
+RUN chmod 755 /usr/local/bin/linaje-aio
 
 ENV NODE_ENV=production \
     CHECKPOINT_DISABLE=1 \
@@ -93,4 +93,4 @@ EXPOSE 80
 HEALTHCHECK --interval=15s --timeout=5s --start-period=60s --retries=5 \
   CMD node -e "fetch('http://127.0.0.1/health').then((r) => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))"
 
-ENTRYPOINT ["tini", "--", "/usr/local/bin/parenthese-aio"]
+ENTRYPOINT ["tini", "--", "/usr/local/bin/linaje-aio"]

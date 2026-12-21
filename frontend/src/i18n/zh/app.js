@@ -96,7 +96,7 @@ export default {
   'Le format de fichier ne correspond pas au type de média choisi.': '文件格式与所选媒体类型不匹配。',
   'Ajoutez le texte de la citation.': '请添加引文文字。',
   "L'arbre n'a plus de place pour de nouveaux souvenirs. Son propriétaire peut en supprimer.": '这棵家谱树已经没有空间放新回忆了。它的所有者可以删除一些。',
-  "Parenthèse manque de place pour le moment. Réessayez plus tard.": "Parenthèse 目前空间不足，请稍后再试。",
+  "Linaje manque de place pour le moment. Réessayez plus tard.": "Linaje 目前空间不足，请稍后再试。",
   "Un arbre pas encore gardé a peu de place pour les souvenirs. Gardez votre arbre pour en ajouter d’autres.": "尚未保留的家谱树存放回忆的空间有限。保留你的家谱树即可添加更多。",
   "Nom d'arbre invalide : entre 2 et 120 caractères.": '家谱树名无效：必须为2到120个字符。',
   'Mots de passe invalides : entre 8 et 128 caractères.': '密码无效：必须为8到128个字符。',
@@ -109,6 +109,6 @@ export default {
   // App.jsx : enregistrement automatique en quittant une fiche
   'Modifications de {name} enregistrées': '已保存{name}的修改',
   "Ce fichier est trop gros pour être importé d’un coup : au-delà de 20 000 personnes ou de 10 Mo. Exportez une partie de l’arbre depuis votre logiciel, une branche par exemple, puis importez-la.": "这个文件太大，无法一次性导入：人物超过2万个或文件超过10 MB。请从你的软件中导出树的一部分，例如一个分支，然后再导入。",
-  "Un autre import est en cours sur Parenthèse. Réessayez dans une minute.": "Parenthèse正在进行另一次导入。请一分钟后重试。",
+  "Un autre import est en cours sur Linaje. Réessayez dans une minute.": "Linaje正在进行另一次导入。请一分钟后重试。",
 }
 

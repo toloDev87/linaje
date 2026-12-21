@@ -22,7 +22,7 @@ function resolve(value) {
   return value
 }
 
-const varName = (token) => token.extensions?.['io.parenthese']?.var ?? `--pz-${token.path.join('-')}`
+const varName = (token) => token.extensions?.['io.linaje']?.var ?? `--pz-${token.path.join('-')}`
 
 const toCss = (value) => {
   if (value && typeof value === 'object' && 'unit' in value) return `${value.value}${value.unit}`

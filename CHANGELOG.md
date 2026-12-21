@@ -2,6 +2,13 @@
 
 Notable changes to Parenthèse. Dates are in YYYY-MM-DD format.
 
+## Unreleased
+
+### Linaje
+
+- The project is renamed Linaje: new icon (a pixel-art tree) and wordmark, favicon, loading mark, Storybook, GEDCOM `1 SOUR Linaje`, cookies (`linaje_*`), localStorage keys and `LINAJE_*` environment variables. The Parenthèse name, logo, licence notice and the parenthese.io domain stay untouched.
+- The generic `og:image` is now written by the server with the instance's own origin, so a self-hosted instance no longer points at app.parenthese.io.
+
 ## 1.8.0 (2026-12-01)
 
 ### Getting started

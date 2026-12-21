@@ -435,7 +435,7 @@ const Galaxy = ({ onPersonSelect, onMediaSelect, selectedPersonId, selfPersonId 
   }, [getSiblingGroups])
 
   useEffect(() => {
-    window.parenthesePlacement = () => placementRef.current?.()
+    window.linajePlacement = () => placementRef.current?.()
     const onKey = (e) => {
       if (e.key === 'Escape' && reorderRef.current?.phase === 'dragging') endReorder(false)
       if (e.altKey && e.shiftKey && e.code === 'KeyP' && placementRef.current) downloadPlacement(placementRef.current())
@@ -443,7 +443,7 @@ const Galaxy = ({ onPersonSelect, onMediaSelect, selectedPersonId, selfPersonId 
     window.addEventListener('keydown', onKey)
     return () => {
       window.removeEventListener('keydown', onKey)
-      delete window.parenthesePlacement
+      delete window.linajePlacement
     }
   }, [endReorder])
 

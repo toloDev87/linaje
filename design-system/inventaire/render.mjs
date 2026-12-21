@@ -109,7 +109,7 @@ export function renderBoard(r) {
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Parenthèse · design system inventory</title>
+<title>Linaje · design system inventory</title>
 <style>${css}</style>
 </head>
 <body>

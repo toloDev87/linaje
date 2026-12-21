@@ -7,4 +7,4 @@ Image que WhatsApp, Messenger ou iMessage affichent sous un lien `/arbre/…` (v
   et convertie en TTF : le moteur de texte du serveur (Pango) ne lit pas le woff2. Nom de famille interne : « Newsreader Apercu ».
 - `twemoji/*.svg` : les icônes proposées pour un arbre, Twemoji 15.1 (jdecked/twemoji), graphismes sous licence
   CC-BY 4.0, © Twitter, Inc. et autres contributeurs. Le serveur n'a pas de police d'emoji en couleur.
-- `parenthese-logo.svg` : le logo de Parenthèse, copie de `frontend/src/assets/parenthese-logo.svg`.
+- `linaje-logo.svg` : le logo de Linaje, copie de `frontend/src/assets/linaje-logo.svg`.

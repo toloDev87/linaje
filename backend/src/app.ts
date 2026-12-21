@@ -106,7 +106,7 @@ export function createApp() {
   // Cookie signé du parcours OIDC seulement (state, nonce, PKCE entre /auth/oidc/start et le retour) : les sessions
   // restent des jetons Bearer
   // Clé propre au cookie, dérivée de JWT_SECRET : une signature de cookie ne vaut jamais signature de jeton
-  app.register(cookie, { secret: createHmac('sha256', env.JWT_SECRET).update('parenthese-oidc-cookie').digest('hex') })
+  app.register(cookie, { secret: createHmac('sha256', env.JWT_SECRET).update('linaje-oidc-cookie').digest('hex') })
 
   app.addHook('preHandler', async (request) => {
     request.actor = null

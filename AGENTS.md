@@ -1,6 +1,6 @@
 # AGENTS.md
 
-Instructions for coding agents working on Parenthèse, a family tree app people build together. Humans start with [README.md](README.md) and [CONTRIBUTING.md](CONTRIBUTING.md); everything there applies to agents too.
+Instructions for coding agents working on Linaje, a family tree app people build together. Humans start with [README.md](README.md) and [CONTRIBUTING.md](CONTRIBUTING.md); everything there applies to agents too.
 
 ## Repository
 

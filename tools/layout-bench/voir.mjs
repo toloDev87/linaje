@@ -1,6 +1,6 @@
 // Voir un placement : une image lisible (noms, tracé de l'app, défauts numérotés) et un texte qui les nomme.
 // Usage : node --import ./register.mjs voir.mjs <source> [options]
-//   <source> = un placement exporté par l'app (Alt+Maj+P, ou window.parenthesePlacement()) : ce que l'écran a montré
+//   <source> = un placement exporté par l'app (Alt+Maj+P, ou window.linajePlacement()) : ce que l'écran a montré
 //            = un arbre du banc (archétype, desc-<graine>, fixtures/<nom>) avec --centre : vue recalculée, sans sentiers
 //   --centre <id|prénom nom>   personne au centre (arbre du banc)
 //   --vue auto|lignee|tout|<n> profondeur de la vue (défaut auto, celle de l'app)
@@ -50,7 +50,7 @@ function fromSnapshot(snap) {
 function load() {
   if (source.endsWith('.json') && existsSync(source)) {
     const snap = JSON.parse(readFileSync(source, 'utf8'))
-    if (snap.format !== 'parenthese-placement/1') throw new Error(`${source} n'est pas un placement exporté`)
+    if (snap.format !== 'linaje-placement/1') throw new Error(`${source} n'est pas un placement exporté`)
     const name = opt('nom') || `${(snap.focusPersonId || 'arbre').slice(-6)}${args.includes('--rejouer') ? '-rejoue' : ''}`
     const graph = snap.input
     if (!args.includes('--rejouer')) return { name, graph, focus: snap.focusPersonId, vue: snap.depth, ...fromSnapshot(snap) }

@@ -40,15 +40,15 @@ describe('écran de connexion avec un fournisseur OIDC', () => {
   })
 
   it('fournisseur et mot de passe : le refus du fournisseur sous son bouton, pas au-dessus du formulaire', () => {
-    const html = render({ onOidcLogin: noop, oidcName: 'Authentik', providerErrorMessage: 'Authentik ne reconnaît pas Parenthèse.' })
-    const error = html.indexOf('Authentik ne reconnaît pas Parenthèse.')
+    const html = render({ onOidcLogin: noop, oidcName: 'Authentik', providerErrorMessage: 'Authentik ne reconnaît pas Linaje.' })
+    const error = html.indexOf('Authentik ne reconnaît pas Linaje.')
     expect(error).toBeGreaterThan(html.indexOf('Continuer avec Authentik'))
     expect(error).toBeLessThan(html.indexOf('id="accountEmail"'))
     expect(html.split('role="alert"')).toHaveLength(2)
   })
 
   it('le refus nomme le fournisseur et l’étape', () => {
-    expect(getAccountErrorMessage({ payload: { error: 'oidc_client_rejected' } }, 'GitLab')).toMatch(/^GitLab ne reconnaît pas Parenthèse/)
+    expect(getAccountErrorMessage({ payload: { error: 'oidc_client_rejected' } }, 'GitLab')).toMatch(/^GitLab ne reconnaît pas Linaje/)
     expect(getAccountErrorMessage({ payload: { error: 'oidc_denied' } }, 'GitLab')).toMatch(/^GitLab a refusé la connexion/)
     expect(getAccountErrorMessage({ payload: { error: 'oidc_client_rejected' } }, 'GitLab')).not.toMatch(/adresse de retour/)
   })
@@ -74,7 +74,7 @@ describe('écran de connexion avec un fournisseur OIDC', () => {
     const html = renderToStaticMarkup(<InvitationDoors invitation={invitation} onOidcLogin={noop} onChoose={noop} providerErrorMessage="GitLab ne répond pas." />)
     const error = html.indexOf('GitLab ne répond pas.')
     expect(error).toBeGreaterThan(html.indexOf('Continuer avec GitLab'))
-    expect(error).toBeLessThan(html.indexOf('compte Parenthèse'))
+    expect(error).toBeLessThan(html.indexOf('compte Linaje'))
   })
 
   it('invitation : ouvrir un formulaire vide l’erreur du fournisseur', () => {

@@ -37,7 +37,7 @@ const coupleOf = (c, sentier = false) => ({
 
 export function placementSnapshot({ input, focusPersonId, depth, result, couples, sentier }) {
   return {
-    format: 'parenthese-placement/1',
+    format: 'linaje-placement/1',
     at: new Date().toISOString(),
     focusPersonId: focusPersonId != null ? String(focusPersonId) : null,
     depth: depth === Infinity ? 'tout' : depth,

@@ -278,7 +278,7 @@ export default {
   '1 souvenir sélectionné': '已选择1条回忆',
   '{n} souvenirs sélectionnés': '已选择{n}条回忆',
   'Photo : 5 Mo · Vidéo : 20 Mo': '照片：5 MB · 视频：20 MB',
-  'Vos médias seront copiés dans Parenthèse.': '你的媒体会复制到Parenthèse。',
+  'Vos médias seront copiés dans Linaje.': '你的媒体会复制到Linaje。',
   'Choisir ce souvenir': '选择这条回忆',
   'Fichier trop volumineux (photo : 5 Mo, vidéo : 20 Mo).': '文件过大（照片：5 MB，视频：20 MB）。',
   'Média introuvable dans Immich.': '在Immich中找不到媒体。',

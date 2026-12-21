@@ -4,7 +4,7 @@ import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from 'vites
 
 // Connexion OIDC (#115), routes et règles de compte. Le protocole lui-même (PKCE, state, nonce, signature, émetteur,
 // audience de l'ID token) est celui d'openid-client, simulé ici : il est testé de bout en bout contre un vrai
-// fournisseur à part. Ce fichier vérifie ce que Parenthèse décide avec ce que le fournisseur renvoie.
+// fournisseur à part. Ce fichier vérifie ce que Linaje décide avec ce que le fournisseur renvoie.
 const { prismaMock, oidcMock } = vi.hoisted(() => ({
   prismaMock: {
     // Sessions fermées (lib/token-revocation.ts), rechargées au démarrage
@@ -55,7 +55,7 @@ beforeAll(async () => {
   process.env.JWT_SECRET = 'test-secret-with-sufficient-length'
   process.env.CORS_ORIGIN = 'http://localhost:5173'
   process.env.OIDC_ISSUER = ISSUER
-  process.env.OIDC_CLIENT_ID = 'parenthese'
+  process.env.OIDC_CLIENT_ID = 'linaje'
   process.env.OIDC_CLIENT_SECRET = 'secret'
   process.env.OIDC_REDIRECT_URI = 'https://arbre.example.org/auth/oidc/callback'
   process.env.OIDC_PROVIDER_NAME = 'Authentik'
@@ -123,7 +123,7 @@ describe('départ et retour', () => {
     expect(res.statusCode).toBe(302)
     expect(res.headers.location).toBe(`${ISSUER}/authorize?state=state-1`)
     const setCookie = String(res.headers['set-cookie'])
-    expect(setCookie).toMatch(/^parenthese_oidc=/)
+    expect(setCookie).toMatch(/^linaje_oidc=/)
     expect(setCookie).toMatch(/HttpOnly/)
     expect(setCookie).toMatch(/SameSite=Lax/)
     expect(setCookie).toMatch(/Secure/)
@@ -160,7 +160,7 @@ describe('départ et retour', () => {
     const res = await callback(cookie)
     expect(oidcMock.finishAuthorization).toHaveBeenCalledWith('?code=abc&state=state-1', expect.objectContaining({ state: 'state-1', nonce: 'nonce-1' }))
     expect(fragmentOf(res.headers.location).get('oidc_error')).toBe('oidc_failed')
-    expect(String(res.headers['set-cookie'])).toMatch(/parenthese_oidc=;/)
+    expect(String(res.headers['set-cookie'])).toMatch(/linaje_oidc=;/)
   })
 
   it('dit quand le fournisseur ne reconnaît pas le client', async () => {
@@ -363,7 +363,7 @@ describe('rattacher le fournisseur à un compte à mot de passe (avant PASSWORD_
     const res = await app.inject({ method: 'POST', url: '/auth/oidc/link', headers: { authorization: `Bearer ${sessionOf(userId)}` }, remoteAddress: nextAddress() })
     expect(res.statusCode).toBe(200)
     expect(res.json()).toEqual({ ok: true })
-    return cookieNamed(res, 'parenthese_oidc_link')
+    return cookieNamed(res, 'linaje_oidc_link')
   }
 
   async function startLink(linkCookie: string, link = '1') {
@@ -374,7 +374,7 @@ describe('rattacher le fournisseur à un compte à mot de passe (avant PASSWORD_
       headers: linkCookie ? { cookie: linkCookie } : {},
       remoteAddress: currentAddress,
     })
-    return { res, cookie: cookieNamed(res, 'parenthese_oidc') }
+    return { res, cookie: cookieNamed(res, 'linaje_oidc') }
   }
 
   it('sans session, pas de ticket', async () => {
@@ -443,9 +443,9 @@ describe('rattacher le fournisseur à un compte à mot de passe (avant PASSWORD_
     expect((await startLink(ticket)).res.statusCode).toBe(302)
     const again = await startLink(ticket)
     expect(fragmentOf(again.res.headers.location).get('oidc_error')).toBe('oidc_link_expired')
-    const forged = await startLink('parenthese_oidc_link=nimportequoi')
+    const forged = await startLink('linaje_oidc_link=nimportequoi')
     expect(fragmentOf(forged.res.headers.location).get('oidc_error')).toBe('oidc_link_expired')
-    const unsigned = await startLink(`parenthese_oidc_link=${encodeURIComponent(app.jwt.sign({ kind: 'oidc_link', sub: 'user-pw', jti: 'x' }, { expiresIn: '120s' }))}`)
+    const unsigned = await startLink(`linaje_oidc_link=${encodeURIComponent(app.jwt.sign({ kind: 'oidc_link', sub: 'user-pw', jti: 'x' }, { expiresIn: '120s' }))}`)
     expect(fragmentOf(unsigned.res.headers.location).get('oidc_error')).toBe('oidc_link_expired')
   })
 

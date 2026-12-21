@@ -3,18 +3,18 @@ set -euo pipefail
 
 SCRIPT_PATH="$(readlink -f "$0")"
 REPO_DIR="$(cd "$(dirname "$SCRIPT_PATH")/.." && pwd)"
-LOCK_FILE="${PARENTHESE_DEPLOY_LOCK:-/tmp/parenthese-deploy.lock}"
-STATE_DIR="${PARENTHESE_DEPLOY_STATE_DIR:-/var/lib/parenthese}"
-BUILD_ENV_FILE="${PARENTHESE_BUILD_ENV:-/etc/parenthese/build.env}"
-BUILD_USER="${PARENTHESE_BUILD_USER:-parenthese-build}"
-BUILD_HOME="${PARENTHESE_BUILD_HOME:-/var/lib/parenthese-build}"
-API_USER="${PARENTHESE_API_USER:-parenthese}"
+LOCK_FILE="${LINAJE_DEPLOY_LOCK:-/tmp/linaje-deploy.lock}"
+STATE_DIR="${LINAJE_DEPLOY_STATE_DIR:-/var/lib/linaje}"
+BUILD_ENV_FILE="${LINAJE_BUILD_ENV:-/etc/linaje/build.env}"
+BUILD_USER="${LINAJE_BUILD_USER:-linaje-build}"
+BUILD_HOME="${LINAJE_BUILD_HOME:-/var/lib/linaje-build}"
+API_USER="${LINAJE_API_USER:-linaje}"
 BUILT_DIRS="backend/node_modules backend/dist backend/src/generated frontend/node_modules frontend/dist"
 
 log() { echo "[deploy] $*"; }
 
-if [ -z "${PARENTHESE_DEPLOY_LOCKED:-}" ]; then
-  exec flock -w 900 "$LOCK_FILE" env PARENTHESE_DEPLOY_LOCKED=1 bash "$SCRIPT_PATH" "$@"
+if [ -z "${LINAJE_DEPLOY_LOCKED:-}" ]; then
+  exec flock -w 900 "$LOCK_FILE" env LINAJE_DEPLOY_LOCKED=1 bash "$SCRIPT_PATH" "$@"
 fi
 
 if [ "${1:-}" = "--sync" ]; then
@@ -176,8 +176,8 @@ mkdir -p "$REPO_DIR/backend/storage/media" "$REPO_DIR/logs"
 
 if changed deploy/nginx.conf; then
   log "Mise à jour nginx"
-  $SUDO install -m 644 "$REPO_DIR/deploy/nginx.conf" /etc/nginx/sites-available/parenthese
-  $SUDO ln -sf /etc/nginx/sites-available/parenthese /etc/nginx/sites-enabled/parenthese
+  $SUDO install -m 644 "$REPO_DIR/deploy/nginx.conf" /etc/nginx/sites-available/linaje
+  $SUDO ln -sf /etc/nginx/sites-available/linaje /etc/nginx/sites-enabled/linaje
   $SUDO nginx -t
   $SUDO systemctl reload nginx
 fi
@@ -185,7 +185,7 @@ fi
 if [ "$BACKEND_CHANGED" = "1" ]; then
   command -v pm2 >/dev/null 2>&1 || { echo "ERROR: pm2 is not installed on this server."; exit 1; }
   cd "$REPO_DIR"
-  if pm2 describe parenthese-api > /dev/null 2>&1; then
+  if pm2 describe linaje-api > /dev/null 2>&1; then
     pm2 reload ecosystem.config.cjs --env production
   else
     pm2 start ecosystem.config.cjs --env production
@@ -201,7 +201,7 @@ for _ in $(seq 1 15); do
 done
 if [ "$code" != "200" ]; then
   echo "ERROR: API health check returned $code"
-  pm2 logs parenthese-api --lines 30 --nostream || true
+  pm2 logs linaje-api --lines 30 --nostream || true
   exit 1
 fi
 

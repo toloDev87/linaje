@@ -280,7 +280,7 @@ export default {
   '1 souvenir sélectionné': '1 ricordo selezionato',
   '{n} souvenirs sélectionnés': '{n} ricordi selezionati',
   'Photo : 5 Mo · Vidéo : 20 Mo': 'Foto: 5 MB · Video: 20 MB',
-  'Vos médias seront copiés dans Parenthèse.': 'I tuoi contenuti verranno copiati in Parenthèse.',
+  'Vos médias seront copiés dans Linaje.': 'I tuoi contenuti verranno copiati in Linaje.',
   'Choisir ce souvenir': 'Scegli questo ricordo',
   'Fichier trop volumineux (photo : 5 Mo, vidéo : 20 Mo).': 'Documento troppo grande (foto: 5 MB, video: 20 MB).',
   'Média introuvable dans Immich.': 'Contenuto non trovato in Immich.',

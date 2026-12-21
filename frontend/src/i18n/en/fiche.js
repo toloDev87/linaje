@@ -278,7 +278,7 @@ export default {
   '1 souvenir sélectionné': '1 memory selected',
   '{n} souvenirs sélectionnés': '{n} memories selected',
   'Photo : 5 Mo · Vidéo : 20 Mo': 'Photo: 5 MB · Video: 20 MB',
-  'Vos médias seront copiés dans Parenthèse.': 'Your media will be copied to Parenthèse.',
+  'Vos médias seront copiés dans Linaje.': 'Your media will be copied to Linaje.',
   'Choisir ce souvenir': 'Choose this memory',
   'Fichier trop volumineux (photo : 5 Mo, vidéo : 20 Mo).': 'File too large (photo: 5 MB, video: 20 MB).',
   'Média introuvable dans Immich.': 'Media not found in Immich.',

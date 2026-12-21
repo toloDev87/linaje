@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import { ChevronRight, KeyRound, LogIn, LogOut, Plus, Sparkles, UserPen, X } from 'lucide-react'
-import logoUrl from '../assets/parenthese-logo.svg?url'
+import logoUrl from '../assets/linaje-logo.svg?url'
 import './AccountScreens.css'
 import PzBusy from './PzBusy.jsx'
 import ProviderButton from './ProviderButton.jsx'
@@ -200,7 +200,7 @@ const AccountDashboard = ({
     return (
       <div className="account-dashboard pz-screen">
         <div className="pz-screen-inner">
-          <img src={logoUrl} alt="Parenthèse" className="pz-screen-logo" />
+          <img src={logoUrl} alt="Linaje" className="pz-screen-logo" />
           <div className="pz-card pz-screen-card pz-auth">{recoveryCard}</div>
           <LanguageSwitch className="pz-lang--screen" />
         </div>
@@ -213,7 +213,7 @@ const AccountDashboard = ({
       <div className="account-dashboard pz-screen">
         {closeButton}
         <div className="pz-screen-inner">
-          <img src={logoUrl} alt="Parenthèse" className="pz-screen-logo" />
+          <img src={logoUrl} alt="Linaje" className="pz-screen-logo" />
 
           <div className="pz-card pz-screen-card pz-auth">
             <div className="pz-auth-head">
@@ -304,7 +304,7 @@ const AccountDashboard = ({
                     {richText(
                       t('En créant un compte, vous acceptez {slot}.'),
                       <a href={PRIVACY_URL} target="_blank" rel="noopener noreferrer">
-                        {t('la façon dont Parenthèse traite vos données')}
+                        {t('la façon dont Linaje traite vos données')}
                       </a>,
                     )}
                   </p>
@@ -356,7 +356,7 @@ const AccountDashboard = ({
     <div className="account-dashboard pz-screen">
       {closeButton}
       <div className="pz-screen-inner">
-        <img src={logoUrl} alt="Parenthèse" className="pz-screen-logo" />
+        <img src={logoUrl} alt="Linaje" className="pz-screen-logo" />
 
         <div className="pz-card pz-screen-card">
           <div className="pz-auth-head">

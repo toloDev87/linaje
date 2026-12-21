@@ -10,9 +10,9 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 BASE_URL="${1:-http://localhost}"
 BASE_URL="${BASE_URL%/}"
-DB_USER="${POSTGRES_USER:-parenthese}"
-DB_NAME="${POSTGRES_DB:-parenthese}"
-MEDIA_VOLUME="parenthese_media"
+DB_USER="${POSTGRES_USER:-linaje}"
+DB_NAME="${POSTGRES_DB:-linaje}"
+MEDIA_VOLUME="linaje_media"
 WORK="$(mktemp -d)"
 trap 'rm -rf "$WORK"' EXIT
 
@@ -38,8 +38,8 @@ read -r users trees persons _ <<< "$before"
 echo "Avant : $before (comptes, arbres, personnes, migrations)"
 
 # Sauvegarde, mêmes commandes que le README (fichiers écrits dans un dossier temporaire)
-DUMP="$WORK/parenthese-db-$(date +%F).dump"
-ARCHIVE="parenthese-media-$(date +%F).tar.gz"
+DUMP="$WORK/linaje-db-$(date +%F).dump"
+ARCHIVE="linaje-media-$(date +%F).tar.gz"
 docker compose exec -T db pg_dump -U "$DB_USER" -Fc "$DB_NAME" > "$DUMP"
 docker run --rm -v "$MEDIA_VOLUME":/data -v "$WORK":/backup alpine tar -czf "/backup/$ARCHIVE" -C /data .
 [ -s "$DUMP" ] || fail "dump vide"
