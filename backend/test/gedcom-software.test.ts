@@ -13,6 +13,10 @@ describe('logiciel d’origine d’un GEDCOM', () => {
     expect(gedcomSoftware(head('1 SOUR FTB', '2 NAME Family Tree Builder', '2 CORP MyHeritage Ltd.'))).toBe('myheritage')
   })
 
+  it('reconnaît Linaje, qui exporte « 1 SOUR Linaje » depuis le renommage', () => {
+    expect(gedcomSoftware(head('1 SOUR Linaje', '2 NAME Linaje'))).toBe('linaje')
+  })
+
   it('préfère le SOUR à la société qui édite le logiciel', () => {
     expect(gedcomSoftware(head('1 SOUR FTM', '2 NAME Family Tree Maker for Mac OS X', '2 CORP Ancestry.com'))).toBe('ftm')
     expect(gedcomSoftware(head('1 SOUR Legacy', '2 NAME Legacy (R)', '2 CORP MyHeritage USA Inc.'))).toBe('legacy')

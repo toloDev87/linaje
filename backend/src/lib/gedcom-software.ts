@@ -16,6 +16,7 @@ const KNOWN_SOFTWARE: Array<[RegExp, string]> = [
   [/webtrees/i, 'webtrees'],
   [/geni\b/i, 'geni'],
   [/parenth[eè]se/i, 'linaje'],
+  [/linaje/i, 'linaje'],
 ]
 
 // Seul le nom du logiciel sort du fichier, ramené à une liste fermée : jamais de texte libre de l'arbre
