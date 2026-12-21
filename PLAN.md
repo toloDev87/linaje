@@ -18,7 +18,7 @@ Hecho en esta sesión: locale `es` completo (diccionario, parentescos, correos),
 (manifest y service worker), matrimonio religioso como momento, estadísticas del árbol,
 fusión de duplicados, impresión de la ficha, recordatorio de aniversario de boda y el arreglo
 de `fresh-install.yml`.
-Verde: lint, 842 tests de frontend, 504 de backend, build y design-system check.
+Verde: lint, 845 tests de frontend, 504 de backend, build y design-system check.
 
 ## Siguiente paso
 
@@ -29,7 +29,7 @@ Fuentes estructuradas por hecho: hoy son texto libre en los momentos (`sources`)
 - Mapa de la familia: hecho (mapa con `birthLat`/`birthLng`, sección de estadísticas y campos de
   coordenadas en la ficha).
 - Fuentes estructuradas por hecho: hoy son texto libre en los momentos (`sources`).
-- Libro PDF: hecho imprimir la ficha; falta un libro con varias fichas.
+- Libro PDF: hecho el libro de fichas imprimible desde «Données».
 - Entrevistas guiadas: ya existen las demandas familiares (`FamilyAsk`).
 - Dictado por voz: ya existe grabar audio en `FamilyAsk`; falta transcribir.
 - PWA: probar la instalación en un móvil real.

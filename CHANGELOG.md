@@ -16,6 +16,7 @@ Notable changes to Parenthèse. Dates are in YYYY-MM-DD format.
 - Print the profile: a print stylesheet hides the controls and a button in the profile opens the browser print dialog.
 - Wedding anniversary reminder: the profile says when today is the wedding day of one of its unions.
 - Family map: people can store the coordinates of their birthplace (`birthLat` / `birthLng`), and the tree settings show them on a map with a count per place. Merging duplicates now lets you pick which candidate to merge with when there is more than one.
+- Book of profiles: a window in the tree settings lists every person, one per page, ready to print.
 
 ## 0.1.0 (2026-12-21)
 
