@@ -142,4 +142,6 @@ export default {
   "Imprimer le livre des fiches": "Imprimir el libro de fichas",
   "Ouvre la fenêtre d’impression avec toutes les fiches, une par page.": "Abre la ventana de impresión con todas las fichas, una por página.",
   "Imprimer": "Imprimir",
+  "Livre des fiches": "Libro de fichas",
+  "Toutes les fiches de l’arbre": "Todas las fichas del árbol",
 }

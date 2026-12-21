@@ -142,4 +142,6 @@ export default {
   "Imprimer le livre des fiches": "Print the book of profiles",
   "Ouvre la fenêtre d’impression avec toutes les fiches, une par page.": "Opens the print dialog with every profile, one per page.",
   "Imprimer": "Print",
+  "Livre des fiches": "Book of profiles",
+  "Toutes les fiches de l’arbre": "Every profile in the tree",
 }

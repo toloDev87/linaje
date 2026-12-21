@@ -1,0 +1,46 @@
+.fb-book {
+  display: grid;
+  gap: var(--pz-space-24);
+}
+
+.fb-page {
+  border: 1px solid var(--pz-line);
+  border-radius: var(--pz-radius-card);
+  padding: var(--pz-space-24);
+  background: var(--pz-surface);
+  break-inside: avoid;
+  page-break-after: always;
+}
+
+.fb-page:last-child {
+  page-break-after: auto;
+}
+
+.fb-name {
+  margin: 0;
+  font-size: var(--pz-text-title-compact);
+  color: var(--pz-ink);
+}
+
+.fb-life {
+  margin: var(--pz-space-4) 0 var(--pz-space-16);
+  color: var(--pz-muted);
+  font-size: var(--pz-text-meta);
+}
+
+.fb-fields {
+  margin: 0;
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: var(--pz-space-4) var(--pz-space-16);
+  font-size: var(--pz-text-body);
+}
+
+.fb-fields dt {
+  color: var(--pz-ink-2);
+}
+
+.fb-fields dd {
+  margin: 0;
+  color: var(--pz-ink);
+}

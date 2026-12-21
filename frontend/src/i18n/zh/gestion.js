@@ -140,4 +140,6 @@ export default {
   "Imprimer le livre des fiches": "打印档案册",
   "Ouvre la fenêtre d’impression avec toutes les fiches, une par page.": "打开打印窗口，每页一份档案。",
   "Imprimer": "打印",
+  "Livre des fiches": "档案册",
+  "Toutes les fiches de l’arbre": "树中的所有档案",
 }

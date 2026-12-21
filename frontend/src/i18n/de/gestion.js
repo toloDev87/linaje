@@ -134,4 +134,6 @@ export default {
   "Imprimer le livre des fiches": "Das Buch der Profile drucken",
   "Ouvre la fenêtre d’impression avec toutes les fiches, une par page.": "Öffnet den Druckdialog mit allen Profilen, eines pro Seite.",
   "Imprimer": "Drucken",
+  "Livre des fiches": "Buch der Profile",
+  "Toutes les fiches de l’arbre": "Alle Profile des Baums",
 }

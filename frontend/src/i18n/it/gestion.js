@@ -140,4 +140,6 @@ export default {
   "Imprimer le livre des fiches": "Stampa il libro delle schede",
   "Ouvre la fenêtre d’impression avec toutes les fiches, une par page.": "Apre la finestra di stampa con tutte le schede, una per pagina.",
   "Imprimer": "Stampa",
+  "Livre des fiches": "Libro delle schede",
+  "Toutes les fiches de l’arbre": "Tutte le schede dell’albero",
 }

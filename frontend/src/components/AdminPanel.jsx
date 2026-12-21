@@ -23,6 +23,7 @@ import TreeVisitsSection from './TreeVisitsSection.jsx'
 import TreeManagersSection from './TreeManagersSection.jsx'
 import { removeManager } from '../api/managersApi.js'
 import FamilyMap from './FamilyMap.jsx'
+import FamilyBook from './FamilyBook.jsx'
 import { t } from '../i18n/index.js'
 import { gedcomSizeError, readGedcomFile } from '../utils/gedcomText.js'
 import { readGedcomBundle, zipErrorMessage } from '../utils/gedcomBundle.js'
@@ -80,6 +81,7 @@ const AdminPanel = ({
   stats = null,
   mapPersons = null,
 }) => {
+  const [bookOpen, setBookOpen] = useState(false)
   const [section, setSection] = useState('tree')
   const sections = [
     { id: 'tree', label: t('Votre arbre') },
@@ -768,7 +770,7 @@ const AdminPanel = ({
                         <p className="pz-small">{t('Ouvre la fenêtre d’impression avec toutes les fiches, une par page.')}</p>
                       </div>
                       <div className="ts-row-actions">
-                        <button type="button" className="pz-btn pz-btn--secondary pz-btn--sm" onClick={() => window.print()} disabled={saving}>
+                        <button type="button" className="pz-btn pz-btn--secondary pz-btn--sm" onClick={() => setBookOpen(true)} disabled={saving}>
                           <Printer size={15} aria-hidden="true" />
                           {t('Imprimer')}
                         </button>
@@ -906,6 +908,22 @@ const AdminPanel = ({
             </div>
           </div>
         </div>
+      </Dialog>
+
+      <Dialog
+        open={bookOpen}
+        nested
+        wide
+        onClose={() => setBookOpen(false)}
+        closeLabel={t('Fermer')}
+        eyebrow={t('Livre des fiches')}
+        title={t('Toutes les fiches de l’arbre')}
+        actions={<>
+          <Button variant="ghost" onClick={() => setBookOpen(false)}>{t('Fermer')}</Button>
+          <Button variant="primary" onClick={() => window.print()}>{t('Imprimer')}</Button>
+        </>}
+      >
+        <FamilyBook persons={mapPersons || []} />
       </Dialog>
 
       <Dialog
