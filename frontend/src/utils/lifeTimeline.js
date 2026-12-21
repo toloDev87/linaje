@@ -6,6 +6,7 @@ import { datePhrase, describeEntry, qualifiedYear, sincePhrase } from './dateInp
 
 const EVENT_LABELS = {
   baptism: t('Baptême'),
+  religious_marriage: t('Mariage religieux'),
   burial: t('Inhumation'),
   cremation: t('Crémation'),
   residence: t('Résidence'),

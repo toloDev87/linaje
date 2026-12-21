@@ -22,6 +22,7 @@ import { endReasonFor, unionUpdate } from '../utils/unionEdit.js'
 
 const SUGGESTIONS = [
   { label: t('Baptême'), type: 'baptism' },
+  { label: t('Mariage religieux'), type: 'religious_marriage' },
   { label: t('Déménagement'), type: 'residence' },
   { label: t('Diplôme'), type: 'graduation' },
   { label: t('Service militaire'), type: 'military' },

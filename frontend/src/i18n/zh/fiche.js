@@ -331,6 +331,7 @@ export default {
   'Registre des mariages de Limoges': '利摩日结婚登记',
   'Instituteur à l’école communale': '社区学校教师',
   'Baptême': '洗礼',
+  "Mariage religieux": "宗教婚礼",
   'Inhumation': '埋葬',
   'Crémation': '火葬',
   'Résidence': '居住地',

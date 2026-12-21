@@ -27,8 +27,11 @@ Mapa de la familia (`geoMedia.js` ya proyecta Mercator) o estadísticas del árb
 - Apellidos a la española: hecho lo básico (`apellido1`/`apellido2` en el schema, herencia padre+madre
   al añadir un hijo, `SURN` en GEDCOM). Falta editar los dos apellidos en la ficha de una persona
   existente y usarlos en búsqueda y duplicados.
-- Mapa de la familia (`geoMedia.js` ya proyecta Mercator); estadísticas del árbol; PWA/offline;
-  fusión de duplicados; "¿cómo estamos emparentados?" sobre `galaxy/pathfinding.js`.
+- PWA: hecho el manifest y el service worker (página y archivos del build; la API nunca se guarda).
+  Falta probar la instalación en un móvil real.
+- Mapa de la familia (`geoMedia.js` ya proyecta Mercator); estadísticas del árbol;
+  fusión de duplicados; "¿cómo estamos emparentados?" (el camino y la etiqueta ya salen al pasar
+  el ratón, `galaxy/pathfinding.js`).
 - Bautismo y matrimonio religioso; fuentes estructuradas por hecho; libro PDF; entrevistas
   guiadas; recordatorios de aniversarios; dictado por voz.
 

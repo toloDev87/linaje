@@ -332,6 +332,7 @@ export default {
   'Registre des mariages de Limoges': 'Registro de matrimonios de Limoges',
   'Instituteur à l’école communale': 'Maestro en la escuela municipal',
   'Baptême': 'Bautismo',
+  'Mariage religieux': 'Matrimonio religioso',
   'Inhumation': 'Inhumación',
   'Crémation': 'Cremación',
   'Résidence': 'Residencia',
