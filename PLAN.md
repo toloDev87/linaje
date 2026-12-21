@@ -8,50 +8,37 @@
 
 ## Estado
 
-`toloDev87/linaje`, directorio `~/Projects/web/linaje`. `main` = `upstream/main` (ea4f35b) más
-el renombrado de la marca, ya subido a `origin/main`. `origin` = `toloDev87/linaje`,
+`toloDev87/linaje`, directorio `~/Projects/web/linaje`. `origin` = `toloDev87/linaje`,
 `upstream` = `IliesAllali/parenthese`. La versión vive en `CHANGELOG.md` y en etiquetas
 `linaje-vX.Y.Z` (prefijo propio, para no chocar con las `vX.Y.Z` del autor original).
 
-Hecho en esta sesión: locale `es` completo (diccionario, parentescos, correos), apellidos a la
- española (`apellido1`/`apellido2`, herencia, ficha, búsqueda, duplicados, GEDCOM), PWA
-(manifest y service worker), matrimonio religioso como momento, estadísticas del árbol,
-fusión de duplicados, impresión de la ficha, recordatorio de aniversario de boda y el arreglo
-de `fresh-install.yml`.
-Verde: lint, 849 tests de frontend, 504 de backend, build y design-system check.
+Todo lo que había en la lista está hecho y subido: locale `es`, apellidos a la española, PWA,
+matrimonio religioso, estadísticas, fusión de duplicados, mapa de la familia, libro de fichas,
+dictado por voz, fuentes estructuradas, impresión de la ficha y recordatorios de aniversario.
+Verde: lint, 849 tests de frontend, 504 de backend, build, design-system y CI (6/6 jobs).
 
 ## Siguiente paso
 
-Nada pendiente de la lista: el plan está al día.
+Nada pendiente de la lista. Lo que queda son cosas fuera del código.
 
 ## Pendientes
 
-- Mapa de la familia: hecho (mapa con `birthLat`/`birthLng`, sección de estadísticas y campos de
-  coordenadas en la ficha).
-- Fuentes estructuradas por hecho: hecho (`sourceList` en `LifeEvent`, `parseSourceList`).
-- Libro PDF: hecho el libro de fichas imprimible desde «Données».
-- Entrevistas guiadas: ya existen las demandas familiares (`FamilyAsk`).
-- Dictado por voz: hecho con la API del navegador en la nota del momento.
-- PWA: probar la instalación en un móvil real.
-- Fusión de duplicados: el botón de la ficha elige entre los candidatos cuando hay varios.
+- PWA: probar la instalación en un móvil real (los criterios de instalabilidad ya están
+  verificados con el build servido).
+- `docs/immich-memories.md`: falta validar contra una instancia Immich real.
+- `linaje.es` no resuelve en DNS: comprobar en un registrador.
 
 ## Actions
 
-Solo **CI** está activo. Los otros cuatro siguen desactivados a propósito: `Images` publica en
-`ghcr.io/iliesallali/*` (namespace del autor original); `Deploy Hostinger` necesita secretos
-que no existen en el fork; `Storybook sur GitHub Pages` no tiene Pages configurado;
-`Fresh install` ya clona `toloDev87/linaje` (arreglado), pero sigue desactivado hasta que se
-decida si se usa.
+Solo **CI** está activo y en verde. Los otros cuatro siguen desactivados a propósito: `Images`
+publica en `ghcr.io/iliesallali/*` (namespace del autor original); `Deploy Hostinger` necesita
+secretos que no existen en el fork; `Storybook sur GitHub Pages` no tiene Pages configurado;
+`Fresh install` ya clona `toloDev87/linaje`, pero sigue desactivado hasta que se decida si se usa.
 
 ## Flujo con upstream
 
 `git fetch upstream` → revisar novedades → merge o cherry-pick adaptando. Sin mergear:
 `feat/google-recupere-compte` (4 dic) y `deps/cross-spawn` (obsoleta).
-
-## Bloqueos
-
-- `linaje.es` no resuelve en DNS: comprobar en un registrador.
-- `docs/immich-memories.md`: falta validar contra una instancia Immich real.
 
 ## CI
 

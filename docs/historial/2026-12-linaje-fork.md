@@ -71,3 +71,28 @@
   tiene Pages configurado (la API da 404); `Fresh install` clona `IliesAllali/parenthese` y
   luego hace `cd linaje`, que no existe tras ese clone (desajuste del renombrado).
 - `main` no está protegida: sin CI, cualquier push entra directo.
+
+## Sesión del 21 dic 2026 (tarde)
+
+- Locale `es` completo: diccionario en `frontend/src/i18n/es/` (1.469 claves), parentescos en
+  `utils/kinship/es.js`, correos en `backend/src/lib/mail-templates.ts` y `es` en `LANGUAGES` y
+  `MAIL_LOCALES`.
+- Apellidos a la española: `apellido1`/`apellido2` en `Person` (migración `20261221_001_apellidos`),
+  herencia padre+madre al añadir un hijo (`utils/spanishSurnames.js`), edición en la ficha,
+  búsqueda, duplicados y `2 SURN` en GEDCOM.
+- PWA: `public/manifest.webmanifest`, `public/sw.js` e iconos 192/512; el service worker no
+  guarda las llamadas a la API.
+- Mapa de la familia: `birthLat`/`birthLng` (migración `20261221_002_coordenadas`),
+  `utils/familyMap.js`, `FamilyMap.jsx` en la sección de estadísticas y campos en la ficha.
+- Fuentes estructuradas por hecho: `sourceList` (JSON) en `LifeEvent` (migración
+  `20261221_003_sources`), `utils/sourceList.js`, `MomentSheet.jsx` lo envía.
+- Otros: matrimonio religioso (`religious_marriage`), estadísticas del árbol (`utils/treeStats.js`),
+  fusión de duplicados (`lib/merge-person.ts` + `POST /trees/:id/persons/:personId/merge`),
+  libro de fichas (`FamilyBook.jsx`), dictado por voz (`utils/dictation.js`), impresión de la
+  ficha (`styles/print.css`), recordatorio de aniversario de boda (`utils/anniversaries.js`).
+- CI: en un fork, GitHub no dispara los workflows con `push` hasta que el archivo se quita y se
+  vuelve a poner. Se hizo (`git rm .github/workflows/ci.yml` → commit → push → restaurar →
+  commit → push) y desde entonces el push dispara CI solo. `workflow_dispatch` añadido.
+- Fallo real que encontró CI: `gedcom-software.ts` reconocía «Parenthèse» pero no «Linaje», así
+  que el GEDCOM exportado se leía como `autre`. Arreglado con `[/linaje/i, 'linaje']` y test.
+- Verde: lint, 849 tests de frontend, 504 de backend, build, design-system 6/6 y CI 6/6 jobs.
