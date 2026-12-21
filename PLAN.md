@@ -47,4 +47,7 @@ decida si se usa.
 ## Bloqueos
 
 - `linaje.es` no resuelve en DNS: comprobar en un registrador.
+- CI está `active` pero no se dispara con los push a `main` (dos push y ningún run en
+  `actions/runs`; el workflow no tiene `workflow_dispatch`, así que tampoco se puede lanzar a
+  mano). Los tests se pasan en local. Investigar antes de confiar en CI.
 - `docs/immich-memories.md`: falta validar contra una instancia Immich real.
