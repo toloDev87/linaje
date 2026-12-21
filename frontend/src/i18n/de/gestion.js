@@ -118,4 +118,12 @@ export default {
   "Ils voient tout l’arbre. Une personne en vie gardée discrète n’y a que son prénom et sa place, sans dates, lieux, photos ni souvenirs.": "Sie sehen den ganzen Stammbaum. Eine verborgene lebende Person zeigt nur Vornamen und Platz, ohne Daten, Orte, Fotos oder Erinnerungen.",
   "Ils choisissent ce que la famille voit des vivants": "Sie wählen, was die Familie von Lebenden sieht",
   "Fiche par fiche, ou dans la liste des personnes en vie. Ce qui est masqué ne part jamais du serveur, pas même par l’adresse d’une photo.": "Profil für Profil oder in der Liste der lebenden Personen. Was verborgen ist, verlässt nie den Server, auch nicht über die Adresse eines Fotos.",
+  "Statistiques": "Statistiken",
+  "{n} personnes dans l’arbre": "{n} Personen im Baum",
+  "{n} personnes en vie": "{n} lebende Personen",
+  "{n} unions": "{n} Paare",
+  "Naissances": "Geburten",
+  "de {from} à {to}": "von {from} bis {to}",
+  "Noms de famille les plus fréquents": "Häufigste Nachnamen",
+  "Personnes en vie": "Lebende Personen",
 }

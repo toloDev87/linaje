@@ -7,10 +7,10 @@ vi.stubGlobal('document', { body: null })
 
 const clean = (html) => html.replaceAll('&#x27;', "'")
 const panel = () => clean(renderToStaticMarkup(<AdminPanel visible treeId="t1" authToken="x" isAdmin isOwner onClose={() => {}} />))
-const ORDER = ['Votre arbre', 'Gestion', 'Visites', 'Données', 'Avancé']
+const ORDER = ['Votre arbre', 'Gestion', 'Visites', 'Statistiques', 'Données', 'Avancé']
 
 describe('les rubriques des paramètres de l arbre', () => {
-  it('sur ordinateur, sont une navigation de cinq lignes, Votre arbre courante à l ouverture', () => {
+  it('sur ordinateur, sont une navigation de six lignes, Votre arbre courante à l ouverture', () => {
     const html = panel()
     expect(html).toContain('<nav class="ts-nav" aria-label="Paramètres de l\'arbre">')
     const items = [...html.matchAll(/<button type="button" class="ts-nav-item"( aria-current="page")?>([^<]+)</g)]

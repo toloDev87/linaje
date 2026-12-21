@@ -35,6 +35,7 @@ import WhoSeesDialog from './components/WhoSeesDialog.jsx'
 import LivingDialog from './components/LivingDialog.jsx'
 import { EyeOff } from 'lucide-react'
 import { discreetCount } from './utils/familyView.js'
+import { treeStats } from './utils/treeStats.js'
 import EditModeOverlay from './components/EditSessionBar.jsx'
 import EditConfirmModal from './components/EditConfirmModal'
 import DraftRestoreBanner from './components/DraftRestoreBanner'
@@ -4559,6 +4560,7 @@ function App() {
         onOpenPhotoStart={() => { setAdminPanelVisible(false); openPhotoStart() }}
         livingCount={adminPanelVisible ? persons.filter((person) => isLiving(person)).length : 0}
         discreetCount={adminPanelVisible ? discreetCount(persons) : 0}
+        stats={adminPanelVisible ? treeStats(persons, unions, filiations) : null}
         onOpenLiving={livingPrivacy ? () => setLivingVisible(true) : null}
         onClose={() => setAdminPanelVisible(false)}
         surnameShown={tree.treeContext.surnameShown}

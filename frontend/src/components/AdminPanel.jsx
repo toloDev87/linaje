@@ -76,12 +76,14 @@ const AdminPanel = ({
   livingCount = 0,
   discreetCount = 0,
   onOpenLiving = null,
+  stats = null,
 }) => {
   const [section, setSection] = useState('tree')
   const sections = [
     { id: 'tree', label: t('Votre arbre') },
     { id: 'managers', label: t('Gestion') },
     { id: 'visits', label: t('Visites') },
+    { id: 'stats', label: t('Statistiques') },
     { id: 'data', label: t('Données') },
     { id: 'danger', label: t('Avancé') },
   ]
@@ -636,6 +638,52 @@ const AdminPanel = ({
 
               <SettingsSection id="visits" label={t('Visites')} current={section === 'visits'}>
                 <TreeVisitsSection treeId={treeId} authToken={authToken} />
+              </SettingsSection>
+
+              <SettingsSection id="stats" label={t('Statistiques')} current={section === 'stats'}>
+                <div className="ts-panel">
+                  {stats && (
+                    <>
+                      <div className="ts-row">
+                        <div className="ts-row-text">
+                          <strong>{t('Personnes')}</strong>
+                          <span className="pz-sub">{t('{n} personnes dans l’arbre', { n: stats.people })}</span>
+                        </div>
+                        <span className="ts-value">{stats.people}</span>
+                      </div>
+                      <div className="ts-row">
+                        <div className="ts-row-text">
+                          <strong>{t('Personnes en vie')}</strong>
+                          <span className="pz-sub">{t('{n} personnes en vie', { n: stats.living })}</span>
+                        </div>
+                        <span className="ts-value">{stats.living}</span>
+                      </div>
+                      <div className="ts-row">
+                        <div className="ts-row-text">
+                          <strong>{t('Unions')}</strong>
+                          <span className="pz-sub">{t('{n} unions', { n: stats.unions })}</span>
+                        </div>
+                        <span className="ts-value">{stats.unions}</span>
+                      </div>
+                      {stats.earliestBirth !== null && (
+                        <div className="ts-row">
+                          <div className="ts-row-text">
+                            <strong>{t('Naissances')}</strong>
+                            <span className="pz-sub">{t('de {from} à {to}', { from: stats.earliestBirth, to: stats.latestBirth })}</span>
+                          </div>
+                        </div>
+                      )}
+                      {stats.topSurnames.length > 0 && (
+                        <div className="ts-row">
+                          <div className="ts-row-text">
+                            <strong>{t('Noms de famille les plus fréquents')}</strong>
+                            <span className="pz-sub">{stats.topSurnames.map(([name, count]) => `${name} (${count})`).join(' · ')}</span>
+                          </div>
+                        </div>
+                      )}
+                    </>
+                  )}
+                </div>
               </SettingsSection>
 
               <SettingsSection id="data" label={t('Données')} current={section === 'data'}>

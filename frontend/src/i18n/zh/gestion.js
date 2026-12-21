@@ -124,4 +124,12 @@ export default {
   "Ils voient tout l’arbre. Une personne en vie gardée discrète n’y a que son prénom et sa place, sans dates, lieux, photos ni souvenirs.": "他们能看到整棵家谱。保密的在世者只显示名字和位置，没有日期、地点、照片或回忆。",
   "Ils choisissent ce que la famille voit des vivants": "他们决定家人能看到在世者的哪些信息",
   "Fiche par fiche, ou dans la liste des personnes en vie. Ce qui est masqué ne part jamais du serveur, pas même par l’adresse d’une photo.": "逐份资料设置，或在在世者列表中设置。被隐藏的内容从不离开服务器，即使通过照片地址也不行。",
+  "Statistiques": "统计",
+  "{n} personnes dans l’arbre": "树中有 {n} 人",
+  "{n} personnes en vie": "{n} 位在世者",
+  "{n} unions": "{n} 对伴侣",
+  "Naissances": "出生",
+  "de {from} à {to}": "从 {from} 到 {to}",
+  "Noms de famille les plus fréquents": "最常见的姓氏",
+  "Personnes en vie": "在世者",
 }

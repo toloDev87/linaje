@@ -126,4 +126,12 @@ export default {
   "Ils voient tout l’arbre. Une personne en vie gardée discrète n’y a que son prénom et sa place, sans dates, lieux, photos ni souvenirs.": 'Ven todo el árbol. Una persona viva mantenida discreta solo tiene su nombre y su lugar, sin fechas, lugares, fotos ni recuerdos.',
   "Ils choisissent ce que la famille voit des vivants": 'Ellos eligen lo que la familia ve de los vivos',
   "Fiche par fiche, ou dans la liste des personnes en vie. Ce qui est masqué ne part jamais du serveur, pas même par l’adresse d’une photo.": 'Ficha por ficha, o en la lista de personas vivas. Lo que está oculto nunca sale del servidor, ni siquiera por la dirección de una foto.',
+  "Statistiques": "Estadísticas",
+  "{n} personnes dans l’arbre": "{n} personas en el árbol",
+  "{n} personnes en vie": "{n} personas vivas",
+  "{n} unions": "{n} uniones",
+  "Naissances": "Nacimientos",
+  "de {from} à {to}": "de {from} a {to}",
+  "Noms de famille les plus fréquents": "Apellidos más frecuentes",
+  "Personnes en vie": "Personas vivas",
 }

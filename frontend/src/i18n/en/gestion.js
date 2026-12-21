@@ -126,4 +126,12 @@ export default {
   "Ils voient tout l’arbre. Une personne en vie gardée discrète n’y a que son prénom et sa place, sans dates, lieux, photos ni souvenirs.": "They see the whole tree. A living person kept private only shows a first name and a place, without dates, places, photos or memories.",
   "Ils choisissent ce que la famille voit des vivants": "They choose what the family sees of living people",
   "Fiche par fiche, ou dans la liste des personnes en vie. Ce qui est masqué ne part jamais du serveur, pas même par l’adresse d’une photo.": "Profile by profile, or in the list of living people. What is hidden never leaves the server, not even through a photo’s address.",
+  "Statistiques": "Statistics",
+  "{n} personnes dans l’arbre": "{n} people in the tree",
+  "{n} personnes en vie": "{n} living people",
+  "{n} unions": "{n} couples",
+  "Naissances": "Births",
+  "de {from} à {to}": "from {from} to {to}",
+  "Noms de famille les plus fréquents": "Most common surnames",
+  "Personnes en vie": "Living people",
 }
