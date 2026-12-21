@@ -238,6 +238,12 @@ const lifeEventPayloadSchema = z.object({
   place: z.string().trim().max(300).nullable().optional(),
   notes: z.string().trim().max(4000).nullable().optional(),
   sources: z.string().trim().max(4000).nullable().optional(),
+  // Fuentes estructuradas por hecho: [{ title, kind, reference }]
+  sourceList: z.array(z.object({
+    title: z.string().trim().min(1).max(200),
+    kind: z.string().trim().max(40).optional().nullable(),
+    reference: z.string().trim().max(300).optional().nullable(),
+  })).max(50).optional().nullable(),
   // Souvenirs déjà dans la fiche à rattacher au moment (les nouveaux fichiers s'envoient ensuite avec lifeEventId)
   mediaIds: z.array(z.string().min(1)).max(50).optional(),
   submittedByLabel: z.string().trim().min(1).max(120).optional(),
@@ -254,10 +260,12 @@ const emptyToNull = (value: string | null | undefined) => (value === undefined ?
 
 function lifeEventData(payload: z.infer<typeof lifeEventPatchSchema>, reserved: boolean) {
   const common = { notes: emptyToNull(payload.notes), sources: emptyToNull(payload.sources) }
+  const sourceList = payload.sourceList === undefined ? undefined : (payload.sourceList ?? Prisma.DbNull)
   // Naissance, décès, mariage : rien d'autre que les sources et la note
   if (reserved) return common
   return {
     ...common,
+    ...(sourceList !== undefined ? { sourceList } : {}),
     label: emptyToNull(payload.label),
     description: emptyToNull(payload.description),
     date: lifeEventDate(payload.date),

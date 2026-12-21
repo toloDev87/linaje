@@ -20,6 +20,7 @@ import AddLinks from './AddLinks.jsx'
 import { useRevealedFields } from '../hooks/useRevealedFields.js'
 import { endReasonFor, unionUpdate } from '../utils/unionEdit.js'
 import { dictationAvailable, startDictation } from '../utils/dictation.js'
+import { parseSourceList } from '../utils/sourceList.js'
 
 const SUGGESTIONS = [
   { label: t('Baptême'), type: 'baptism' },
@@ -167,6 +168,7 @@ export default function MomentSheet({ person, entry = null, treeId, token, media
       return {
         ...(editing ? {} : { type: milestone.type, ...(milestone.unionId ? { unionId: milestone.unionId } : {}) }),
         sources: sources.trim() || null,
+        sourceList: parseSourceList(sources),
         notes: notes.trim() || null,
         mediaIds: linkedIds,
       }
@@ -189,6 +191,7 @@ export default function MomentSheet({ person, entry = null, treeId, token, media
       datePrecision,
       place: place.trim() || null,
       sources: sources.trim() || null,
+      sourceList: parseSourceList(sources),
       notes: notes.trim() || null,
       mediaIds: linkedIds,
       ...(!isAdmin && name.trim() ? { submittedByLabel: name.trim() } : {}),

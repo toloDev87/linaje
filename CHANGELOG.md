@@ -17,6 +17,8 @@ Notable changes to Parenthèse. Dates are in YYYY-MM-DD format.
 - Wedding anniversary reminder: the profile says when today is the wedding day of one of its unions.
 - Family map: people can store the coordinates of their birthplace (`birthLat` / `birthLng`), and the tree settings show them on a map with a count per place. Merging duplicates now lets you pick which candidate to merge with when there is more than one.
 - Book of profiles: a window in the tree settings lists every person, one per page, ready to print.
+- Voice dictation in the moment note, using the browser's speech recognition when it is available.
+- Structured sources per event: each line of the sources text is also stored as `{ title, kind, reference }` in `sourceList`.
 
 ## 0.1.0 (2026-12-21)
 

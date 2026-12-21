@@ -630,6 +630,8 @@ model LifeEvent {
   description           String?
   notes                 String?
   sources               String?
+  // Fuentes estructuradas por hecho: [{ title, kind, reference }] en JSON (opcional)
+  sourceList            Json?
   // Ancien rattachement d'une seule photo (17/10), remplacé par media_items.lifeEventId
   mediaId               String?
   // Moment proposé par la famille : « pending » jusqu'à la relecture de l'administrateur
