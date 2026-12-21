@@ -51,7 +51,11 @@ decida si se usa.
 ## Bloqueos
 
 - `linaje.es` no resuelve en DNS: comprobar en un registrador.
-- CI está `active` pero no se dispara con los push a `main` (varios push y ningún run en
-  `actions/runs`; el workflow no tiene `workflow_dispatch`, así que tampoco se puede lanzar a
-  mano). Los tests se pasan en local. Investigar antes de confiar en CI.
 - `docs/immich-memories.md`: falta validar contra una instancia Immich real.
+
+## CI
+
+CI se dispara con los push a `main` y está en verde (6/6 jobs). En un fork, GitHub no dispara
+los workflows con `push` hasta que el archivo se quita y se vuelve a poner (workaround conocido:
+`git rm .github/workflows/ci.yml`, commit, push, restaurar, commit, push). Pasó el 21 dic y
+después funciona solo. `workflow_dispatch` añadido para lanzarlo a mano.
