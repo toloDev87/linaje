@@ -14,10 +14,11 @@ el renombrado de la marca, ya subido a `origin/main`. `origin` = `toloDev87/lina
 `linaje-vX.Y.Z` (prefijo propio, para no chocar con las `vX.Y.Z` del autor original).
 
 Hecho en esta sesión: locale `es` completo (diccionario, parentescos, correos), apellidos a la
-española (`apellido1`/`apellido2`, herencia, ficha, búsqueda, duplicados, GEDCOM), PWA
+ española (`apellido1`/`apellido2`, herencia, ficha, búsqueda, duplicados, GEDCOM), PWA
 (manifest y service worker), matrimonio religioso como momento, estadísticas del árbol,
-fusión de duplicados y el arreglo de `fresh-install.yml`.
-Verde: lint, 839 tests de frontend, 504 de backend, build y design-system check.
+fusión de duplicados, impresión de la ficha, recordatorio de aniversario de boda y el arreglo
+de `fresh-install.yml`.
+Verde: lint, 842 tests de frontend, 504 de backend, build y design-system check.
 
 ## Siguiente paso
 
@@ -27,8 +28,10 @@ personas (hoy solo hay `birthPlace`/`deathPlace` como texto).
 ## Pendientes
 
 - Mapa de la familia: hace falta un campo de coordenadas o geocodificar los lugares.
-- Fuentes estructuradas por hecho; libro PDF; entrevistas guiadas; recordatorios de
-  aniversarios; dictado por voz.
+- Fuentes estructuradas por hecho: hoy son texto libre en los momentos (`sources`).
+- Libro PDF: hecho imprimir la ficha; falta un libro con varias fichas.
+- Entrevistas guiadas: ya existen las demandas familiares (`FamilyAsk`).
+- Dictado por voz: ya existe grabar audio en `FamilyAsk`; falta transcribir.
 - PWA: probar la instalación en un móvil real.
 - Fusión de duplicados: el botón de la ficha fusiona con el primer candidato y pide
   confirmación; falta poder elegir entre varios candidatos.

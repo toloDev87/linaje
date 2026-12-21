@@ -11,6 +11,10 @@ Notable changes to Parenthèse. Dates are in YYYY-MM-DD format.
 - `fresh-install.yml` clones `toloDev87/linaje` instead of the original repository, so the workflow's `cd linaje` finds the folder again.
 - Installable app (PWA): a web manifest with the Linaje icons, and a service worker that keeps the page and the build files so the app opens without a network. API calls are never cached.
 - Religious marriage as a life event (`religious_marriage`), offered next to baptism in the moment sheet.
+- Tree statistics in the tree settings: people, living people, unions, birth years and the most common surnames.
+- Merge two duplicate people: a button in the profile moves unions, filiations, media, tags and moments to the other person and deletes the duplicate (`POST /trees/:id/persons/:personId/merge`).
+- Print the profile: a print stylesheet hides the controls and a button in the profile opens the browser print dialog.
+- Wedding anniversary reminder: the profile says when today is the wedding day of one of its unions.
 
 ## 0.1.0 (2026-12-21)
 
