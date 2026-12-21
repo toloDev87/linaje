@@ -131,4 +131,7 @@ export default {
   "Lieu sans nom": "Ort ohne Namen",
   "Carte de la famille": "Familienkarte",
   "Lieux de naissance avec coordonnées": "Geburtsorte mit Koordinaten",
+  "Imprimer le livre des fiches": "Das Buch der Profile drucken",
+  "Ouvre la fenêtre d’impression avec toutes les fiches, une par page.": "Öffnet den Druckdialog mit allen Profilen, eines pro Seite.",
+  "Imprimer": "Drucken",
 }

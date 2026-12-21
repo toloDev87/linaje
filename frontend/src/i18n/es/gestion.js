@@ -139,4 +139,7 @@ export default {
   "Lieu sans nom": "Lugar sin nombre",
   "Carte de la famille": "Mapa de la familia",
   "Lieux de naissance avec coordonnées": "Lugares de nacimiento con coordenadas",
+  "Imprimer le livre des fiches": "Imprimir el libro de fichas",
+  "Ouvre la fenêtre d’impression avec toutes les fiches, une par page.": "Abre la ventana de impresión con todas las fichas, una por página.",
+  "Imprimer": "Imprimir",
 }

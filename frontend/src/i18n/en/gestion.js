@@ -139,4 +139,7 @@ export default {
   "Lieu sans nom": "Unnamed place",
   "Carte de la famille": "Family map",
   "Lieux de naissance avec coordonnées": "Birthplaces with coordinates",
+  "Imprimer le livre des fiches": "Print the book of profiles",
+  "Ouvre la fenêtre d’impression avec toutes les fiches, une par page.": "Opens the print dialog with every profile, one per page.",
+  "Imprimer": "Print",
 }

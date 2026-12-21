@@ -137,4 +137,7 @@ export default {
   "Lieu sans nom": "未命名地点",
   "Carte de la famille": "家族地图",
   "Lieux de naissance avec coordonnées": "带坐标的出生地",
+  "Imprimer le livre des fiches": "打印档案册",
+  "Ouvre la fenêtre d’impression avec toutes les fiches, une par page.": "打开打印窗口，每页一份档案。",
+  "Imprimer": "打印",
 }

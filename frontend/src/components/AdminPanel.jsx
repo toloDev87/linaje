@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { Download, ImagePlus, Trash2, Unplug } from 'lucide-react'
+import { Download, ImagePlus, Printer, Trash2, Unplug } from 'lucide-react'
 import './SettingsPanels.css'
 import {
   deleteTree,
@@ -759,6 +759,18 @@ const AdminPanel = ({
                         <button type="button" className="pz-btn pz-btn--secondary pz-btn--sm" onClick={handleExportZip} disabled={saving}>
                           <Download size={15} aria-hidden="true" />
                           {t('Télécharger .zip')}
+                        </button>
+                      </div>
+                    </div>
+                    <div className="ts-row">
+                      <div className="ts-row-text">
+                        <strong>{t('Imprimer le livre des fiches')}</strong>
+                        <p className="pz-small">{t('Ouvre la fenêtre d’impression avec toutes les fiches, une par page.')}</p>
+                      </div>
+                      <div className="ts-row-actions">
+                        <button type="button" className="pz-btn pz-btn--secondary pz-btn--sm" onClick={() => window.print()} disabled={saving}>
+                          <Printer size={15} aria-hidden="true" />
+                          {t('Imprimer')}
                         </button>
                       </div>
                     </div>
