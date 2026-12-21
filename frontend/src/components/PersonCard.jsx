@@ -602,6 +602,16 @@ const PersonCard = ({
     return parts.length ? parts.reduce((line, part) => <>{line}{' '}–{'\u2060\u00a0'}{part}</>) : null
   })()
   const birthday = birthdayToday(person)
+  // Aniversario de boda hoy: el día y el mes del inicio de una unión
+  const weddingToday = (() => {
+    const now = new Date()
+    const month = now.getMonth() + 1
+    const day = now.getDate()
+    return personUnions.find((union) => {
+      const match = String(union.startDate ?? '').slice(0, 10).match(/^(\d{4})-(\d{2})-(\d{2})$/)
+      return match && Number(match[2]) === month && Number(match[3]) === day
+    })
+  })()
   const ageLabel = birthday
     ? t('{age} ans aujourd’hui', { age: birthday.age })
     : ageText(age, ageBound(person.birthDatePrecision, person.isAlive ? null : person.deathDatePrecision), { atDeath: !person.isAlive })
@@ -609,6 +619,7 @@ const PersonCard = ({
     person.nickname && { key: 'nick', node: <em className="pc-nick"><bdi>{person.nickname}</bdi></em>, nowrap: true },
     lifeLine && { key: 'life', node: lifeLine },
     ageLabel && { key: 'age', node: ageLabel, nowrap: true },
+    weddingToday && { key: 'wedding', node: t('Anniversaire de mariage aujourd’hui'), nowrap: true },
   ].filter(Boolean)
 
   const renderRelationRow = (target, relationType, meta, removable = true) => (

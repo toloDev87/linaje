@@ -499,4 +499,5 @@ export default {
   "{name} a été fusionné avec {other}.": "{name} 已与 {other} 合并。",
   "La fusion n’a pas abouti. Réessayez.": "合并未成功，请重试。",
   "Imprimer la fiche": "打印档案",
+  "Anniversaire de mariage aujourd’hui": "今天结婚纪念日",
 }

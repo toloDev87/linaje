@@ -503,4 +503,5 @@ export default {
   "{name} a été fusionné avec {other}.": "{name} è stato unito con {other}.",
   "La fusion n’a pas abouti. Réessayez.": "L’unione non è riuscita. Riprova.",
   "Imprimer la fiche": "Stampa la scheda",
+  "Anniversaire de mariage aujourd’hui": "Anniversario di matrimonio oggi",
 }

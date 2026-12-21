@@ -499,4 +499,5 @@ export default {
   "{name} a été fusionné avec {other}.": "{name} se ha fusionado con {other}.",
   "La fusion n’a pas abouti. Réessayez.": "La fusión no ha funcionado. Inténtelo de nuevo.",
   "Imprimer la fiche": "Imprimir la ficha",
+  "Anniversaire de mariage aujourd’hui": "Aniversario de boda hoy",
 }

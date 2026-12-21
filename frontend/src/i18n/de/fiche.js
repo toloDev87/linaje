@@ -492,4 +492,5 @@ export default {
   "{name} a été fusionné avec {other}.": "{name} wurde mit {other} zusammengeführt.",
   "La fusion n’a pas abouti. Réessayez.": "Die Zusammenführung hat nicht geklappt. Versuche es erneut.",
   "Imprimer la fiche": "Profil drucken",
+  "Anniversaire de mariage aujourd’hui": "Heute Hochzeitstag",
 }
