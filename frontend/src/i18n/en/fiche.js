@@ -498,4 +498,5 @@ export default {
   "Fusionner {name} avec {other} ? Les deux fiches deviennent une seule.": "Merge {name} with {other}? The two profiles become one.",
   "{name} a été fusionné avec {other}.": "{name} was merged with {other}.",
   "La fusion n’a pas abouti. Réessayez.": "The merge did not go through. Try again.",
+  "Imprimer la fiche": "Print profile",
 }

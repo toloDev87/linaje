@@ -498,4 +498,5 @@ export default {
   "Fusionner {name} avec {other} ? Les deux fiches deviennent une seule.": "¿Fusionar {name} con {other}? Las dos fichas se convierten en una.",
   "{name} a été fusionné avec {other}.": "{name} se ha fusionado con {other}.",
   "La fusion n’a pas abouti. Réessayez.": "La fusión no ha funcionado. Inténtelo de nuevo.",
+  "Imprimer la fiche": "Imprimir la ficha",
 }

@@ -1,0 +1,32 @@
+/* Impresión: la ficha y el árbol salen en papel sin los mandos de la interfaz. */
+@media print {
+  .pz-navbar,
+  .pz-toolbar,
+  .pz-lang,
+  .pz-btn,
+  .pc-foot,
+  .pc-tabs,
+  .ts-window,
+  .ms-sheet,
+  .pz-toast {
+    display: none !important;
+  }
+
+  html,
+  body {
+    background: var(--pz-surface) !important;
+  }
+
+  .pc-card,
+  .pz-card {
+    border: 1px solid var(--pz-line-strong) !important;
+    box-shadow: none !important;
+    break-inside: avoid;
+  }
+
+  a[href]::after {
+    content: ' (' attr(href) ')';
+    font-size: var(--pz-text-meta);
+    color: var(--pz-muted);
+  }
+}

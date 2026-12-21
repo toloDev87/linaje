@@ -491,4 +491,5 @@ export default {
   "Fusionner {name} avec {other} ? Les deux fiches deviennent une seule.": "{name} mit {other} zusammenführen? Die beiden Profile werden eins.",
   "{name} a été fusionné avec {other}.": "{name} wurde mit {other} zusammengeführt.",
   "La fusion n’a pas abouti. Réessayez.": "Die Zusammenführung hat nicht geklappt. Versuche es erneut.",
+  "Imprimer la fiche": "Profil drucken",
 }

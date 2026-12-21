@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef, forwardRef } from 'react'
 import { createPortal } from 'react-dom'
-import { Save, Trash2, Plus, X, Search, Check, Play, ImagePlus, Camera, Crop, Sparkles, ChevronLeft, ChevronRight, Pencil, Send, Crosshair, EyeOff, Lock } from 'lucide-react'
+import { Save, Trash2, Plus, X, Search, Check, Play, ImagePlus, Camera, Crop, Sparkles, ChevronLeft, ChevronRight, Pencil, Send, Crosshair, EyeOff, Lock, Printer } from 'lucide-react'
 import { getParents, getChildren, getPersonUnions, getPersonMedias, getPersonTaggedMedias, getDemoLife, getPersonById, filiations, persons, unions } from '../data/mockData'
 import { deleteLifeEvent, fetchPersonLife } from '../api/treeApi.js'
 import LifeTimeline from './LifeTimeline.jsx'
@@ -1159,6 +1159,10 @@ const PersonCard = ({
               {t('Fusionner avec un doublon')}
             </button>
           )}
+          <button type="button" className="pz-btn pz-btn--ghost pz-btn--sm" onClick={() => window.print()}>
+            <Printer size={15} strokeWidth={2} />
+            {t('Imprimer la fiche')}
+          </button>
           {isAdmin && (
             <button type="button" className="pz-btn pz-btn--danger-ghost pz-btn--sm" onClick={handleDelete}>
               <Trash2 size={15} strokeWidth={2} />

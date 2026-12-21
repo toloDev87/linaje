@@ -502,4 +502,5 @@ export default {
   "Fusionner {name} avec {other} ? Les deux fiches deviennent une seule.": "Unire {name} con {other}? Le due schede diventano una.",
   "{name} a été fusionné avec {other}.": "{name} è stato unito con {other}.",
   "La fusion n’a pas abouti. Réessayez.": "L’unione non è riuscita. Riprova.",
+  "Imprimer la fiche": "Stampa la scheda",
 }
