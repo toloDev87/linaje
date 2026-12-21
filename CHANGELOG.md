@@ -2,7 +2,7 @@
 
 Notable changes to Parenthèse. Dates are in YYYY-MM-DD format.
 
-## Unreleased
+## 0.1.0 (2026-12-21)
 
 ### Linaje
 
