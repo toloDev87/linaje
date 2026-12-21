@@ -57,6 +57,7 @@ import {
   updateParentChildLink,
   deleteParentChildLink,
   deletePerson,
+  mergePerson,
   deleteUnion,
   deleteTree,
   createPerson,
@@ -130,6 +131,7 @@ import { kinSlots, singleParentGroup } from './utils/kinSlots'
 import { buildAnnotationBatch, isEmptyBatch, newBatchKey, readPendingBatch, writePendingBatch, clearPendingBatch, isFinalFailure } from './utils/annotationBatch'
 import { kinAvailability, remainingParentSex } from './utils/kinForm'
 import { childSurnames } from './utils/spanishSurnames.js'
+import { findLikelyDuplicates } from './utils/duplicates.js'
 import { kinLabel, kinPeople } from './utils/kinPeople'
 import ProposalCard from './components/ProposalCard'
 import { summarizeChanges } from './utils/proposalSummary'
@@ -2632,6 +2634,30 @@ function App() {
     tree.setSelectedPerson(null)
   }, [auth.userAuth.token, undoable.start, tree.canEditCurrentTree, tree.treeContext.accessToken, tree.treeContext.treeId, isDemoMode]) // eslint-disable-line react-hooks/exhaustive-deps
 
+  const handlePersonMerge = useCallback(async (person) => {
+    const { treeId, accessToken } = tree.treeContext
+    if (!tree.canEditCurrentTree || !treeId || !accessToken || !person) return
+    const candidates = findLikelyDuplicates(persons, person.firstName, person.lastName)
+      .filter((candidate) => String(candidate.id) !== String(person.id))
+    if (candidates.length === 0) {
+      notify(t('Aucun doublon probable pour {name}.', { name: shortNameLabel(person) }))
+      return
+    }
+    const target = candidates[0]
+    const confirmed = window.confirm(t('Fusionner {name} avec {other} ? Les deux fiches deviennent une seule.', {
+      name: shortNameLabel(person),
+      other: shortNameLabel(target),
+    }))
+    if (!confirmed) return
+    try {
+      await mergePerson(treeId, person.id, target.id, accessToken)
+      await refreshKeepingSelection({ relayout: true })
+      notify(t('{name} a été fusionné avec {other}.', { name: shortNameLabel(person), other: shortNameLabel(target) }))
+    } catch {
+      notify(t('La fusion n’a pas abouti. Réessayez.'))
+    }
+  }, [auth.userAuth.token, tree.canEditCurrentTree, tree.treeContext.accessToken, tree.treeContext.treeId, persons]) // eslint-disable-line react-hooks/exhaustive-deps
+
   const handleMediaDelete = useCallback((mediaId) => {
     const personId = tree.selectedPerson?.id
     const { treeId, accessToken } = tree.treeContext
@@ -4376,6 +4402,7 @@ function App() {
           isAdmin={userRole.isAdmin && !familyPreview}
           onSave={handlePersonSave}
           onDelete={handlePersonDelete}
+          onMerge={handlePersonMerge}
           onAddRelation={handleAddRelation}
           onRemoveRelation={handleRemoveRelation}
           onSetParentage={handleSetParentage}

@@ -7,6 +7,7 @@ import { z } from 'zod'
 import { env } from '../config/env.js'
 import { hashPassword, verifyPassword } from '../lib/auth.js'
 import { softDeletePersonCascade, softDeleteUnionCascade } from '../lib/entity-deletion.js'
+import { mergePersonInto } from '../lib/merge-person.js'
 import { removeStoredFile } from '../lib/media-files.js'
 import { matchSharePassword } from '../lib/password-variants.js'
 import { decryptSharePassword, encryptSharePassword } from '../lib/share-password.js'
@@ -1763,6 +1764,50 @@ export const treeRoutes: FastifyPluginAsync = async (app) => {
         medias: deleted.medias,
       },
     })
+  })
+
+  app.post('/trees/:id/persons/:personId/merge', async (request, reply) => {
+    const user = requireUser(request, reply)
+    if (!user) {
+      return
+    }
+
+    const params = personParamsSchema.safeParse(request.params)
+    if (!params.success) {
+      return reply.code(400).send({ error: 'invalid_params' })
+    }
+
+    const payload = z.object({ into: z.string().min(1) }).safeParse(request.body)
+    if (!payload.success) {
+      return reply.code(400).send({ error: 'invalid_payload', details: payload.error.flatten() })
+    }
+
+    const membership = await getAdminMembership(app, user.userId, params.data.id)
+    if (!hasActiveAdminMembership(membership)) {
+      return reply.code(403).send({ error: 'forbidden' })
+    }
+
+    const merged = await app.prisma.$transaction((tx) =>
+      mergePersonInto(tx, params.data.id, payload.data.into, params.data.personId, user.userId),
+    )
+
+    if (!merged) {
+      return reply.code(404).send({ error: 'person_not_found' })
+    }
+
+    await app.prisma.auditLog.create({
+      data: {
+        treeId: params.data.id,
+        actorType: 'user',
+        actorId: user.userId,
+        action: 'person_merged',
+        entityType: 'person',
+        entityId: payload.data.into,
+        payloadJson: { dropped: params.data.personId, ...merged },
+      },
+    })
+
+    return reply.send({ ok: true, merged })
   })
 
   app.post('/trees/:id/unions', async (request, reply) => {

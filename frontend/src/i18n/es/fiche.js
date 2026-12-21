@@ -493,4 +493,9 @@ export default {
   "au plus {age} ans au décès": 'como mucho {age} años al fallecer',
   "Une année (1950), une date ({exemple}), un mois (mars 1950), « vers 1920 », « après 1945 » ou « entre 1900 et 1910 »": 'Un año (1950), una fecha ({exemple}), un mes (marzo de 1950), «hacia 1920», «después de 1945» o «entre 1900 y 1910»',
   '{exemple} ou après 1945': '{exemple} o después de 1945',
+  "Fusionner avec un doublon": "Fusionar con un duplicado",
+  "Aucun doublon probable pour {name}.": "Ningún duplicado probable para {name}.",
+  "Fusionner {name} avec {other} ? Les deux fiches deviennent une seule.": "¿Fusionar {name} con {other}? Las dos fichas se convierten en una.",
+  "{name} a été fusionné avec {other}.": "{name} se ha fusionado con {other}.",
+  "La fusion n’a pas abouti. Réessayez.": "La fusión no ha funcionado. Inténtelo de nuevo.",
 }

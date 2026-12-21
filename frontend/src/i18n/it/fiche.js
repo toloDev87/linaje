@@ -497,4 +497,9 @@ export default {
   "au plus {age} ans au décès": "al massimo {age} anni alla morte",
   "Une année (1950), une date ({exemple}), un mois (mars 1950), « vers 1920 », « après 1945 » ou « entre 1900 et 1910 »": "Un anno (1950), una data ({exemple}), un mese (marzo 1950), «circa 1920», «dopo il 1945» o «tra il 1900 e il 1910»",
   '{exemple} ou après 1945': '{exemple} o dopo il 1945',
+  "Fusionner avec un doublon": "Unisci con un duplicato",
+  "Aucun doublon probable pour {name}.": "Nessun duplicato probabile per {name}.",
+  "Fusionner {name} avec {other} ? Les deux fiches deviennent une seule.": "Unire {name} con {other}? Le due schede diventano una.",
+  "{name} a été fusionné avec {other}.": "{name} è stato unito con {other}.",
+  "La fusion n’a pas abouti. Réessayez.": "L’unione non è riuscita. Riprova.",
 }

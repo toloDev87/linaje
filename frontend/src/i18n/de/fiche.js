@@ -486,4 +486,9 @@ export default {
   "au plus {age} ans au décès": "höchstens {age} Jahre beim Tod",
   "Une année (1950), une date ({exemple}), un mois (mars 1950), « vers 1920 », « après 1945 » ou « entre 1900 et 1910 »": "Ein Jahr (1950), ein Datum ({exemple}), ein Monat (März 1950), „um 1920“, „nach 1945“ oder „zwischen 1900 und 1910“",
   '{exemple} ou après 1945': '{exemple} oder nach 1945',
+  "Fusionner avec un doublon": "Mit einem Duplikat zusammenführen",
+  "Aucun doublon probable pour {name}.": "Kein wahrscheinliches Duplikat für {name}.",
+  "Fusionner {name} avec {other} ? Les deux fiches deviennent une seule.": "{name} mit {other} zusammenführen? Die beiden Profile werden eins.",
+  "{name} a été fusionné avec {other}.": "{name} wurde mit {other} zusammengeführt.",
+  "La fusion n’a pas abouti. Réessayez.": "Die Zusammenführung hat nicht geklappt. Versuche es erneut.",
 }

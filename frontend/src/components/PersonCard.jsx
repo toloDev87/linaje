@@ -78,6 +78,7 @@ const PersonCard = ({
   isAdmin = false,
   onSave,
   onDelete,
+  onMerge = null,
   onAddRelation,
   onRemoveRelation,
   onSetParentage,
@@ -395,7 +396,6 @@ const PersonCard = ({
     if (!onDelete) return
     onDelete(person.id)
   }
-
   const handleAvatarFileChange = async (event) => {
     const file = event.target.files?.[0]
     event.target.value = ''
@@ -1154,6 +1154,11 @@ const PersonCard = ({
       {editMode && saveError && <p className="pc-save-error" role="alert">{saveError}</p>}
       {editMode && (
         <footer className="pc-foot">
+          {isAdmin && onMerge && (
+            <button type="button" className="pz-btn pz-btn--ghost pz-btn--sm" onClick={() => onMerge(person)}>
+              {t('Fusionner avec un doublon')}
+            </button>
+          )}
           {isAdmin && (
             <button type="button" className="pz-btn pz-btn--danger-ghost pz-btn--sm" onClick={handleDelete}>
               <Trash2 size={15} strokeWidth={2} />

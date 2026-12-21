@@ -220,6 +220,16 @@ export async function deletePerson(treeId, personId, token, { keepalive = false 
   return data
 }
 
+export async function mergePerson(treeId, personId, into, token) {
+  const data = await apiRequest(`/trees/${encodeURIComponent(treeId)}/persons/${encodeURIComponent(personId)}/merge`, {
+    method: 'POST',
+    body: { into },
+    headers: bearer(token),
+  })
+
+  return data
+}
+
 export async function createUnion(treeId, payload, token) {
   const data = await apiRequest(`/trees/${encodeURIComponent(treeId)}/unions`, {
     method: 'POST',

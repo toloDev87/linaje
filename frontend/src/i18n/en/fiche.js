@@ -493,4 +493,9 @@ export default {
   "au plus {age} ans au décès": "at most {age} at death",
   "Une année (1950), une date ({exemple}), un mois (mars 1950), « vers 1920 », « après 1945 » ou « entre 1900 et 1910 »": "A year (1950), a date ({exemple}), a month (March 1950), “about 1920”, “after 1945” or “between 1900 and 1910”",
   '{exemple} ou après 1945': '{exemple} or after 1945',
+  "Fusionner avec un doublon": "Merge with a duplicate",
+  "Aucun doublon probable pour {name}.": "No likely duplicate for {name}.",
+  "Fusionner {name} avec {other} ? Les deux fiches deviennent une seule.": "Merge {name} with {other}? The two profiles become one.",
+  "{name} a été fusionné avec {other}.": "{name} was merged with {other}.",
+  "La fusion n’a pas abouti. Réessayez.": "The merge did not go through. Try again.",
 }

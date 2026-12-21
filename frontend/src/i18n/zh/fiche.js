@@ -493,4 +493,9 @@ export default {
   "au plus {age} ans au décès": "去世时至多{age}岁",
   "Une année (1950), une date ({exemple}), un mois (mars 1950), « vers 1920 », « après 1945 » ou « entre 1900 et 1910 »": "年份（1950）、日期（{exemple}）、月份（1950年3月）、“约1920”、“1945年后”或“从1900到1910”",
   '{exemple} ou après 1945': '{exemple} 或 1945年后',
+  "Fusionner avec un doublon": "与重复项合并",
+  "Aucun doublon probable pour {name}.": "{name} 没有可能的重复项。",
+  "Fusionner {name} avec {other} ? Les deux fiches deviennent une seule.": "将 {name} 与 {other} 合并？两份档案将合为一份。",
+  "{name} a été fusionné avec {other}.": "{name} 已与 {other} 合并。",
+  "La fusion n’a pas abouti. Réessayez.": "合并未成功，请重试。",
 }
