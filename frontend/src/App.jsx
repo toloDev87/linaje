@@ -2643,7 +2643,16 @@ function App() {
       notify(t('Aucun doublon probable pour {name}.', { name: shortNameLabel(person) }))
       return
     }
-    const target = candidates[0]
+    // Varios candidatos: se elige el destino por su nombre y año
+    let target = candidates[0]
+    if (candidates.length > 1) {
+      const options = candidates.map((candidate, index) => `${index + 1}. ${treeNameLabel(candidate)}${candidate.birthYear ? ` (${candidate.birthYear})` : ''}`).join('\n')
+      const answer = window.prompt(`${t('Fusionner {name} avec qui ? Écrivez le numéro.', { name: shortNameLabel(person) })}\n\n${options}`, '1')
+      if (answer === null) return
+      const index = Number(answer) - 1
+      if (!Number.isInteger(index) || index < 0 || index >= candidates.length) return
+      target = candidates[index]
+    }
     const confirmed = window.confirm(t('Fusionner {name} avec {other} ? Les deux fiches deviennent une seule.', {
       name: shortNameLabel(person),
       other: shortNameLabel(target),
@@ -4588,6 +4597,7 @@ function App() {
         livingCount={adminPanelVisible ? persons.filter((person) => isLiving(person)).length : 0}
         discreetCount={adminPanelVisible ? discreetCount(persons) : 0}
         stats={adminPanelVisible ? treeStats(persons, unions, filiations) : null}
+        mapPersons={adminPanelVisible ? persons : null}
         onOpenLiving={livingPrivacy ? () => setLivingVisible(true) : null}
         onClose={() => setAdminPanelVisible(false)}
         surnameShown={tree.treeContext.surnameShown}

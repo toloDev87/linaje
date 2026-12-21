@@ -1,0 +1,41 @@
+.fm-map {
+  display: grid;
+  gap: var(--pz-space-12);
+}
+
+.fm-map svg {
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--pz-line);
+  border-radius: var(--pz-radius-control);
+  background: var(--pz-sunken);
+}
+
+.fm-dot {
+  fill: var(--pz-a500);
+  stroke: var(--pz-surface);
+  stroke-width: 1.5;
+}
+
+.fm-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--pz-space-4);
+}
+
+.fm-list li {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--pz-space-8);
+  font-size: var(--pz-text-meta);
+}
+
+.fm-place {
+  color: var(--pz-ink);
+}
+
+.fm-count {
+  color: var(--pz-muted);
+}

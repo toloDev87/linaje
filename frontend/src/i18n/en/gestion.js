@@ -134,4 +134,9 @@ export default {
   "de {from} à {to}": "from {from} to {to}",
   "Noms de famille les plus fréquents": "Most common surnames",
   "Personnes en vie": "Living people",
+  "Aucun lieu de naissance avec coordonnées pour l’instant.": "No birthplace with coordinates yet.",
+  "Carte des lieux de naissance de la famille": "Map of the family’s birthplaces",
+  "Lieu sans nom": "Unnamed place",
+  "Carte de la famille": "Family map",
+  "Lieux de naissance avec coordonnées": "Birthplaces with coordinates",
 }

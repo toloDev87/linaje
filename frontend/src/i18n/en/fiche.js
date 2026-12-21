@@ -500,4 +500,5 @@ export default {
   "La fusion n’a pas abouti. Réessayez.": "The merge did not go through. Try again.",
   "Imprimer la fiche": "Print profile",
   "Anniversaire de mariage aujourd’hui": "Wedding anniversary today",
+  "Fusionner {name} avec qui ? Écrivez le numéro.": "Merge {name} with whom? Type the number.",
 }

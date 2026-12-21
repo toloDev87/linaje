@@ -24,6 +24,8 @@ export type GraphPayload = {
     isDeceased: boolean
     toVerify: boolean
     birthPlace: string | null
+    birthLat: number | null
+    birthLng: number | null
     deathPlace: string | null
     profession: string | null
     region: string | null
@@ -135,6 +137,8 @@ export function buildGraphPayload(
         isDeceased: Boolean(person.isDeceased) && !person.deathDate,
         toVerify: Boolean(person.toVerify),
         birthPlace: person.birthPlace,
+        birthLat: person.birthLat,
+        birthLng: person.birthLng,
         deathPlace: person.deathPlace,
         profession: person.profession,
         region: person.region,
@@ -218,6 +222,8 @@ function maskedPerson(person: Person): GraphPayload['persons'][number] {
     isDeceased: false,
     toVerify: false,
     birthPlace: null,
+    birthLat: null,
+    birthLng: null,
     deathPlace: null,
     profession: null,
     region: null,

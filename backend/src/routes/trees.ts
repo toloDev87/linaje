@@ -131,6 +131,8 @@ const createPersonSchema = z.object({
   isDeceased: z.boolean().optional(),
   toVerify: z.boolean().optional(),
   birthPlace: z.string().max(200).optional().nullable(),
+  birthLat: z.number().min(-90).max(90).optional().nullable(),
+  birthLng: z.number().min(-180).max(180).optional().nullable(),
   deathPlace: z.string().max(200).optional().nullable(),
   profession: z.string().max(200).optional().nullable(),
   region: z.string().max(120).optional().nullable(),
@@ -157,6 +159,8 @@ const patchPersonSchema = z
     // « À vérifier » : la famille n'est pas sûre de cette personne (retour d'Anaïs, 23/10)
     toVerify: z.boolean().optional(),
     birthPlace: z.string().max(200).optional().nullable(),
+    birthLat: z.number().min(-90).max(90).optional().nullable(),
+    birthLng: z.number().min(-180).max(180).optional().nullable(),
     deathPlace: z.string().max(200).optional().nullable(),
     profession: z.string().max(200).optional().nullable(),
     region: z.string().max(120).optional().nullable(),
@@ -1517,6 +1521,8 @@ export const treeRoutes: FastifyPluginAsync = async (app) => {
         isDeceased: !payload.data.deathDate && Boolean(payload.data.isDeceased),
         toVerify: Boolean(payload.data.toVerify),
         birthPlace: toTrimmedStringOrNull(payload.data.birthPlace),
+        birthLat: payload.data.birthLat ?? null,
+        birthLng: payload.data.birthLng ?? null,
         deathPlace: toTrimmedStringOrNull(payload.data.deathPlace),
         profession: toTrimmedStringOrNull(payload.data.profession),
         region: toTrimmedStringOrNull(payload.data.region),
@@ -1579,6 +1585,8 @@ export const treeRoutes: FastifyPluginAsync = async (app) => {
       isDeceased?: boolean
       toVerify?: boolean
       birthPlace?: string | null
+      birthLat?: number | null
+      birthLng?: number | null
       deathPlace?: string | null
       profession?: string | null
       region?: string | null
@@ -1635,6 +1643,14 @@ export const treeRoutes: FastifyPluginAsync = async (app) => {
 
     if (payload.data.birthPlace !== undefined) {
       data.birthPlace = toTrimmedStringOrNull(payload.data.birthPlace)
+    }
+
+    if (payload.data.birthLat !== undefined) {
+      data.birthLat = payload.data.birthLat
+    }
+
+    if (payload.data.birthLng !== undefined) {
+      data.birthLng = payload.data.birthLng
     }
 
     if (payload.data.deathPlace !== undefined) {

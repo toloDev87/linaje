@@ -1,0 +1,3 @@
+-- AlterTable
+ALTER TABLE "persons" ADD COLUMN "birthLat" DOUBLE PRECISION,
+ADD COLUMN "birthLng" DOUBLE PRECISION;

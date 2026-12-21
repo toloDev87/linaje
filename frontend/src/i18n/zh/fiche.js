@@ -500,4 +500,5 @@ export default {
   "La fusion n’a pas abouti. Réessayez.": "合并未成功，请重试。",
   "Imprimer la fiche": "打印档案",
   "Anniversaire de mariage aujourd’hui": "今天结婚纪念日",
+  "Fusionner {name} avec qui ? Écrivez le numéro.": "将 {name} 与谁合并？请输入编号。",
 }

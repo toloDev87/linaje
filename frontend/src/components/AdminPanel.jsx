@@ -22,6 +22,7 @@ import PzBusy from './PzBusy.jsx'
 import TreeVisitsSection from './TreeVisitsSection.jsx'
 import TreeManagersSection from './TreeManagersSection.jsx'
 import { removeManager } from '../api/managersApi.js'
+import FamilyMap from './FamilyMap.jsx'
 import { t } from '../i18n/index.js'
 import { gedcomSizeError, readGedcomFile } from '../utils/gedcomText.js'
 import { readGedcomBundle, zipErrorMessage } from '../utils/gedcomBundle.js'
@@ -77,6 +78,7 @@ const AdminPanel = ({
   discreetCount = 0,
   onOpenLiving = null,
   stats = null,
+  mapPersons = null,
 }) => {
   const [section, setSection] = useState('tree')
   const sections = [
@@ -681,6 +683,15 @@ const AdminPanel = ({
                           </div>
                         </div>
                       )}
+                      {mapPersons && (
+                        <div className="ts-row">
+                          <div className="ts-row-text">
+                            <strong>{t('Carte de la famille')}</strong>
+                            <span className="pz-sub">{t('Lieux de naissance avec coordonnées')}</span>
+                          </div>
+                        </div>
+                      )}
+                      {mapPersons && <FamilyMap persons={mapPersons} />}
                     </>
                   )}
                 </div>

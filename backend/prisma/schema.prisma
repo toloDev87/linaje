@@ -378,6 +378,9 @@ model Person {
   // « À vérifier » : la famille n'est pas sûre de cette personne et le signale (retour d'Anaïs, 23/10)
   toVerify           Boolean   @default(false)
   birthPlace         String?
+  // Coordenadas del lugar de nacimiento, para el mapa de la familia (opcionales)
+  birthLat           Float?
+  birthLng           Float?
   // Précision d'une date importée (« vers », « avant », « entre »…) et sa borne de fin pour « entre … et … »
   birthDatePrecision String?
   birthDateEnd       DateTime?

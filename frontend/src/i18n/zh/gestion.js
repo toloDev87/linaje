@@ -132,4 +132,9 @@ export default {
   "de {from} à {to}": "从 {from} 到 {to}",
   "Noms de famille les plus fréquents": "最常见的姓氏",
   "Personnes en vie": "在世者",
+  "Aucun lieu de naissance avec coordonnées pour l’instant.": "目前没有带坐标的出生地。",
+  "Carte des lieux de naissance de la famille": "家族出生地地图",
+  "Lieu sans nom": "未命名地点",
+  "Carte de la famille": "家族地图",
+  "Lieux de naissance avec coordonnées": "带坐标的出生地",
 }

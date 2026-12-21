@@ -126,4 +126,9 @@ export default {
   "de {from} à {to}": "von {from} bis {to}",
   "Noms de famille les plus fréquents": "Häufigste Nachnamen",
   "Personnes en vie": "Lebende Personen",
+  "Aucun lieu de naissance avec coordonnées pour l’instant.": "Noch kein Geburtsort mit Koordinaten.",
+  "Carte des lieux de naissance de la famille": "Karte der Geburtsorte der Familie",
+  "Lieu sans nom": "Ort ohne Namen",
+  "Carte de la famille": "Familienkarte",
+  "Lieux de naissance avec coordonnées": "Geburtsorte mit Koordinaten",
 }

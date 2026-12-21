@@ -132,4 +132,9 @@ export default {
   "de {from} à {to}": "dal {from} al {to}",
   "Noms de famille les plus fréquents": "Cognomi più frequenti",
   "Personnes en vie": "Persone viventi",
+  "Aucun lieu de naissance avec coordonnées pour l’instant.": "Nessun luogo di nascita con coordinate per ora.",
+  "Carte des lieux de naissance de la famille": "Mappa dei luoghi di nascita della famiglia",
+  "Lieu sans nom": "Luogo senza nome",
+  "Carte de la famille": "Mappa della famiglia",
+  "Lieux de naissance avec coordonnées": "Luoghi di nascita con coordinate",
 }
