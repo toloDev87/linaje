@@ -9,6 +9,8 @@ export function findLikelyDuplicates(persons = [], firstName = '', lastName = ''
   const last = norm(lastName)
   if (!first || !last) return []
   return persons
-    .filter((p) => !p.ghost && norm(p.firstName) === first && (norm(p.lastName) === last || norm(p.birthName) === last))
+    .filter((p) => !p.ghost && norm(p.firstName) === first
+      && (norm(p.lastName) === last || norm(p.birthName) === last
+        || norm(p.apellido1) === last || norm(p.apellido2) === last))
     .slice(0, 3)
 }

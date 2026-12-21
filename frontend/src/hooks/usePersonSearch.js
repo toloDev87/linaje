@@ -64,10 +64,14 @@ function fieldsOf(person) {
   const firstName = fold(person.firstName)
   const lastName = fold(person.lastName)
   const birthName = fold(person.birthName)
+  const apellido1 = fold(person.apellido1)
+  const apellido2 = fold(person.apellido2)
   return {
     firstName,
     lastName,
     birthName: birthName !== lastName ? birthName : '',
+    apellido1: apellido1 !== lastName ? apellido1 : '',
+    apellido2: apellido2 !== lastName ? apellido2 : '',
     // Les deux ordres : « andre dupont » et « dupont andre », l'ordre des registres. Un nom d'Asie de l'Est
     // s'écrit aussi d'un seul tenant : « 陳港生 »
     names: [`${firstName} ${lastName}`.trim(), `${lastName} ${firstName}`.trim(), ...(EAST_ASIAN.test(firstName + lastName) ? [`${lastName}${firstName}`] : [])],
@@ -87,7 +91,7 @@ const wordsOf = (text) => text.split(' ').filter(Boolean)
 const startsAWord = (text, q) => text === q || text.startsWith(q) || text.includes(` ${q}`)
 // Chaque mot de la requête commence un mot du nom, dans n'importe quel ordre : « martin jean pierre »
 const everyWordInName = (f, q) => {
-  const nameWords = wordsOf([f.firstName, f.lastName, f.birthName, f.nickname].join(' '))
+  const nameWords = wordsOf([f.firstName, f.lastName, f.birthName, f.apellido1, f.apellido2, f.nickname].join(' '))
   const queryWords = wordsOf(q)
   return queryWords.length > 1 && queryWords.every((word) => nameWords.some((name) => name.startsWith(word)))
 }
@@ -153,7 +157,7 @@ function calculateScore(query, person) {
   return score
 }
 
-const matchesName = (f, q) => f.names.some((name) => name.includes(q)) || f.firstName.startsWith(q) || f.lastName.startsWith(q) || everyWordInName(f, q)
+const matchesName = (f, q) => f.names.some((name) => name.includes(q)) || f.firstName.startsWith(q) || f.lastName.startsWith(q) || f.apellido1.startsWith(q) || f.apellido2.startsWith(q) || everyWordInName(f, q)
 const matchesBirthName = (f, q) => Boolean(f.birthName) && (f.birthName.startsWith(q) || f.birthNames.some((name) => name.startsWith(q)))
 
 /**

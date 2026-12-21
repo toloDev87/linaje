@@ -24,9 +24,8 @@ Mapa de la familia (`geoMedia.js` ya proyecta Mercator) o estadísticas del árb
 
 ## Pendientes
 
-- Apellidos a la española: hecho lo básico (`apellido1`/`apellido2` en el schema, herencia padre+madre
-  al añadir un hijo, `SURN` en GEDCOM). Falta editar los dos apellidos en la ficha de una persona
-  existente y usarlos en búsqueda y duplicados.
+- Apellidos a la española: hecho (`apellido1`/`apellido2` en el schema, herencia padre+madre
+  al añadir un hijo, edición en la ficha, búsqueda, duplicados y `SURN` en GEDCOM).
 - PWA: hecho el manifest y el service worker (página y archivos del build; la API nunca se guarda).
   Falta probar la instalación en un móvil real.
 - Mapa de la familia (`geoMedia.js` ya proyecta Mercator); estadísticas del árbol;

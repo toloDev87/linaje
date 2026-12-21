@@ -43,6 +43,8 @@ export default {
   'adoptée': 'adottata',
   'Adopté(e)': 'Adottato/a',
   'Nom de naissance': 'Cognome di nascita',
+  'Apellido 1': 'Primo cognome',
+  'Apellido 2': 'Secondo cognome',
   'Surnom': 'Soprannome',
   'Loulou': 'Lulu',
   'Statut': 'Stato',

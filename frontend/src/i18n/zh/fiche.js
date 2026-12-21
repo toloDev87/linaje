@@ -43,6 +43,8 @@ export default {
   'adoptée': '被收养',
   'Adopté(e)': '收养',
   'Nom de naissance': '原姓',
+  "Apellido 1": "第一姓",
+  "Apellido 2": "第二姓",
   'Surnom': '小名',
   'Loulou': '小欢',
   'Statut': '状态',
