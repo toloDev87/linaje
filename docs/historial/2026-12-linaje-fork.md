@@ -56,3 +56,20 @@
   README y `brandUrl`; se corrigió a `toloDev87/linaje` y `PARENTHESE_*` → `LINAJE_*`.
 - Verde: lint (0 hard-coded), frontend 829/829, backend 501 (145 skipped sin BD), build,
   design-system check.
+
+## Versión y Actions (21 dic 2026)
+
+- El repo es fork (`isFork: true`, padre `IliesAllali/parenthese`) y GitBoard no ofrece versión
+  en forks: `VersionSource.offersRepoVersion` (`ProjectVersion.swift:17`) exige `!isFork`, y
+  `RepoItem.isFork` también es cierto por tener remoto `upstream`. No hay `package.json` en la
+  raíz, así que la versión solo puede vivir en la etiqueta y en `CHANGELOG.md`.
+- Numeración propia con prefijo: `linaje-v0.1.0`, etiqueta anotada sobre el commit que cierra
+  `## Unreleased` → `## 0.1.0 (2026-12-21)`. Las `v1.5.5`–`v1.8.0` son del autor original y
+  están idénticas en `origin` y `upstream`: usar `v1.9.0` habría chocado al hacer
+  `git fetch upstream --tags`. Nunca `git push upstream --tags`.
+- Actions: solo **CI** activado (sin secretos, `contents: read`). Los otros cuatro siguen
+  desactivados: `Images` publica en `ghcr.io/iliesallali/*`, el namespace del autor original; `Deploy Hostinger` pide secretos
+  `HOSTINGER_*` y `SSH_KNOWN_HOSTS` que no existen en el fork; `Storybook sur GitHub Pages` no
+  tiene Pages configurado (la API da 404); `Fresh install` clona `IliesAllali/parenthese` y
+  luego hace `cd linaje`, que no existe tras ese clone (desajuste del renombrado).
+- `main` no está protegida: sin CI, cualquier push entra directo.

@@ -9,23 +9,16 @@
 ## Estado
 
 `toloDev87/linaje`, directorio `~/Projects/web/linaje`. `main` = `upstream/main` (ea4f35b) más
-el renombrado de la marca, ya hecho y en staging. `origin` = `toloDev87/linaje`,
-`upstream` = `IliesAllali/parenthese`.
-
-Renombrado: `Parenthèse` → `Linaje` en 149 ficheros, icono nuevo (árbol pixel-art) y lockup con
-el wordmark en Newsreader, favicon, símbolo de carga, Storybook, GEDCOM (`1 SOUR Linaje`),
-cookies `linaje_*`, localStorage y variables `LINAJE_*`. El `og:image` genérico lo escribe ahora
-el servidor con el origen de la instancia. No se tocaron: `LICENSE`, el dominio `parenthese.io`,
-el HKDF de `sealed-secret.ts`, el `appId` de WikiTree ni las URLs de upstream.
+el renombrado de la marca, ya subido a `origin/main`. `origin` = `toloDev87/linaje`,
+`upstream` = `IliesAllali/parenthese`. La versión vive en `CHANGELOG.md` y en etiquetas
+`linaje-vX.Y.Z` (prefijo propio, para no chocar con las `vX.Y.Z` del autor original).
 
 ## Siguiente paso
 
-Commitear y subir el renombrado (mensaje propuesto: `Renombra el proyecto a Linaje con su
-icono`). Después, el locale `es`.
+El locale `es`: diccionario en `frontend/src/i18n/` y nombres de parentesco en `utils/kinship/`.
 
 ## Pendientes
 
-- Locale `es`: diccionario en `frontend/src/i18n/`, nombres de parentesco en `utils/kinship/`.
 - Apellidos a la española: `apellido1` (padre) + `apellido2` (madre) y herencia en el alta de un
   hijo. Toca schema + migración, formulario, prefill (`kinForm.js`), GEDCOM, búsqueda y
   duplicados. Hoy hay `lastName` + `birthName` con el "nom d'usage" francés.
@@ -33,6 +26,13 @@ icono`). Después, el locale `es`.
   fusión de duplicados; "¿cómo estamos emparentados?" sobre `galaxy/pathfinding.js`.
 - Bautismo y matrimonio religioso; fuentes estructuradas por hecho; libro PDF; entrevistas
   guiadas; recordatorios de aniversarios; dictado por voz.
+
+## Actions
+
+Solo **CI** está activo. Los otros cuatro siguen desactivados a propósito: `Images` publica en
+`ghcr.io/iliesallali/*` (namespace del autor original); `Deploy Hostinger` necesita secretos
+que no existen en el fork; `Storybook sur GitHub Pages` no tiene Pages configurado;
+`Fresh install` clona `IliesAllali/parenthese` y luego hace `cd linaje`, que falla.
 
 ## Flujo con upstream
 
@@ -42,4 +42,5 @@ icono`). Después, el locale `es`.
 ## Bloqueos
 
 - `linaje.es` no resuelve en DNS: comprobar en un registrador.
+- `fresh-install.yml`: cambiar el clone a `toloDev87/linaje` o el `cd` a `parenthese`.
 - `docs/immich-memories.md`: falta validar contra una instancia Immich real.
