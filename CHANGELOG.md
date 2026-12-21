@@ -2,6 +2,13 @@
 
 Notable changes to Parenthèse. Dates are in YYYY-MM-DD format.
 
+## Unreleased
+
+### Linaje
+
+- Spanish interface: the whole dictionary (1,469 entries), the kinship names (`frontend/src/utils/kinship/es.js`) and the password-reset emails. The language switch now offers Español, and `?lang=es` forces it.
+- `fresh-install.yml` clones `toloDev87/linaje` instead of the original repository, so the workflow's `cd linaje` finds the folder again.
+
 ## 0.1.0 (2026-12-21)
 
 ### Linaje

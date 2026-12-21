@@ -20,7 +20,7 @@ A family tree you explore like a map, with the photos, videos and voices of each
 - No account needed to visit: someone who receives the link and the password opens the tree directly.
 - Reviewed contributions: the owner chooses whether the family's changes apply right away or go through a review queue, where each change is approved or declined.
 - GEDCOM import and export, to come from another program or leave for one (the .ged file holds the people and their links, the zip adds the photos, videos, recordings and documents).
-- English, French, German and Chinese (Simplified) interface. It follows the browser's language, with a switch in the app, and `?lang=en`, `?lang=fr`, `?lang=de` or `?lang=zh` in the address forces one.
+- English, French, German, Italian, Spanish and Chinese (Simplified) interface. It follows the browser's language, with a switch in the app, and `?lang=en`, `?lang=fr`, `?lang=de`, `?lang=it`, `?lang=es` or `?lang=zh` in the address forces one.
 
 ## The promise
 

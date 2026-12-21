@@ -1,4 +1,4 @@
-export const MAIL_LOCALES = ['fr', 'en', 'de', 'it', 'zh'] as const
+export const MAIL_LOCALES = ['fr', 'en', 'de', 'it', 'es', 'zh'] as const
 export type MailLocale = (typeof MAIL_LOCALES)[number]
 
 export function mailLocale(value: unknown): MailLocale {
@@ -47,6 +47,14 @@ const PASSWORD_RESET: Record<MailLocale, Texts> = {
     button: 'Scegli una nuova password',
     foot: 'Non sei stato tu? Non fare nulla, la tua password resta la stessa.',
   },
+  es: {
+    subject: 'Elegir una contraseña nueva',
+    hello: 'Hola:',
+    helloName: 'Hola, {name}:',
+    lines: ['Este es el enlace para elegir una contraseña nueva de Linaje. Vale 30 minutos, una sola vez.'],
+    button: 'Elegir una contraseña nueva',
+    foot: '¿No ha sido usted? No haga nada, su contraseña no cambia.',
+  },
   zh: {
     subject: '设置新密码',
     hello: '您好，',
@@ -85,6 +93,13 @@ const PASSWORD_RESET_PROVIDER: Record<MailLocale, Texts> = {
     helloName: 'Buongiorno {name},',
     lines: ['Il tuo account non ha una password: si apre con «Continua con {provider}».'],
     foot: 'Non sei stato tu? Non fare nulla.',
+  },
+  es: {
+    subject: 'Su cuenta de Linaje',
+    hello: 'Hola:',
+    helloName: 'Hola, {name}:',
+    lines: ['Su cuenta no tiene contraseña: se abre con «Continuar con {provider}».'],
+    foot: '¿No ha sido usted? No haga nada.',
   },
   zh: {
     subject: '您的 Linaje 账户',

@@ -13,15 +13,19 @@ el renombrado de la marca, ya subido a `origin/main`. `origin` = `toloDev87/lina
 `upstream` = `IliesAllali/parenthese`. La versión vive en `CHANGELOG.md` y en etiquetas
 `linaje-vX.Y.Z` (prefijo propio, para no chocar con las `vX.Y.Z` del autor original).
 
+Locale `es` hecho: diccionario completo en `frontend/src/i18n/es/` (1.469 entradas), nombres de
+parentesco en `frontend/src/utils/kinship/es.js`, plantillas de correo en `backend/src/lib/`
+y `es` en `LANGUAGES` y `MAIL_LOCALES`. Verde: lint, 834 tests de frontend, 501 de backend,
+build y design-system check.
+
 ## Siguiente paso
 
-El locale `es`: diccionario en `frontend/src/i18n/` y nombres de parentesco en `utils/kinship/`.
+Apellidos a la española: `apellido1` (padre) + `apellido2` (madre) y herencia en el alta de un
+hijo. Toca schema + migración, formulario, prefill (`kinForm.js`), GEDCOM, búsqueda y
+duplicados. Hoy hay `lastName` + `birthName` con el "nom d'usage" francés.
 
 ## Pendientes
 
-- Apellidos a la española: `apellido1` (padre) + `apellido2` (madre) y herencia en el alta de un
-  hijo. Toca schema + migración, formulario, prefill (`kinForm.js`), GEDCOM, búsqueda y
-  duplicados. Hoy hay `lastName` + `birthName` con el "nom d'usage" francés.
 - Mapa de la familia (`geoMedia.js` ya proyecta Mercator); estadísticas del árbol; PWA/offline;
   fusión de duplicados; "¿cómo estamos emparentados?" sobre `galaxy/pathfinding.js`.
 - Bautismo y matrimonio religioso; fuentes estructuradas por hecho; libro PDF; entrevistas
@@ -32,7 +36,8 @@ El locale `es`: diccionario en `frontend/src/i18n/` y nombres de parentesco en `
 Solo **CI** está activo. Los otros cuatro siguen desactivados a propósito: `Images` publica en
 `ghcr.io/iliesallali/*` (namespace del autor original); `Deploy Hostinger` necesita secretos
 que no existen en el fork; `Storybook sur GitHub Pages` no tiene Pages configurado;
-`Fresh install` clona `IliesAllali/parenthese` y luego hace `cd linaje`, que falla.
+`Fresh install` ya clona `toloDev87/linaje` (arreglado), pero sigue desactivado hasta que se
+decida si se usa.
 
 ## Flujo con upstream
 
@@ -42,5 +47,4 @@ que no existen en el fork; `Storybook sur GitHub Pages` no tiene Pages configura
 ## Bloqueos
 
 - `linaje.es` no resuelve en DNS: comprobar en un registrador.
-- `fresh-install.yml`: cambiar el clone a `toloDev87/linaje` o el `cd` a `parenthese`.
 - `docs/immich-memories.md`: falta validar contra una instancia Immich real.

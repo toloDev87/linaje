@@ -72,7 +72,7 @@ describe('i18n', () => {
     expect(pickLocale({ stored: 'xx', languages: ['fr-CA'] })).toBe('fr')
     expect(pickLocale({ languages: ['en-US', 'fr'] })).toBe('fr')
     expect(pickLocale({ languages: ['en-US'] })).toBe('en')
-    expect(pickLocale({ languages: ['ja', 'es-ES'] })).toBe('en')
+    expect(pickLocale({ languages: ['ja', 'es-ES'] })).toBe('es')
     expect(pickLocale()).toBe('en')
   })
 

@@ -59,10 +59,8 @@
 
 ## Versión y Actions (21 dic 2026)
 
-- El repo es fork (`isFork: true`, padre `IliesAllali/parenthese`) y GitBoard no ofrece versión
-  en forks: `VersionSource.offersRepoVersion` (`ProjectVersion.swift:17`) exige `!isFork`, y
-  `RepoItem.isFork` también es cierto por tener remoto `upstream`. No hay `package.json` en la
-  raíz, así que la versión solo puede vivir en la etiqueta y en `CHANGELOG.md`.
+- El repo es fork (padre `IliesAllali/parenthese`). No hay `package.json` en la raíz, así que la
+  versión vive solo en la etiqueta y en `CHANGELOG.md`.
 - Numeración propia con prefijo: `linaje-v0.1.0`, etiqueta anotada sobre el commit que cierra
   `## Unreleased` → `## 0.1.0 (2026-12-21)`. Las `v1.5.5`–`v1.8.0` son del autor original y
   están idénticas en `origin` y `upstream`: usar `v1.9.0` habría chocado al hacer

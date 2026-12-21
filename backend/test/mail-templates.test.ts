@@ -23,7 +23,8 @@ describe('gabarits de mail', () => {
 
   it('le prénom est échappé dans le HTML, la langue inconnue retombe sur l’anglais', () => {
     expect(renderMail('password_reset', 'fr', { name: '<b>Jo</b>', link: 'https://x.test/#reset=a' }).html).toContain('&#60;b&#62;Jo')
-    expect(mailLocale('es')).toBe('en')
+    expect(mailLocale('xx')).toBe('en')
+    expect(mailLocale('es')).toBe('es')
     expect(mailLocale('it')).toBe('it')
   })
 })

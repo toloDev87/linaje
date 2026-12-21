@@ -16,7 +16,7 @@ jobs:
     steps:
       - name: Clone, as in the README
         run: |
-          git clone https://github.com/IliesAllali/parenthese.git
+          git clone https://github.com/toloDev87/linaje.git
           cd linaje
           git log -1 --oneline
 
