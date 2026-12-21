@@ -13,26 +13,25 @@ el renombrado de la marca, ya subido a `origin/main`. `origin` = `toloDev87/lina
 `upstream` = `IliesAllali/parenthese`. La versión vive en `CHANGELOG.md` y en etiquetas
 `linaje-vX.Y.Z` (prefijo propio, para no chocar con las `vX.Y.Z` del autor original).
 
-Locale `es` hecho: diccionario completo en `frontend/src/i18n/es/` (1.469 entradas), nombres de
-parentesco en `frontend/src/utils/kinship/es.js`, plantillas de correo en `backend/src/lib/`
-y `es` en `LANGUAGES` y `MAIL_LOCALES`. Verde: lint, 834 tests de frontend, 501 de backend,
-build y design-system check.
+Hecho en esta sesión: locale `es` completo (diccionario, parentescos, correos), apellidos a la
+española (`apellido1`/`apellido2`, herencia, ficha, búsqueda, duplicados, GEDCOM), PWA
+(manifest y service worker), matrimonio religioso como momento, estadísticas del árbol,
+fusión de duplicados y el arreglo de `fresh-install.yml`.
+Verde: lint, 839 tests de frontend, 504 de backend, build y design-system check.
 
 ## Siguiente paso
 
-Mapa de la familia (`geoMedia.js` ya proyecta Mercator) o estadísticas del árbol.
+Mapa de la familia: `geoMedia.js` ya proyecta Mercator, pero falta guardar coordenadas en las
+personas (hoy solo hay `birthPlace`/`deathPlace` como texto).
 
 ## Pendientes
 
-- Apellidos a la española: hecho (`apellido1`/`apellido2` en el schema, herencia padre+madre
-  al añadir un hijo, edición en la ficha, búsqueda, duplicados y `SURN` en GEDCOM).
-- PWA: hecho el manifest y el service worker (página y archivos del build; la API nunca se guarda).
-  Falta probar la instalación en un móvil real.
-- Mapa de la familia (`geoMedia.js` ya proyecta Mercator); estadísticas del árbol;
-  fusión de duplicados; "¿cómo estamos emparentados?" (el camino y la etiqueta ya salen al pasar
-  el ratón, `galaxy/pathfinding.js`).
-- Bautismo y matrimonio religioso; fuentes estructuradas por hecho; libro PDF; entrevistas
-  guiadas; recordatorios de aniversarios; dictado por voz.
+- Mapa de la familia: hace falta un campo de coordenadas o geocodificar los lugares.
+- Fuentes estructuradas por hecho; libro PDF; entrevistas guiadas; recordatorios de
+  aniversarios; dictado por voz.
+- PWA: probar la instalación en un móvil real.
+- Fusión de duplicados: el botón de la ficha fusiona con el primer candidato y pide
+  confirmación; falta poder elegir entre varios candidatos.
 
 ## Actions
 
@@ -50,7 +49,7 @@ decida si se usa.
 ## Bloqueos
 
 - `linaje.es` no resuelve en DNS: comprobar en un registrador.
-- CI está `active` pero no se dispara con los push a `main` (dos push y ningún run en
+- CI está `active` pero no se dispara con los push a `main` (varios push y ningún run en
   `actions/runs`; el workflow no tiene `workflow_dispatch`, así que tampoco se puede lanzar a
   mano). Los tests se pasan en local. Investigar antes de confiar en CI.
 - `docs/immich-memories.md`: falta validar contra una instancia Immich real.
