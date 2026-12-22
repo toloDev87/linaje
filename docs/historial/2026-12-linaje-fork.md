@@ -96,3 +96,18 @@
 - Fallo real que encontró CI: `gedcom-software.ts` reconocía «Parenthèse» pero no «Linaje», así
   que el GEDCOM exportado se leía como `autre`. Arreglado con `[/linaje/i, 'linaje']` y test.
 - Verde: lint, 849 tests de frontend, 504 de backend, build, design-system 6/6 y CI 6/6 jobs.
+
+## Revisión de los commits del fork (22 dic 2026)
+
+- Varias funciones pasaban sus pruebas y no funcionaban en la app: se probaban las piezas, no el
+  recorrido. Al añadir un campo a `Person` hay que tocar **todos** estos sitios: esquema y rutas
+  (`trees.ts`, `contributions.ts`), `graph-payload.ts`, `scrubDeletedEntities`, `merge-person.ts`,
+  `mapRemotePersonToLocal` (`frontend/src/data/mockData.js`) y, en `App.jsx`, `createPerson` y
+  `handlePersonSave`.
+- Causas: apellidos y coordenadas no pasaban por `mapRemotePersonToLocal`, y los apellidos tampoco
+  por `App.jsx`; `mergePerson` mandaba el cuerpo sin `JSON.stringify` (siempre 400); `Number(null)`
+  es 0 en el mapa; `.pz-modal` y `.pc-body` recortaban lo impreso.
+- La fusión se reescribió y se prueba con base real en `backend/test/fusion-personas.db.test.ts`.
+- Truco: sin Docker ni PostgreSQL en el Mac, `npm i @embedded-postgres/darwin-arm64` en una carpeta
+  temporal, `node scripts/hydrate-symlinks.js`, `initdb` y `pg_ctl` bastan para pasar los
+  `*.db.test.ts` con `TEST_DATABASE_URL`.

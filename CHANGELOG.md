@@ -2,7 +2,7 @@
 
 Notable changes to Parenthèse. Dates are in YYYY-MM-DD format.
 
-## Unreleased
+## 0.1.1 — 22 dic 2026
 
 ### Linaje
 
@@ -18,6 +18,11 @@ Notable changes to Parenthèse. Dates are in YYYY-MM-DD format.
 - Family map: people can store the coordinates of their birthplace (`birthLat` / `birthLng`), and the tree settings show them on a map with a count per place. Merging duplicates now lets you pick which candidate to merge with when there is more than one.
 - Book of profiles: a window in the tree settings lists every person, one per page, ready to print.
 - Voice dictation in the moment note, using the browser's speech recognition when it is available.
+- Fixed: the Spanish surnames typed in the add form and in the profile are saved, shown and searched. Surnames with particles stay whole ("de la Cruz"), and the two-surname suggestion only appears in Spanish or when a parent already has two surnames.
+- Fixed: merging duplicates works from the profile. It refuses a couple or an ancestor and descendant with the same name, shows dates and places before confirming, and no longer repeats unions, links or photo tags. Approximate dates, coordinates, notes and the tree root are kept.
+- Fixed: the family map shows the saved coordinates, and people without coordinates are left out.
+- Fixed: the book of profiles and the profile print in full instead of the part visible on screen, and the profile buttons no longer spill out of the card.
+- Fixed: 30 days after a deletion, surnames, coordinates and structured sources are erased with the rest.
 - Structured sources per event: each line of the sources text is also stored as `{ title, kind, reference }` in `sourceList`.
 
 ## 0.1.0 (2026-12-21)

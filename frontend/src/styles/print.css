@@ -6,9 +6,11 @@
   .pz-btn,
   .pc-foot,
   .pc-tabs,
-  .ts-window,
   .ms-sheet,
-  .pz-toast {
+  .pc-fill-chip,
+  .pc-photo-wrap button,
+  .pz-toast,
+  .pz-overlay:has(.ts-window) {
     display: none !important;
   }
 
@@ -17,7 +19,53 @@
     background: var(--pz-surface) !important;
   }
 
-  .pc-card,
+  html,
+  body,
+  #root,
+  .app {
+    height: auto !important;
+    min-height: 0 !important;
+    overflow: visible !important;
+  }
+
+  /* Se imprime la ventana abierta entera, no el trozo que cabe en pantalla */
+  body:has(.fb-book) #root,
+  body:has(.person-card) .app > :not(.person-card) {
+    display: none !important;
+  }
+
+  .pz-overlay,
+  .pz-modal,
+  .person-card,
+  .pc-body {
+    position: static !important;
+    width: auto !important;
+    max-width: none !important;
+    height: auto !important;
+    max-height: none !important;
+    overflow: visible !important;
+    transform: none !important;
+    animation: none !important;
+    background: none !important;
+    backdrop-filter: none !important;
+  }
+
+  .pz-overlay,
+  .pz-modal {
+    display: block !important;
+  }
+
+  .pz-overlay,
+  .pz-modal,
+  .person-card {
+    border: 0 !important;
+    padding: 0 !important;
+  }
+
+  .fb-book {
+    display: block;
+  }
+
   .pz-card {
     border: 1px solid var(--pz-line-strong) !important;
     box-shadow: none !important;

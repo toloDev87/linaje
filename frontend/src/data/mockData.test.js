@@ -176,3 +176,16 @@ describe('setMediaThumbnail', () => {
     expect(setMediaThumbnail('inconnu', '/trees/t-1/media/inconnu/thumbnail')).toBe(false)
   })
 })
+
+describe('campos propios de Linaje al cargar el árbol', () => {
+  it('conserva los apellidos y las coordenadas de nacimiento', () => {
+    loadGraphData({
+      persons: [
+        { id: 'p-1', firstName: 'Ana', lastName: 'García López', apellido1: 'García', apellido2: 'López', birthLat: 40.4, birthLng: 0 },
+        { id: 'p-2', firstName: 'Luis', lastName: 'Ruiz' },
+      ],
+    })
+    expect(getPersonById('p-1')).toMatchObject({ apellido1: 'García', apellido2: 'López', birthLat: 40.4, birthLng: 0 })
+    expect(getPersonById('p-2')).toMatchObject({ apellido1: null, apellido2: null, birthLat: null, birthLng: null })
+  })
+})

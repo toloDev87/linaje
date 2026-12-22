@@ -1,6 +1,9 @@
 // Mapa de la familia: los lugares de nacimiento con coordenadas, agrupados por sitio.
 // Se calcula sobre las personas ya cargadas; no pide nada al servidor.
 
+// Number(null) vale 0: sin esta comprobación, quien no tiene coordenadas caería en el golfo de Guinea
+const hasValue = (value) => value !== null && value !== undefined && value !== ''
+
 /**
  * Agrupa las personas por coordenadas de nacimiento.
  * @returns {Array<{ lat: number, lng: number, place: string, people: Array<object> }>}
@@ -8,7 +11,7 @@
 export function familyPlaces(persons = []) {
   const groups = new Map()
   for (const person of persons) {
-    if (person.ghost) continue
+    if (person.ghost || !hasValue(person.birthLat) || !hasValue(person.birthLng)) continue
     const lat = Number(person.birthLat)
     const lng = Number(person.birthLng)
     if (!Number.isFinite(lat) || !Number.isFinite(lng)) continue

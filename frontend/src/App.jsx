@@ -49,7 +49,7 @@ import { AUTO_DEPTH, centredView, familyIndex } from './components/galaxy/centre
 import { useSelf } from './hooks/useSelf.js'
 import { nameWithYear, writeSelfId } from './utils/self.js'
 import ExpandableSearch from './components/search/ExpandableSearch'
-import { t, dateLocale } from './i18n/index.js'
+import { t, dateLocale, locale } from './i18n/index.js'
 import { notify, notifySent } from './utils/notify.js'
 import Toaster from './components/Toaster.jsx'
 import {
@@ -130,8 +130,8 @@ import { ghostsFromChanges, hasGhosts, mergeGhosts } from './utils/ghosts'
 import { kinSlots, singleParentGroup } from './utils/kinSlots'
 import { buildAnnotationBatch, isEmptyBatch, newBatchKey, readPendingBatch, writePendingBatch, clearPendingBatch, isFinalFailure } from './utils/annotationBatch'
 import { kinAvailability, remainingParentSex } from './utils/kinForm'
-import { childSurnames } from './utils/spanishSurnames.js'
-import { findLikelyDuplicates } from './utils/duplicates.js'
+import { childSurnames, usesSpanishSurnames } from './utils/spanishSurnames.js'
+import { mergeCandidates, mergeLabel } from './utils/mergeCandidates.js'
 import { kinLabel, kinPeople } from './utils/kinPeople'
 import ProposalCard from './components/ProposalCard'
 import { summarizeChanges } from './utils/proposalSummary'
@@ -1606,10 +1606,12 @@ function App() {
       .map((union) => (String(union.partner1Id) === String(id) ? union.partner2Id : union.partner1Id))
       .map((partnerId) => persons.find((p) => String(p.id) === String(partnerId)))
       .filter(Boolean)
-    const childParents = type === 'child' ? [person, ...partnersOf(person.id)] : []
+    const partners = type === 'child' ? partnersOf(person.id) : []
+    // Con varias parejas no se sabe quién es el otro progenitor: solo cuenta la persona elegida
+    const childParents = type === 'child' ? [person, ...(partners.length === 1 ? partners : [])] : []
     const father = childParents.find((p) => p?.sex === 'male')
     const mother = childParents.find((p) => p?.sex === 'female')
-    const surnames = type === 'child' && (father || mother) ? childSurnames(father, mother) : null
+    const surnames = usesSpanishSurnames(childParents, locale) && (father || mother) ? childSurnames(father, mother) : null
     // Ses frères et sœurs qui n'ont que ce parent reçoivent aussi le second (#253)
     const group = coParent ? singleParentGroup({ childId: person.id, persons, unions, filiations }) : null
     if (!(await leaveSelectedPerson())) return
@@ -1718,6 +1720,8 @@ function App() {
               firstName: formData.firstName,
               lastName: formData.lastName || '',
               birthName: formData.birthName || null,
+              apellido1: formData.apellido1 || null,
+              apellido2: formData.apellido2 || null,
               nickname: formData.nickname || null,
               sex: formData.sex || null,
               birthDate: formData.birthDate || null,
@@ -1829,6 +1833,8 @@ function App() {
             firstName: formData.firstName,
             lastName: formData.lastName,
             birthName: formData.birthName,
+            apellido1: formData.apellido1 || null,
+            apellido2: formData.apellido2 || null,
             nickname: formData.nickname,
             sex: formData.sex || null,
             birthDate: formData.birthDate,
@@ -2381,6 +2387,8 @@ function App() {
         if (Object.prototype.hasOwnProperty.call(changes, 'firstName')) localPerson.firstName = changes.firstName || ''
         if (Object.prototype.hasOwnProperty.call(changes, 'lastName')) localPerson.lastName = changes.lastName || ''
         if (Object.prototype.hasOwnProperty.call(changes, 'birthName')) localPerson.birthName = changes.birthName || null
+        if (Object.prototype.hasOwnProperty.call(changes, 'apellido1')) localPerson.apellido1 = changes.apellido1 || null
+        if (Object.prototype.hasOwnProperty.call(changes, 'apellido2')) localPerson.apellido2 = changes.apellido2 || null
         if (Object.prototype.hasOwnProperty.call(changes, 'nickname')) localPerson.nickname = changes.nickname || null
         if (Object.prototype.hasOwnProperty.call(changes, 'sex')) localPerson.sex = changes.sex || null
         if (Object.prototype.hasOwnProperty.call(changes, 'birthYear')) {
@@ -2427,6 +2435,8 @@ function App() {
     if (Object.prototype.hasOwnProperty.call(changes, 'firstName')) payload.firstName = changes.firstName || ''
     if (Object.prototype.hasOwnProperty.call(changes, 'lastName')) payload.lastName = changes.lastName || ''
     if (Object.prototype.hasOwnProperty.call(changes, 'birthName')) payload.birthName = (changes.birthName || '').trim() || null
+    if (Object.prototype.hasOwnProperty.call(changes, 'apellido1')) payload.apellido1 = (changes.apellido1 || '').trim() || null
+    if (Object.prototype.hasOwnProperty.call(changes, 'apellido2')) payload.apellido2 = (changes.apellido2 || '').trim() || null
     if (Object.prototype.hasOwnProperty.call(changes, 'nickname')) payload.nickname = (changes.nickname || '').trim() || null
     if (Object.prototype.hasOwnProperty.call(changes, 'sex')) payload.sex = changes.sex || null
     if (Object.prototype.hasOwnProperty.call(changes, 'birthYear')) payload.birthDate = yearToIsoDate(changes.birthYear)
@@ -2641,8 +2651,7 @@ function App() {
   const handlePersonMerge = useCallback(async (person) => {
     const { treeId, accessToken } = tree.treeContext
     if (!tree.canEditCurrentTree || !treeId || !accessToken || !person) return
-    const candidates = findLikelyDuplicates(persons, person.firstName, person.lastName)
-      .filter((candidate) => String(candidate.id) !== String(person.id))
+    const candidates = mergeCandidates(person, { persons, unions, filiations })
     if (candidates.length === 0) {
       notify(t('Aucun doublon probable pour {name}.', { name: shortNameLabel(person) }))
       return
@@ -2650,24 +2659,26 @@ function App() {
     // Varios candidatos: se elige el destino por su nombre y año
     let target = candidates[0]
     if (candidates.length > 1) {
-      const options = candidates.map((candidate, index) => `${index + 1}. ${treeNameLabel(candidate)}${candidate.birthYear ? ` (${candidate.birthYear})` : ''}`).join('\n')
+      const options = candidates.map((candidate, index) => `${index + 1}. ${mergeLabel(candidate, treeNameLabel(candidate))}`).join('\n')
       const answer = window.prompt(`${t('Fusionner {name} avec qui ? Écrivez le numéro.', { name: shortNameLabel(person) })}\n\n${options}`, '1')
       if (answer === null) return
       const index = Number(answer) - 1
       if (!Number.isInteger(index) || index < 0 || index >= candidates.length) return
       target = candidates[index]
     }
-    const confirmed = window.confirm(t('Fusionner {name} avec {other} ? Les deux fiches deviennent une seule.', {
-      name: shortNameLabel(person),
-      other: shortNameLabel(target),
+    const confirmed = window.confirm(t('Fusionner {name} avec {other} ? Les deux fiches deviennent une seule, et c’est définitif.', {
+      name: mergeLabel(person, treeNameLabel(person)),
+      other: mergeLabel(target, treeNameLabel(target)),
     }))
     if (!confirmed) return
     try {
       await mergePerson(treeId, person.id, target.id, accessToken)
       await refreshKeepingSelection({ relayout: true })
       notify(t('{name} a été fusionné avec {other}.', { name: shortNameLabel(person), other: shortNameLabel(target) }))
-    } catch {
-      notify(t('La fusion n’a pas abouti. Réessayez.'))
+    } catch (error) {
+      notify(error?.message === 'persons_related'
+        ? t('Ces deux personnes sont en couple, ou l’une descend de l’autre : ce ne sont pas des doublons.')
+        : t('La fusion n’a pas abouti. Réessayez.'))
     }
   }, [auth.userAuth.token, tree.canEditCurrentTree, tree.treeContext.accessToken, tree.treeContext.treeId, persons]) // eslint-disable-line react-hooks/exhaustive-deps
 

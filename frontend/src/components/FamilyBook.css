@@ -9,11 +9,11 @@
   padding: var(--pz-space-24);
   background: var(--pz-surface);
   break-inside: avoid;
-  page-break-after: always;
+  break-after: page;
 }
 
 .fb-page:last-child {
-  page-break-after: auto;
+  break-after: auto;
 }
 
 .fb-name {

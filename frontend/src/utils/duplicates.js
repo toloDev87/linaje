@@ -4,7 +4,7 @@ function norm(value) {
   return String(value || '').normalize('NFD').replace(/\p{M}/gu, '').trim().toLowerCase().replace(/\s+/g, ' ')
 }
 
-export function findLikelyDuplicates(persons = [], firstName = '', lastName = '') {
+export function sameNamePersons(persons = [], firstName = '', lastName = '') {
   const first = norm(firstName)
   const last = norm(lastName)
   if (!first || !last) return []
@@ -12,5 +12,8 @@ export function findLikelyDuplicates(persons = [], firstName = '', lastName = ''
     .filter((p) => !p.ghost && norm(p.firstName) === first
       && (norm(p.lastName) === last || norm(p.birthName) === last
         || norm(p.apellido1) === last || norm(p.apellido2) === last))
-    .slice(0, 3)
+}
+
+export function findLikelyDuplicates(persons = [], firstName = '', lastName = '') {
+  return sameNamePersons(persons, firstName, lastName).slice(0, 3)
 }

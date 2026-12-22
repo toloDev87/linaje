@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { childSurnames, firstSurname } from './spanishSurnames.js'
+import { childSurnames, firstSurname, usesSpanishSurnames } from './spanishSurnames.js'
 
 describe('apellidos a la española', () => {
   it('el primer apellido sale de apellido1 o de la primera palabra de lastName', () => {
@@ -7,6 +7,22 @@ describe('apellidos a la española', () => {
     expect(firstSurname({ lastName: 'García López' })).toBe('García')
     expect(firstSurname({ lastName: 'García' })).toBe('García')
     expect(firstSurname({})).toBe('')
+  })
+
+  it('un apellido con partículas no se parte', () => {
+    expect(firstSurname({ lastName: 'de la Cruz García' })).toBe('de la Cruz')
+    expect(firstSurname({ lastName: 'San Martín López' })).toBe('San Martín')
+    expect(firstSurname({ lastName: 'Le Gall' })).toBe('Le Gall')
+    expect(firstSurname({ lastName: 'De' })).toBe('De')
+    expect(childSurnames({ lastName: 'de la Cruz' }, { lastName: 'Le Gall' }).lastName).toBe('de la Cruz Le Gall')
+  })
+
+  it('solo se propone en español o cuando un progenitor lleva dos apellidos', () => {
+    expect(usesSpanishSurnames([{ lastName: 'Dupont' }], 'fr')).toBe(false)
+    expect(usesSpanishSurnames([{ lastName: 'Dupont', apellido1: 'Dupont' }], 'fr')).toBe(false)
+    expect(usesSpanishSurnames([{ apellido1: 'García', apellido2: 'López' }], 'fr')).toBe(true)
+    expect(usesSpanishSurnames([{ lastName: 'García' }], 'es')).toBe(true)
+    expect(usesSpanishSurnames([], 'es')).toBe(false)
   })
 
   it('el hijo recibe el primero del padre y el primero de la madre', () => {

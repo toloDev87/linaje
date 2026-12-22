@@ -1818,6 +1818,13 @@ export const treeRoutes: FastifyPluginAsync = async (app) => {
     if (!merged) {
       return reply.code(404).send({ error: 'person_not_found' })
     }
+    if (merged === 'related') {
+      return reply.code(409).send({ error: 'persons_related' })
+    }
+
+    const { filePaths, ...counts } = merged
+    const storageRoot = path.resolve(env.MEDIA_STORAGE_PATH)
+    await Promise.all(filePaths.map((filePath) => removeStoredFile(storageRoot, filePath)))
 
     await app.prisma.auditLog.create({
       data: {
@@ -1827,11 +1834,11 @@ export const treeRoutes: FastifyPluginAsync = async (app) => {
         action: 'person_merged',
         entityType: 'person',
         entityId: payload.data.into,
-        payloadJson: { dropped: params.data.personId, ...merged },
+        payloadJson: { dropped: params.data.personId, ...counts },
       },
     })
 
-    return reply.send({ ok: true, merged })
+    return reply.send({ ok: true, merged: counts })
   })
 
   app.post('/trees/:id/unions', async (request, reply) => {

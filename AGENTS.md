@@ -15,12 +15,16 @@ Instructions for coding agents working on Linaje, a family tree app people build
 npm --prefix frontend run lint && npm --prefix frontend test && npm --prefix frontend run build
 npm --prefix frontend run build-storybook && npm --prefix frontend run test:stories
 npm --prefix design-system run check && npm --prefix design-system test
+npm --prefix backend run build && npm --prefix backend test
 ```
+
+The `*.db.test.ts` tests are skipped without `TEST_DATABASE_URL`, a disposable migrated PostgreSQL database.
 
 `lint` also runs `design-system/audit.mjs --check`: it fails when a file gains a hard-coded colour, size, radius or shadow, and names the token to use instead.
 
 ## Code rules
 
+- A new `Person` field goes through all of these, or it is silently lost: `trees.ts`, `contributions.ts`, `graph-payload.ts`, `scrubDeletedEntities`, `merge-person.ts`, `mapRemotePersonToLocal` (`frontend/src/data/mockData.js`), then `createPerson` and `handlePersonSave` in `App.jsx`.
 - No comments in code, except a one-line why that nobody could guess.
 - Every visible text goes through `t()` (`import { t } from '../i18n'` from `frontend/src/components/`), French text as the key, with its English entry in `frontend/src/i18n/en/`. Components take their labels as props; the screen passes `t('…')`.
 - The French interface says "vous".

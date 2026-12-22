@@ -149,12 +149,13 @@ export async function scrubDeletedEntities(db: PrismaClient, now = new Date()): 
         { firstName: { not: '' } }, { lastName: { not: '' } }, { birthName: { not: null } }, { nickname: { not: null } },
         { birthDate: { not: null } }, { deathDate: { not: null } }, { birthPlace: { not: null } }, { deathPlace: { not: null } },
         { profession: { not: null } }, { region: { not: null } }, { nationality: { not: null } }, { notes: { not: null } },
+        { apellido1: { not: null } }, { apellido2: { not: null } }, { birthLat: { not: null } }, { birthLng: { not: null } },
       ],
     },
     data: {
       firstName: '', lastName: '', birthName: null, nickname: null, birthDate: null, birthDateEnd: null, birthDatePrecision: null,
       deathDate: null, deathDateEnd: null, deathDatePrecision: null, birthPlace: null, deathPlace: null, profession: null,
-      region: null, nationality: null, notes: null, sex: null,
+      region: null, nationality: null, notes: null, sex: null, apellido1: null, apellido2: null, birthLat: null, birthLng: null,
     },
   })
   const lifeEvents = await db.lifeEvent.updateMany({
@@ -163,9 +164,10 @@ export async function scrubDeletedEntities(db: PrismaClient, now = new Date()): 
       OR: [
         { label: { not: null } }, { date: { not: null } }, { dateText: { not: null } }, { place: { not: null } },
         { description: { not: null } }, { notes: { not: null } }, { sources: { not: null } },
+        { sourceList: { not: Prisma.DbNull } },
       ],
     },
-    data: { label: null, date: null, dateEnd: null, datePrecision: null, dateText: null, place: null, description: null, notes: null, sources: null },
+    data: { label: null, date: null, dateEnd: null, datePrecision: null, dateText: null, place: null, description: null, notes: null, sources: null, sourceList: Prisma.DbNull },
   })
   const unions = await db.union.updateMany({
     where: { deletedAt, OR: [{ startDate: { not: null } }, { endDate: { not: null } }, { endReason: { not: null } }, { startPlace: { not: null } }] },

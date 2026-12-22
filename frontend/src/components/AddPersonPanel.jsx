@@ -215,7 +215,7 @@ function AddPersonPanel({ visible, persons = [], loading = false, error = '', on
       onSubmit({
         firstName: unknownFirstName ? '' : firstName.trim(),
         ...names,
-        ...(spanishSurnames ? { apellido1: spanishSurnames.apellido1 || null, apellido2: spanishSurnames.apellido2 || null } : {}),
+        ...(spanishSurnames && shortName === spanishSurnames.lastName ? { apellido1: spanishSurnames.apellido1 || null, apellido2: spanishSurnames.apellido2 || null } : {}),
         nickname: nickname.trim() || null,
         sex,
         birthDate: birthDate || null,

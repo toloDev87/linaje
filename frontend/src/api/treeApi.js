@@ -223,7 +223,7 @@ export async function deletePerson(treeId, personId, token, { keepalive = false 
 export async function mergePerson(treeId, personId, into, token) {
   const data = await apiRequest(`/trees/${encodeURIComponent(treeId)}/persons/${encodeURIComponent(personId)}/merge`, {
     method: 'POST',
-    body: { into },
+    body: JSON.stringify({ into }),
     headers: bearer(token),
   })
 

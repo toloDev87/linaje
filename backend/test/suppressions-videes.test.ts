@@ -1,5 +1,6 @@
 import { describe, expect, it, vi } from 'vitest'
 
+import { Prisma } from '../src/generated/prisma/client.js'
 import { scrubDeletedEntities } from '../src/lib/entity-deletion.js'
 
 describe('ce qui est supprimé depuis plus de 30 jours est vidé', () => {
@@ -16,8 +17,8 @@ describe('ce qui est supprimé depuis plus de 30 jours est vidé', () => {
     for (const model of [db.person, db.lifeEvent, db.union]) {
       expect(model.updateMany.mock.calls[0][0].where.deletedAt).toEqual({ lt: limit })
     }
-    expect(db.person.updateMany.mock.calls[0][0].data).toMatchObject({ firstName: '', lastName: '', birthDate: null, birthPlace: null, notes: null })
-    expect(db.lifeEvent.updateMany.mock.calls[0][0].data).toMatchObject({ place: null, notes: null, date: null })
+    expect(db.person.updateMany.mock.calls[0][0].data).toMatchObject({ firstName: '', lastName: '', birthDate: null, birthPlace: null, notes: null, apellido1: null, apellido2: null, birthLat: null, birthLng: null })
+    expect(db.lifeEvent.updateMany.mock.calls[0][0].data).toMatchObject({ place: null, notes: null, date: null, sourceList: Prisma.DbNull })
     expect(db.union.updateMany.mock.calls[0][0].data).toMatchObject({ startDate: null, startPlace: null, endDatePrecision: null, endReason: null })
   })
 })

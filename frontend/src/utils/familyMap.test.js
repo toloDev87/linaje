@@ -33,5 +33,6 @@ describe('mapa de la familia', () => {
   it('sin coordenadas devuelve una lista vacía', () => {
     expect(familyPlaces([{ id: 1, birthPlace: 'Limoges' }])).toEqual([])
     expect(projectPlaces([])).toEqual([])
+    expect(familyPlaces([{ id: 1, birthLat: null, birthLng: null }, { id: 2, birthLat: 40.4, birthLng: null }])).toEqual([])
   })
 })
