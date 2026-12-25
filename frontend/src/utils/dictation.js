@@ -8,9 +8,10 @@ export function dictationAvailable() {
 
 /**
  * Empieza a dictar y llama a onText con el texto reconocido.
- * Devuelve { stop } o null si el navegador no lo admite.
+ * onEnd se llama siempre al terminar, también cuando el navegador corta solo tras un silencio o un error.
+ * Devuelve { stop, abort } o null si el navegador no lo admite.
  */
-export function startDictation({ lang = 'fr-FR', onText, onError } = {}) {
+export function startDictation({ lang = 'fr-FR', onText, onError, onEnd } = {}) {
   if (!dictationAvailable()) return null
   const Recognition = window.SpeechRecognition || window.webkitSpeechRecognition
   const recognition = new Recognition()
@@ -25,10 +26,11 @@ export function startDictation({ lang = 'fr-FR', onText, onError } = {}) {
     if (text) onText?.(text.trim())
   }
   recognition.onerror = (event) => onError?.(event.error)
+  recognition.onend = () => onEnd?.()
   try {
     recognition.start()
   } catch {
     return null
   }
-  return { stop: () => recognition.stop() }
+  return { stop: () => recognition.stop(), abort: () => recognition.abort() }
 }

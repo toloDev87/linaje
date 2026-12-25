@@ -1,31 +1,35 @@
 import { describe, expect, it } from 'vitest'
-import { upcomingAnniversaries } from './anniversaries.js'
+import { weddingToday } from './anniversaries.js'
 
-const now = new Date(2026, 11, 21) // 21 dic 2026
+const now = new Date(2026, 5, 12)
+const ana = { id: 'ana', isAlive: true }
+const luis = { id: 'luis', isAlive: true }
+const boda = (over = {}) => ({ id: 'u1', unionType: 'mariage', startDate: '1990-06-12', partner: luis, ...over })
 
-describe('recordatorios de aniversario', () => {
-  it('lista los cumpleaños de los próximos días y deja fuera a los fallecidos', () => {
-    const persons = [
-      { id: 1, firstName: 'Ana', birthDate: '1990-12-25', isAlive: true },
-      { id: 2, firstName: 'Luis', birthDate: '1950-12-24', isAlive: false },
-      { id: 3, firstName: 'Eva', birthDate: '1985-06-01', isAlive: true },
-    ]
-    const list = upcomingAnniversaries({ persons, unions: [], days: 30, now })
-    expect(list.map((item) => item.person.firstName)).toEqual(['Ana'])
-    expect(list[0].inDays).toBe(4)
+describe('aniversario de boda', () => {
+  it('reconoce la boda del día', () => {
+    expect(weddingToday(ana, [boda({ id: 'otra', startDate: '1980-01-15' }), boda()], now)?.id).toBe('u1')
   })
 
-  it('incluye los aniversarios de boda y ordena por cercanía', () => {
-    const unions = [
-      { id: 'u1', startDate: '2000-12-22' },
-      { id: 'u2', startDate: '1990-01-15' },
-    ]
-    const list = upcomingAnniversaries({ persons: [], unions, days: 30, now })
-    expect(list.map((item) => item.union.id)).toEqual(['u1', 'u2'])
-    expect(list[0].inDays).toBe(1)
+  it('calla ante otro día, el día de la boda, una fecha aproximada o una pareja sin casar', () => {
+    for (const over of [{ startDate: '1990-06-13' }, { startDate: '2026-06-12' }, { startDatePrecision: 'about' }, { unionType: 'union' }, { startDate: null }]) {
+      expect(weddingToday(ana, [boda(over)], now)).toBeNull()
+    }
   })
 
-  it('sin datos devuelve una lista vacía', () => {
-    expect(upcomingAnniversaries({ now })).toEqual([])
+  it('una fecha de solo el año, guardada como 1 de enero, no es un aniversario', () => {
+    expect(weddingToday(ana, [boda({ startDate: '1990-01-01' })], new Date(2026, 0, 1))).toBeNull()
+  })
+
+  it('calla si la unión terminó o si uno de los dos ha muerto', () => {
+    for (const over of [{ endYear: 2001 }, { endDate: '2001-03-04' }, { endReason: 'divorce' }, { partner: { id: 'luis', isAlive: false } }, { partner: null }]) {
+      expect(weddingToday(ana, [boda(over)], now)).toBeNull()
+    }
+    expect(weddingToday({ id: 'ana', isAlive: false }, [boda()], now)).toBeNull()
+  })
+
+  it('una boda del 29 de febrero se celebra el 28 en los años no bisiestos', () => {
+    expect(weddingToday(ana, [boda({ startDate: '1992-02-29' })], new Date(2026, 1, 28))?.id).toBe('u1')
+    expect(weddingToday(ana, [boda({ startDate: '1992-02-29' })], new Date(2028, 1, 28))).toBeNull()
   })
 })

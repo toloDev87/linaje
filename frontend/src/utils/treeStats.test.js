@@ -19,6 +19,15 @@ describe('estadísticas del árbol', () => {
     expect(stats.topSurnames[0]).toEqual(['García', 2])
   })
 
+  it('no cuenta como vivo a quien nació hace más de un siglo, y agrupa por el primer apellido', () => {
+    const stats = treeStats([
+      { id: 1, lastName: 'García López', apellido1: 'García', birthDate: '1850-01-01', isAlive: true },
+      { id: 2, lastName: 'García Ruiz', apellido1: 'García', isAlive: true },
+    ])
+    expect(stats.living).toBe(1)
+    expect(stats.topSurnames).toEqual([['García', 2]])
+  })
+
   it('sin personas no revienta y devuelve ceros', () => {
     const stats = treeStats([], [], [])
     expect(stats.people).toBe(0)

@@ -1,50 +1,60 @@
-// Service worker mínimo: guarda la página y los archivos del build para abrir la app sin red.
-// Las llamadas a la API (/api, /trees, /auth, /health) nunca se guardan: los datos de un árbol
-// son privados y cambian.
-const CACHE = 'linaje-v1'
-const SHELL = ['/', '/manifest.webmanifest', '/icon-192.png', '/icon-512.png']
+// Service worker mínimo: guarda la portada de la app y sus archivos para abrirla sin red.
+// Solo se guarda la página « / » y /assets/ (con huella en el nombre): los datos de un árbol son privados y cambian.
+// main.jsx lo registra con ?v=<huella del build>: cada versión estrena caché y borra las anteriores.
+const CACHE = `linaje-${new URL(self.location.href).searchParams.get('v') || 'dev'}`
+const SHELL = ['/manifest.webmanifest', '/icon-192.png', '/icon-512.png']
+
+async function precache() {
+  const cache = await caches.open(CACHE)
+  const page = await fetch('/', { cache: 'no-store' })
+  if (!page.ok) throw new Error(`page ${page.status}`)
+  const html = await page.clone().text()
+  const assets = [...html.matchAll(/(?:src|href)="(\/assets\/[^"]+)"/g)].map((match) => match[1])
+  await cache.addAll([...SHELL, ...assets])
+  await cache.put('/', page)
+}
+
+async function dropOldCaches() {
+  const keys = await caches.keys()
+  await Promise.all(keys.filter((key) => key.startsWith('linaje-') && key !== CACHE).map((key) => caches.delete(key)))
+}
+
+async function store(key, response) {
+  const cache = await caches.open(CACHE)
+  await cache.put(key, response)
+}
 
 self.addEventListener('install', (event) => {
-  event.waitUntil(caches.open(CACHE).then((cache) => cache.addAll(SHELL)).then(() => self.skipWaiting()))
+  event.waitUntil(precache().then(() => self.skipWaiting()))
 })
 
 self.addEventListener('activate', (event) => {
-  event.waitUntil(
-    caches.keys()
-      .then((keys) => Promise.all(keys.filter((key) => key !== CACHE).map((key) => caches.delete(key))))
-      .then(() => self.clients.claim()),
-  )
+  event.waitUntil(dropOldCaches().then(() => self.clients.claim()))
 })
-
-const isApi = (url) => /^\/(api|trees|auth|health)(\/|$)/.test(url.pathname)
 
 self.addEventListener('fetch', (event) => {
   const request = event.request
   if (request.method !== 'GET') return
   const url = new URL(request.url)
-  if (url.origin !== self.location.origin || isApi(url)) return
+  if (url.origin !== self.location.origin) return
 
-  // Navegación: red primero, y si no hay red, la copia guardada.
   if (request.mode === 'navigate') {
     event.respondWith(
       fetch(request)
         .then((response) => {
-          const copy = response.clone()
-          caches.open(CACHE).then((cache) => cache.put('/', copy))
+          // /arbre/<slug> lleva el nombre del árbol en la página, y un 502 no es la app
+          if (response.ok && url.pathname === '/') event.waitUntil(store('/', response.clone()))
           return response
         })
-        .catch(() => caches.match('/')),
+        .catch(async () => (await caches.match('/')) || Response.error()),
     )
     return
   }
 
-  // Archivos del build: caché primero, y se guarda lo que llega.
+  if (!url.pathname.startsWith('/assets/') && !SHELL.includes(url.pathname)) return
   event.respondWith(
     caches.match(request).then((cached) => cached || fetch(request).then((response) => {
-      if (response.ok) {
-        const copy = response.clone()
-        caches.open(CACHE).then((cache) => cache.put(request, copy))
-      }
+      if (response.ok) event.waitUntil(store(request, response.clone()))
       return response
     })),
   )

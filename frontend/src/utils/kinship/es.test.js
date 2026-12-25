@@ -30,8 +30,16 @@ describe('nombres de parentesco en español', () => {
     expect(es(['up', 'up', 'up', 'up'])).toEqual(['Tatarabuelo', 'Tatarabuela', 'Tatarabuelo/a'])
     expect(es(['down', 'down'])).toEqual(['Nieto', 'Nieta', 'Nieto/a'])
     expect(es(['up', 'sibling', 'down'])).toEqual(['Primo hermano', 'Prima hermana', 'Primo/a hermano/a'])
-    expect(es(['up', 'up', 'sibling', 'down', 'down'])).toEqual(['Primo 2.º grado', 'Prima 2.º grado', 'Primo/a 2.º grado'])
+    expect(es(['up', 'up', 'sibling', 'down', 'down'])).toEqual(['Primo segundo', 'Prima segunda', 'Primo/a segundo/a'])
     expect(es(['up', 'up', 'sibling'])).toEqual(['Tío abuelo', 'Tía abuela', 'Tío/a abuelo/a'])
+  })
+
+  it('distingue al primo de un progenitor del hijo de un primo', () => {
+    expect(es(['up', 'up', 'sibling', 'down'])).toEqual(['Tío segundo', 'Tía segunda', 'Tío/a segundo/a'])
+    expect(es(['up', 'sibling', 'down', 'down'])).toEqual(['Sobrino segundo', 'Sobrina segunda', 'Sobrino/a segundo/a'])
+    expect(es(['up', 'up', 'up', 'sibling'])).toEqual(['Tío bisabuelo', 'Tía bisabuela', 'Tío/a bisabuelo/a'])
+    expect(es(['sibling', 'down', 'down', 'down'])).toEqual(['Sobrino bisnieto', 'Sobrina bisnieta', 'Sobrino/a bisnieto/a'])
+    expect(es(['up', 'up', 'up', 'up', 'up'])[0]).toBe('Antepasado de 5.ª generación')
   })
 
   it('un idioma desconocido cae al inglés', () => {

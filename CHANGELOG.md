@@ -2,6 +2,23 @@
 
 Notable changes to Parenthèse. Dates are in YYYY-MM-DD format.
 
+## 0.1.2 — 25 dic 2026
+
+### Linaje
+
+- Fixed: family proposals keep the Spanish surnames and the birthplace coordinates. A proposal that only changed those could not be approved.
+- Fixed: the wedding anniversary reminder shows on the day. It skips approximate dates, ended unions and couples where one has died.
+- Fixed: the microphone was blocked by the nginx headers, for dictation and for the family's voice answers. Reload nginx with the new configuration. The dictation button no longer stays on "Stop" when the browser cuts off.
+- Fixed: the offline app keeps the home page only, never a tree page or an error page, and each version replaces the cache of the previous one.
+- Fixed: coordinates accept a decimal comma, and an invalid value shows a message instead of erasing the saved one.
+- Merging duplicates opens a window to choose the other profile. Unsaved edits are saved first, the kept profile stays open, and pending proposals about the duplicate move to it.
+- Fixed: a proposal about someone who is no longer in the tree (deleted, or merged with a duplicate) is set aside, and the rest of the submission can be approved. Before, the whole review failed.
+- Print the profile from its reading view, without the form fields.
+- French interface: the two Spanish surname fields are labelled in French.
+- Fixed: Spanish kinship names for a cousin's child ("sobrino segundo"), great-grandparents' siblings and second cousins.
+- Fixed: the family map keeps its proportions, and the statistics count living people like the rest of the settings and group by first surname.
+- Fixed: a GEDCOM from another program no longer copies its plain `SURN` as a first Spanish surname. Sources of births, deaths and marriages are also stored as a list.
+
 ## 0.1.1 — 22 dic 2026
 
 ### Linaje

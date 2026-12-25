@@ -1,6 +1,8 @@
 // Estadísticas del árbol: cuántas personas, cuántas vivas, generaciones y apellidos más frecuentes.
 // Se calcula sobre las personas y las uniones ya cargadas; no pide nada al servidor.
 
+import { isLiving } from './familyAsk.js'
+
 const yearOf = (value) => {
   const match = String(value ?? '').match(/^(\d{4})/)
   return match ? Number(match[1]) : null
@@ -8,11 +10,11 @@ const yearOf = (value) => {
 
 export function treeStats(persons = [], unions = [], filiations = []) {
   const people = persons.filter((person) => !person.ghost)
-  const living = people.filter((person) => person.isAlive !== false && !person.deathYear && !person.deathDate)
+  const living = people.filter((person) => isLiving(person))
   const years = people.map((person) => yearOf(person.birthYear ?? person.birthDate)).filter((year) => year !== null)
   const surnames = new Map()
   for (const person of people) {
-    const name = String(person.lastName ?? '').trim()
+    const name = String(person.apellido1 || person.lastName || '').trim()
     if (!name) continue
     surnames.set(name, (surnames.get(name) ?? 0) + 1)
   }

@@ -4,7 +4,10 @@ import { isHalfSibling, isStepSibling, kinshipFacts } from './facts.js'
 const g = (sex, male, female, neutral) => (sex === 'male' ? male : sex === 'female' ? female : neutral)
 
 // «Arrière-» del francés: antepasado, tatarabuelo, etc.
-const generacion = (n, word) => `${word} ${n}.ª generación`
+const generacion = (n, word) => `${word} de ${n}.ª generación`
+
+const ORDINAL = { 2: 'segund', 3: 'tercer', 4: 'cuart' }
+const conOrdinal = (sex, male, female, n) => g(sex, `${male} ${ORDINAL[n]}o`, `${female} ${ORDINAL[n]}a`, `${male}/a ${ORDINAL[n]}o/a`)
 
 export default function nameEs(path) {
   const { ups, downs, hasSpouse, sex } = kinshipFacts(path)
@@ -38,17 +41,22 @@ export default function nameEs(path) {
   } else if (downs === 1) {
     if (ups === 2) label = g(sex, 'Tío', 'Tía', 'Tío/a')
     else if (ups === 3) label = g(sex, 'Tío abuelo', 'Tía abuela', 'Tío/a abuelo/a')
-    else label = generacion(ups - 2, g(sex, 'Tío', 'Tía', 'Tío/a'))
+    else if (ups === 4) label = g(sex, 'Tío bisabuelo', 'Tía bisabuela', 'Tío/a bisabuelo/a')
+    else if (ups === 5) label = g(sex, 'Tío tatarabuelo', 'Tía tatarabuela', 'Tío/a tatarabuelo/a')
+    else label = g(sex, 'Tío lejano', 'Tía lejana', 'Tío/a lejano/a')
   } else if (ups === 1) {
     if (downs === 2) label = g(sex, 'Sobrino', 'Sobrina', 'Sobrino/a')
     else if (downs === 3) label = g(sex, 'Sobrino nieto', 'Sobrina nieta', 'Sobrino/a nieto/a')
-    else label = generacion(downs - 2, g(sex, 'Sobrino', 'Sobrina', 'Sobrino/a'))
+    else if (downs === 4) label = g(sex, 'Sobrino bisnieto', 'Sobrina bisnieta', 'Sobrino/a bisnieto/a')
+    else if (downs === 5) label = g(sex, 'Sobrino tataranieto', 'Sobrina tataranieta', 'Sobrino/a tataranieto/a')
+    else label = g(sex, 'Sobrino lejano', 'Sobrina lejana', 'Sobrino/a lejano/a')
   } else {
     const degree = Math.min(ups, downs) - 1
     const removed = Math.abs(ups - downs)
     if (degree === 1 && removed === 0) label = g(sex, 'Primo hermano', 'Prima hermana', 'Primo/a hermano/a')
-    else if (degree === 1) label = g(sex, 'Tío segundo', 'Tía segunda', 'Tío/a segundo/a')
-    else if (removed === 0) label = `${g(sex, 'Primo', 'Prima', 'Primo/a')} ${degree}.º grado`
+    else if (removed === 0 && ORDINAL[degree]) label = conOrdinal(sex, 'Primo', 'Prima', degree)
+    // El primo hermano de un progenitor es tío segundo; el hijo de un primo hermano, sobrino segundo
+    else if (removed === 1 && ORDINAL[degree + 1]) label = ups > downs ? conOrdinal(sex, 'Tío', 'Tía', degree + 1) : conOrdinal(sex, 'Sobrino', 'Sobrina', degree + 1)
     else label = g(sex, 'Primo lejano', 'Prima lejana', 'Primo/a lejano/a')
   }
 

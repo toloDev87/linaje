@@ -30,6 +30,12 @@ describe('mapa de la familia', () => {
     }
   })
 
+  it('no deforma el mapa y centra un lugar único', () => {
+    const [a, b, c] = projectPlaces([{ lat: 0, lng: 0 }, { lat: 0, lng: 10 }, { lat: 10, lng: 0 }])
+    expect(Math.abs(a.y - c.y) / (b.x - a.x)).toBeCloseTo(1, 1)
+    expect(projectPlaces([{ lat: 40.4, lng: -3.7 }])[0]).toMatchObject({ x: 210, y: 140 })
+  })
+
   it('sin coordenadas devuelve una lista vacía', () => {
     expect(familyPlaces([{ id: 1, birthPlace: 'Limoges' }])).toEqual([])
     expect(projectPlaces([])).toEqual([])

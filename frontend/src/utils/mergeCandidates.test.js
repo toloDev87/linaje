@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { mergeCandidates, mergeLabel } from './mergeCandidates.js'
+import { mergeCandidates, mergeDetails } from './mergeCandidates.js'
 
 const jean = (id, over = {}) => ({ id, firstName: 'Jean', lastName: 'Dupont', ...over })
 
@@ -19,9 +19,9 @@ describe('candidatos a la fusión', () => {
     expect(ids(persons[4])).toEqual([1, 2, 3, 4])
   })
 
-  it('la etiqueta distingue a los homónimos por fechas y lugar', () => {
-    expect(mergeLabel(jean(1, { birthYear: 1890, deathYear: 1965, birthPlace: 'Limoges' }), 'Jean Dupont')).toBe('Jean Dupont (1890–1965, Limoges)')
-    expect(mergeLabel(jean(2, { birthYear: 1950, isAlive: true }), 'Jean Dupont')).toBe('Jean Dupont (1950–)')
-    expect(mergeLabel(jean(3), 'Jean Dupont')).toBe('Jean Dupont')
+  it('los datos distinguen a los homónimos por fechas y lugar', () => {
+    expect(mergeDetails(jean(1, { birthYear: 1890, deathYear: 1965, birthPlace: 'Limoges' }))).toBe('1890–1965, Limoges')
+    expect(mergeDetails(jean(2, { birthYear: 1950, isAlive: true }))).toBe('1950–')
+    expect(mergeDetails(jean(3))).toBe('')
   })
 })

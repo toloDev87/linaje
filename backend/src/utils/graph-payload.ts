@@ -45,6 +45,7 @@ export type GraphPayload = {
     partner2PersonId: string | null
     unionType: string | null
     startDate: string | null
+    startDatePrecision: string | null
     endDate: string | null
     endDatePrecision: string | null
     endReason: string | null
@@ -160,6 +161,7 @@ export function buildGraphPayload(
         partner2PersonId: union.partner2PersonId,
         unionType: union.unionType,
         startDate: datesHidden ? null : formatDate(union.startDate),
+        startDatePrecision: datesHidden ? null : union.startDatePrecision ?? null,
         endDate: datesHidden ? null : formatDate(union.endDate),
         endDatePrecision: datesHidden ? null : union.endDatePrecision ?? null,
         endReason: datesHidden ? null : union.endReason ?? null,

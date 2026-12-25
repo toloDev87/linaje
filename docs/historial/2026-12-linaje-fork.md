@@ -111,3 +111,19 @@
 - Truco: sin Docker ni PostgreSQL en el Mac, `npm i @embedded-postgres/darwin-arm64` en una carpeta
   temporal, `node scripts/hydrate-symlinks.js`, `initdb` y `pg_ctl` bastan para pasar los
   `*.db.test.ts` con `TEST_DATABASE_URL`.
+
+## Revisión completa del código (25 dic 2026)
+
+- Causa de los campos perdidos: la traducción de los cambios de una ficha estaba copiada tres veces en
+  `App.jsx` (guardado directo, borrador y propuestas) y solo una copia tenía los campos nuevos. Ahora hay
+  una sola, `frontend/src/utils/personPatch.js`.
+- `Permissions-Policy: microphone=()` venía del proyecto original y también impedía a la familia responder
+  con la voz (`FamilyAsk.jsx`).
+- El service worker se registra con `?v=<huella del build>`: esa huella da nombre a la caché.
+- La fusión no mueve una propuesta de *borrado* de la duplicada: aprobarla borraría a la que se queda. Al
+  aprobar, lo que apunta a alguien que ya no está se descarta (`GONE_ERRORS`) y el resto sigue adelante.
+- Al mover una propuesta también se rehace su «antes» (`beforeJson`); si no, sale un conflicto falso.
+- Descartado: cargar cada idioma por separado. Ahorra unos 33 KB comprimidos por idioma, pero encadena
+  descargas al arrancar, y `t()` se usa al cargar los módulos.
+- Truco: los `*.db.test.ts` van más rápido con una base por grupo (`CREATE DATABASE … TEMPLATE`) y
+  `vitest --shard`, con 2 procesos por grupo; con más, alguna prueba supera sus 5 s.

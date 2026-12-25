@@ -9,6 +9,7 @@ import AskFamilyDialog from './components/AskFamilyDialog.jsx'
 import { findSelfCandidates, hasAnsweredSelf, markSelfAnswered } from './utils/selfMatch.js'
 import { readContributorName, saveContributorName } from './utils/contributorName.js'
 import { datePrecisionsOf } from './utils/dateInput.js'
+import { localPersonPatch, personPatch, yearToIsoDate } from './utils/personPatch.js'
 import { HELP_URL } from './utils/siteLinks.js'
 import { fullNameLabel, setSurnameUppercase, shortNameLabel, treeNameLabel } from './utils/personName.js'
 import { setPortraitShape } from './utils/portraitCrop.js'
@@ -32,6 +33,7 @@ import PhotoStartPanel from './components/PhotoStartPanel.jsx'
 import ContributionPanel from './components/ContributionPanel'
 import InviteDialog from './components/InviteDialog'
 import WhoSeesDialog from './components/WhoSeesDialog.jsx'
+import MergeDialog from './components/MergeDialog.jsx'
 import LivingDialog from './components/LivingDialog.jsx'
 import { EyeOff } from 'lucide-react'
 import { discreetCount } from './utils/familyView.js'
@@ -131,32 +133,12 @@ import { kinSlots, singleParentGroup } from './utils/kinSlots'
 import { buildAnnotationBatch, isEmptyBatch, newBatchKey, readPendingBatch, writePendingBatch, clearPendingBatch, isFinalFailure } from './utils/annotationBatch'
 import { kinAvailability, remainingParentSex } from './utils/kinForm'
 import { childSurnames, usesSpanishSurnames } from './utils/spanishSurnames.js'
-import { mergeCandidates, mergeLabel } from './utils/mergeCandidates.js'
+import { mergeCandidates } from './utils/mergeCandidates.js'
 import { kinLabel, kinPeople } from './utils/kinPeople'
 import ProposalCard from './components/ProposalCard'
 import { summarizeChanges } from './utils/proposalSummary'
 import { applyFavicon, resetFavicon, treeFaviconHref } from './utils/favicon.js'
 import { visualOf } from './utils/treeVisual.js'
-
-function yearToIsoDate(value) {
-  if (value === null || value === undefined || value === '') {
-    return null
-  }
-
-  const raw = String(value).trim()
-
-  // If user provided a full date YYYY-MM-DD, keep it.
-  if (/^\d{4}-\d{2}-\d{2}$/.test(raw)) {
-    return raw
-  }
-
-  const year = Number.parseInt(raw.slice(0, 4), 10)
-  if (!Number.isFinite(year)) {
-    return null
-  }
-
-  return `${String(year).padStart(4, '0')}-01-01`
-}
 
 function extractYearFromIsoDate(value) {
   if (!value || typeof value !== 'string') return null
@@ -297,6 +279,8 @@ function buildContributionChangesFromDraft(draft = {}) {
         firstName: String(person.firstName).trim(),
         lastName: String(person.lastName).trim(),
         birthName: person.birthName ? String(person.birthName).trim() : null,
+        apellido1: person.apellido1 || null,
+        apellido2: person.apellido2 || null,
         nickname: person.nickname ? String(person.nickname).trim() : null,
         sex: person.sex || null,
         birthDate: person.birthDate || null,
@@ -353,32 +337,7 @@ function buildContributionChangesFromDraft(draft = {}) {
     : {}
 
   for (const [personId, rawChanges] of Object.entries(modifiedPersons)) {
-    const source = rawChanges && typeof rawChanges === 'object' ? rawChanges : {}
-    const after = {}
-
-    if (Object.prototype.hasOwnProperty.call(source, 'firstName')) after.firstName = source.firstName || ''
-    if (Object.prototype.hasOwnProperty.call(source, 'lastName')) after.lastName = source.lastName || ''
-    if (Object.prototype.hasOwnProperty.call(source, 'birthName')) after.birthName = (source.birthName || '').trim() || null
-    if (Object.prototype.hasOwnProperty.call(source, 'nickname')) after.nickname = (source.nickname || '').trim() || null
-    if (Object.prototype.hasOwnProperty.call(source, 'sex')) after.sex = source.sex || null
-    if (Object.prototype.hasOwnProperty.call(source, 'birthYear')) after.birthDate = yearToIsoDate(source.birthYear)
-    if (Object.prototype.hasOwnProperty.call(source, 'deathYear')) after.deathDate = yearToIsoDate(source.deathYear)
-    if (Object.prototype.hasOwnProperty.call(source, 'birthDatePrecision')) after.birthDatePrecision = source.birthDatePrecision || null
-    if (Object.prototype.hasOwnProperty.call(source, 'deathDatePrecision')) after.deathDatePrecision = source.deathDatePrecision || null
-    if (Object.prototype.hasOwnProperty.call(source, 'birthDateEnd')) after.birthDateEnd = source.birthDateEnd || null
-    if (Object.prototype.hasOwnProperty.call(source, 'deathDateEnd')) after.deathDateEnd = source.deathDateEnd || null
-    if (Object.prototype.hasOwnProperty.call(source, 'birthPlace')) after.birthPlace = (source.birthPlace || '').trim() || null
-    if (Object.prototype.hasOwnProperty.call(source, 'deathPlace')) after.deathPlace = (source.deathPlace || '').trim() || null
-    if (Object.prototype.hasOwnProperty.call(source, 'profession')) after.profession = (source.profession || '').trim() || null
-    if (Object.prototype.hasOwnProperty.call(source, 'region')) after.region = (source.region || '').trim() || null
-    if (Object.prototype.hasOwnProperty.call(source, 'nationality')) after.nationality = (source.nationality || '').trim() || null
-    if (Object.prototype.hasOwnProperty.call(source, 'note')) after.notes = source.note || null
-    if (Object.prototype.hasOwnProperty.call(source, 'isAlive')) {
-      if (source.isAlive === true) after.deathDate = null
-      after.isDeceased = source.isAlive === false
-    }
-    if (Object.prototype.hasOwnProperty.call(source, 'toVerify')) after.toVerify = Boolean(source.toVerify)
-
+    const after = personPatch(rawChanges)
     if (Object.keys(after).length > 0) {
       changes.push({
         entityType: 'person',
@@ -628,6 +587,7 @@ function App() {
   const [accountPanelVisible, setAccountPanelVisible] = useState(false)
   const [whoSeesVisible, setWhoSeesVisible] = useState(false)
   const [livingVisible, setLivingVisible] = useState(false)
+  const [mergeRequest, setMergeRequest] = useState(null)
   const [searchPanelVisible, setSearchPanelVisible] = useState(false)
   const [relationFeedback, setRelationFeedback] = useState({ loading: false, error: '' })
   const [avatarActionState, setAvatarActionState] = useState({
@@ -1805,6 +1765,8 @@ function App() {
               firstName: formData.firstName,
               lastName: formData.lastName,
               birthName: formData.birthName || null,
+              apellido1: formData.apellido1 || null,
+              apellido2: formData.apellido2 || null,
               nickname: formData.nickname || null,
               sex: formData.sex || null,
               birthDate: formData.birthDate || null,
@@ -1989,30 +1951,7 @@ function App() {
         const failures = []
         const modifiedPersons = { ...(draft.modifiedPersons || {}) }
         for (const [personId, rawChanges] of Object.entries(modifiedPersons)) {
-          const payload = {}
-          if (Object.prototype.hasOwnProperty.call(rawChanges, 'firstName')) payload.firstName = rawChanges.firstName || ''
-          if (Object.prototype.hasOwnProperty.call(rawChanges, 'lastName')) payload.lastName = rawChanges.lastName || ''
-          if (Object.prototype.hasOwnProperty.call(rawChanges, 'birthName')) payload.birthName = (rawChanges.birthName || '').trim() || null
-          if (Object.prototype.hasOwnProperty.call(rawChanges, 'nickname')) payload.nickname = (rawChanges.nickname || '').trim() || null
-          if (Object.prototype.hasOwnProperty.call(rawChanges, 'sex')) payload.sex = rawChanges.sex || null
-          if (Object.prototype.hasOwnProperty.call(rawChanges, 'birthYear')) payload.birthDate = yearToIsoDate(rawChanges.birthYear)
-          if (Object.prototype.hasOwnProperty.call(rawChanges, 'deathYear')) payload.deathDate = yearToIsoDate(rawChanges.deathYear)
-          if (Object.prototype.hasOwnProperty.call(rawChanges, 'birthDatePrecision')) payload.birthDatePrecision = rawChanges.birthDatePrecision || null
-          if (Object.prototype.hasOwnProperty.call(rawChanges, 'deathDatePrecision')) payload.deathDatePrecision = rawChanges.deathDatePrecision || null
-          if (Object.prototype.hasOwnProperty.call(rawChanges, 'birthDateEnd')) payload.birthDateEnd = rawChanges.birthDateEnd || null
-          if (Object.prototype.hasOwnProperty.call(rawChanges, 'deathDateEnd')) payload.deathDateEnd = rawChanges.deathDateEnd || null
-          if (Object.prototype.hasOwnProperty.call(rawChanges, 'birthPlace')) payload.birthPlace = (rawChanges.birthPlace || '').trim() || null
-          if (Object.prototype.hasOwnProperty.call(rawChanges, 'deathPlace')) payload.deathPlace = (rawChanges.deathPlace || '').trim() || null
-          if (Object.prototype.hasOwnProperty.call(rawChanges, 'profession')) payload.profession = (rawChanges.profession || '').trim() || null
-          if (Object.prototype.hasOwnProperty.call(rawChanges, 'region')) payload.region = (rawChanges.region || '').trim() || null
-          if (Object.prototype.hasOwnProperty.call(rawChanges, 'nationality')) payload.nationality = (rawChanges.nationality || '').trim() || null
-          if (Object.prototype.hasOwnProperty.call(rawChanges, 'isAlive')) {
-            if (rawChanges.isAlive === true) payload.deathDate = null
-            payload.isDeceased = rawChanges.isAlive === false
-          }
-          if (Object.prototype.hasOwnProperty.call(rawChanges, 'toVerify')) payload.toVerify = Boolean(rawChanges.toVerify)
-          if (Object.prototype.hasOwnProperty.call(rawChanges, 'note')) payload.notes = rawChanges.note || null
-
+          const payload = personPatch(rawChanges)
           if (Object.keys(payload).length > 0) {
             try {
               await updatePerson(treeId, personId, payload, token)
@@ -2384,44 +2323,9 @@ function App() {
 
       const localPerson = persons.find((candidate) => String(candidate.id) === String(personId))
       if (localPerson) {
-        if (Object.prototype.hasOwnProperty.call(changes, 'firstName')) localPerson.firstName = changes.firstName || ''
-        if (Object.prototype.hasOwnProperty.call(changes, 'lastName')) localPerson.lastName = changes.lastName || ''
-        if (Object.prototype.hasOwnProperty.call(changes, 'birthName')) localPerson.birthName = changes.birthName || null
-        if (Object.prototype.hasOwnProperty.call(changes, 'apellido1')) localPerson.apellido1 = changes.apellido1 || null
-        if (Object.prototype.hasOwnProperty.call(changes, 'apellido2')) localPerson.apellido2 = changes.apellido2 || null
-        if (Object.prototype.hasOwnProperty.call(changes, 'nickname')) localPerson.nickname = changes.nickname || null
-        if (Object.prototype.hasOwnProperty.call(changes, 'sex')) localPerson.sex = changes.sex || null
-        if (Object.prototype.hasOwnProperty.call(changes, 'birthYear')) {
-          const iso = yearToIsoDate(changes.birthYear)
-          localPerson.birthDate = iso
-          localPerson.birthYear = iso ? Number(iso.slice(0, 4)) : null
-        }
-        if (Object.prototype.hasOwnProperty.call(changes, 'deathYear')) {
-          const iso = yearToIsoDate(changes.deathYear)
-          localPerson.deathDate = iso
-          localPerson.deathYear = iso ? Number(iso.slice(0, 4)) : null
-        }
-        if (Object.prototype.hasOwnProperty.call(changes, 'birthDatePrecision')) localPerson.birthDatePrecision = changes.birthDatePrecision || null
-        if (Object.prototype.hasOwnProperty.call(changes, 'deathDatePrecision')) localPerson.deathDatePrecision = changes.deathDatePrecision || null
-        if (Object.prototype.hasOwnProperty.call(changes, 'birthDateEnd')) localPerson.birthDateEnd = changes.birthDateEnd || null
-        if (Object.prototype.hasOwnProperty.call(changes, 'deathDateEnd')) localPerson.deathDateEnd = changes.deathDateEnd || null
-        if (Object.prototype.hasOwnProperty.call(changes, 'birthPlace')) localPerson.birthPlace = changes.birthPlace || null
-        if (Object.prototype.hasOwnProperty.call(changes, 'birthLat')) localPerson.birthLat = changes.birthLat === '' || changes.birthLat === null ? null : Number(changes.birthLat)
-        if (Object.prototype.hasOwnProperty.call(changes, 'birthLng')) localPerson.birthLng = changes.birthLng === '' || changes.birthLng === null ? null : Number(changes.birthLng)
-        if (Object.prototype.hasOwnProperty.call(changes, 'deathPlace')) localPerson.deathPlace = changes.deathPlace || null
-        if (Object.prototype.hasOwnProperty.call(changes, 'profession')) localPerson.profession = changes.profession || null
-        if (Object.prototype.hasOwnProperty.call(changes, 'region')) localPerson.region = changes.region || null
-        if (Object.prototype.hasOwnProperty.call(changes, 'nationality')) localPerson.nationality = changes.nationality || null
-        if (Object.prototype.hasOwnProperty.call(changes, 'note')) localPerson.note = changes.note || null
-        if (Object.prototype.hasOwnProperty.call(changes, 'isAlive')) {
-          if (changes.isAlive === true) {
-            localPerson.deathYear = null
-            localPerson.deathDate = null
-          }
-          localPerson.isAlive = changes.isAlive === true
-          localPerson.isDeceased = changes.isAlive === false && !localPerson.deathYear
-        }
-        if (Object.prototype.hasOwnProperty.call(changes, 'toVerify')) localPerson.toVerify = Boolean(changes.toVerify)
+        const patch = localPersonPatch(changes)
+        Object.assign(localPerson, patch)
+        if ('isAlive' in patch) localPerson.isDeceased = !patch.isAlive && !localPerson.deathYear
         tree.setSelectedPerson({ ...localPerson })
       }
       return
@@ -2431,34 +2335,7 @@ function App() {
     const accessToken = tree.treeContext.accessToken || auth.userAuth.token
     if (!accessToken || !tree.treeContext.treeId) return
 
-    const payload = {}
-    if (Object.prototype.hasOwnProperty.call(changes, 'firstName')) payload.firstName = changes.firstName || ''
-    if (Object.prototype.hasOwnProperty.call(changes, 'lastName')) payload.lastName = changes.lastName || ''
-    if (Object.prototype.hasOwnProperty.call(changes, 'birthName')) payload.birthName = (changes.birthName || '').trim() || null
-    if (Object.prototype.hasOwnProperty.call(changes, 'apellido1')) payload.apellido1 = (changes.apellido1 || '').trim() || null
-    if (Object.prototype.hasOwnProperty.call(changes, 'apellido2')) payload.apellido2 = (changes.apellido2 || '').trim() || null
-    if (Object.prototype.hasOwnProperty.call(changes, 'nickname')) payload.nickname = (changes.nickname || '').trim() || null
-    if (Object.prototype.hasOwnProperty.call(changes, 'sex')) payload.sex = changes.sex || null
-    if (Object.prototype.hasOwnProperty.call(changes, 'birthYear')) payload.birthDate = yearToIsoDate(changes.birthYear)
-    if (Object.prototype.hasOwnProperty.call(changes, 'deathYear')) payload.deathDate = yearToIsoDate(changes.deathYear)
-    if (Object.prototype.hasOwnProperty.call(changes, 'birthDatePrecision')) payload.birthDatePrecision = changes.birthDatePrecision || null
-    if (Object.prototype.hasOwnProperty.call(changes, 'deathDatePrecision')) payload.deathDatePrecision = changes.deathDatePrecision || null
-    if (Object.prototype.hasOwnProperty.call(changes, 'birthDateEnd')) payload.birthDateEnd = changes.birthDateEnd || null
-    if (Object.prototype.hasOwnProperty.call(changes, 'deathDateEnd')) payload.deathDateEnd = changes.deathDateEnd || null
-    if (Object.prototype.hasOwnProperty.call(changes, 'birthPlace')) payload.birthPlace = (changes.birthPlace || '').trim() || null
-    if (Object.prototype.hasOwnProperty.call(changes, 'birthLat')) payload.birthLat = changes.birthLat === '' || changes.birthLat === null ? null : Number(changes.birthLat)
-    if (Object.prototype.hasOwnProperty.call(changes, 'birthLng')) payload.birthLng = changes.birthLng === '' || changes.birthLng === null ? null : Number(changes.birthLng)
-    if (Object.prototype.hasOwnProperty.call(changes, 'deathPlace')) payload.deathPlace = (changes.deathPlace || '').trim() || null
-    if (Object.prototype.hasOwnProperty.call(changes, 'profession')) payload.profession = (changes.profession || '').trim() || null
-    if (Object.prototype.hasOwnProperty.call(changes, 'region')) payload.region = (changes.region || '').trim() || null
-    if (Object.prototype.hasOwnProperty.call(changes, 'nationality')) payload.nationality = (changes.nationality || '').trim() || null
-    if (Object.prototype.hasOwnProperty.call(changes, 'isAlive')) {
-      if (changes.isAlive === true) payload.deathDate = null
-      payload.isDeceased = changes.isAlive === false
-    }
-    if (Object.prototype.hasOwnProperty.call(changes, 'toVerify')) payload.toVerify = Boolean(changes.toVerify)
-    if (Object.prototype.hasOwnProperty.call(changes, 'note')) payload.notes = changes.note || null
-
+    const payload = personPatch(changes)
     if (Object.keys(payload).length > 0) {
       try {
         await updatePerson(tree.treeContext.treeId, personId, payload, accessToken)
@@ -2648,39 +2525,41 @@ function App() {
     tree.setSelectedPerson(null)
   }, [auth.userAuth.token, undoable.start, tree.canEditCurrentTree, tree.treeContext.accessToken, tree.treeContext.treeId, isDemoMode]) // eslint-disable-line react-hooks/exhaustive-deps
 
-  const handlePersonMerge = useCallback(async (person) => {
-    const { treeId, accessToken } = tree.treeContext
-    if (!tree.canEditCurrentTree || !treeId || !accessToken || !person) return
+  const handlePersonMerge = useCallback((person) => {
+    if (!tree.canEditCurrentTree || !person) return
     const candidates = mergeCandidates(person, { persons, unions, filiations })
     if (candidates.length === 0) {
       notify(t('Aucun doublon probable pour {name}.', { name: shortNameLabel(person) }))
       return
     }
-    // Varios candidatos: se elige el destino por su nombre y año
-    let target = candidates[0]
-    if (candidates.length > 1) {
-      const options = candidates.map((candidate, index) => `${index + 1}. ${mergeLabel(candidate, treeNameLabel(candidate))}`).join('\n')
-      const answer = window.prompt(`${t('Fusionner {name} avec qui ? Écrivez le numéro.', { name: shortNameLabel(person) })}\n\n${options}`, '1')
-      if (answer === null) return
-      const index = Number(answer) - 1
-      if (!Number.isInteger(index) || index < 0 || index >= candidates.length) return
-      target = candidates[index]
+    setMergeRequest({ person, candidates })
+  }, [tree.canEditCurrentTree])
+
+  const confirmPersonMerge = useCallback(async (person, target) => {
+    const { treeId } = tree.treeContext
+    const accessToken = tree.treeContext.accessToken || auth.userAuth.token
+    if (!treeId || !accessToken) return t('Session invalide.')
+    // Lo que se estaba escribiendo en la ficha se guarda antes: también pasa a la otra. Si no se puede, la ficha dice por qué
+    if (!(await leaveSelectedPerson())) {
+      setMergeRequest(null)
+      return ''
     }
-    const confirmed = window.confirm(t('Fusionner {name} avec {other} ? Les deux fiches deviennent une seule, et c’est définitif.', {
-      name: mergeLabel(person, treeNameLabel(person)),
-      other: mergeLabel(target, treeNameLabel(target)),
-    }))
-    if (!confirmed) return
     try {
       await mergePerson(treeId, person.id, target.id, accessToken)
-      await refreshKeepingSelection({ relayout: true })
-      notify(t('{name} a été fusionné avec {other}.', { name: shortNameLabel(person), other: shortNameLabel(target) }))
     } catch (error) {
-      notify(error?.message === 'persons_related'
+      return error?.message === 'persons_related'
         ? t('Ces deux personnes sont en couple, ou l’une descend de l’autre : ce ne sont pas des doublons.')
-        : t('La fusion n’a pas abouti. Réessayez.'))
+        : t('La fusion n’a pas abouti. Réessayez.')
     }
-  }, [auth.userAuth.token, tree.canEditCurrentTree, tree.treeContext.accessToken, tree.treeContext.treeId, persons]) // eslint-disable-line react-hooks/exhaustive-deps
+    setMergeRequest(null)
+    try {
+      await refreshTreeAndKeepSelection(target.id, { relayout: true })
+      notify(t('{name} a été fusionné avec {other}.', { name: shortNameLabel(person), other: shortNameLabel(target) }))
+    } catch {
+      notify(t('La fusion est faite, mais l’arbre affiché n’est pas à jour. Rechargez la page.'))
+    }
+    return ''
+  }, [auth.userAuth.token, tree.treeContext, leaveSelectedPerson, refreshTreeAndKeepSelection])
 
   const handleMediaDelete = useCallback((mediaId) => {
     const personId = tree.selectedPerson?.id
@@ -4557,6 +4436,14 @@ function App() {
         onChooseLiving={() => setLivingVisible(true)}
         onAnswerLiving={answerLivingProposal}
       />
+      {mergeRequest && (
+        <MergeDialog
+          person={mergeRequest.person}
+          candidates={mergeRequest.candidates}
+          onMerge={confirmPersonMerge}
+          onClose={() => setMergeRequest(null)}
+        />
+      )}
       <WhoSeesDialog visible={whoSeesVisible} onClose={() => setWhoSeesVisible(false)} />
       <LivingDialog
         visible={livingVisible && Boolean(livingPrivacy)}

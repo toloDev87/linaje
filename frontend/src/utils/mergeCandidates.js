@@ -38,9 +38,8 @@ export function mergeCandidates(person, { persons = [], unions = [], filiations 
   })
 }
 
-// Dos homónimos solo se distinguen por sus fechas o su lugar: « Jean Dupont (1890–1965, Limoges) »
-export function mergeLabel(person, name) {
+// Dos homónimos solo se distinguen por sus fechas o su lugar: « 1890–1965, Limoges »
+export function mergeDetails(person) {
   const years = person.birthYear || person.deathYear ? `${person.birthYear || '?'}–${person.deathYear || (person.isAlive === false ? '?' : '')}` : ''
-  const details = [years, person.birthPlace].filter(Boolean).join(', ')
-  return details ? `${name} (${details})` : name
+  return [years, person.birthPlace].filter(Boolean).join(', ')
 }

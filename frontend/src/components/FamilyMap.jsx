@@ -3,6 +3,8 @@ import { t } from '../i18n/index.js'
 import { familyPlaces, projectPlaces } from '../utils/familyMap.js'
 import './FamilyMap.css'
 
+const countLabel = (n) => (n === 1 ? t('{n} personne', { n }) : t('{n} personnes', { n }))
+
 // Mapa de la familia: un punto por lugar de nacimiento con coordenadas, y cuánta gente nació allí.
 export default function FamilyMap({ persons = [] }) {
   const places = useMemo(() => familyPlaces(persons), [persons])
@@ -22,7 +24,7 @@ export default function FamilyMap({ persons = [] }) {
         {points.map((point) => (
           <g key={`${point.lat},${point.lng}`}>
             <circle cx={point.x} cy={point.y} r={Math.min(14, 4 + point.people.length)} className="fm-dot" />
-            <title>{point.place || t('Lieu sans nom')} · {point.people.length}</title>
+            <title>{point.place || t('Lieu sans nom')} · {countLabel(point.people.length)}</title>
           </g>
         ))}
       </svg>
@@ -30,7 +32,7 @@ export default function FamilyMap({ persons = [] }) {
         {places.map((place) => (
           <li key={`${place.lat},${place.lng}`}>
             <span className="fm-place">{place.place || t('Lieu sans nom')}</span>
-            <span className="fm-count">{t('{n} personnes', { n: place.people.length })}</span>
+            <span className="fm-count">{countLabel(place.people.length)}</span>
           </li>
         ))}
       </ul>

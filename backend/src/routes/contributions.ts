@@ -18,7 +18,8 @@ import type { Actor, MembershipRole } from '../types/auth.js'
 import { findParentChildValidationError, findUnionValidationError } from '../utils/relationship-guards.js'
 import { nextSiblingOrder } from '../lib/sibling-order.js'
 import { createdPrecisions, personPrecisionResets, typedDateEndSchema, typedDatePrecisionSchema, unionDatePrecisionSchema, unionEndReasonSchema, unionPrecisionResets } from '../lib/date-precision.js'
-import { sexOrNull, sexSchema } from '../lib/person-sex.js'
+import { sexSchema } from '../lib/person-sex.js'
+import { SNAPSHOT_ENTITY_TYPES, snapshotEntity } from '../lib/entity-snapshot.js'
 
 const isoDateRegex = /^\d{4}-\d{2}-\d{2}$/
 
@@ -40,6 +41,8 @@ const SKIPPABLE_ANNOTATION_ERRORS = new Set(['invalid_annotation_change', 'inval
 // Souvenir ou moment envoyé par la famille, effacé avant la relecture avec la personne qu'il concernait : écarté,
 // le reste de la proposition passe (avant, toute la relecture échouait en 400)
 const ENTITY_GONE = 'entity_gone'
+// La fiche, l'union ou le lien visé n'est plus dans l'arbre (supprimé, ou fusionné avec un doublon) : même règle
+const GONE_ERRORS = new Set([ENTITY_GONE, 'unresolved_reference', 'invalid_entity_reference', 'invalid_person_reference'])
 const boundedJson = z.unknown().optional().refine(
   (value) => value === undefined || JSON.stringify(value).length <= MAX_CHANGE_JSON_CHARS,
   { message: 'change_too_large' },
@@ -82,6 +85,8 @@ const personCreateSchema = z.object({
   firstName: z.string().trim().max(120),
   lastName: z.string().trim().max(120),
   birthName: z.string().max(120).optional().nullable(),
+  apellido1: z.string().trim().max(120).optional().nullable(),
+  apellido2: z.string().trim().max(120).optional().nullable(),
   nickname: z.string().max(120).optional().nullable(),
   birthDate: z.string().regex(isoDateRegex).optional().nullable(),
   deathDate: z.string().regex(isoDateRegex).optional().nullable(),
@@ -92,6 +97,8 @@ const personCreateSchema = z.object({
   isDeceased: z.boolean().optional(),
   toVerify: z.boolean().optional(),
   birthPlace: z.string().max(200).optional().nullable(),
+  birthLat: z.number().min(-90).max(90).optional().nullable(),
+  birthLng: z.number().min(-180).max(180).optional().nullable(),
   deathPlace: z.string().max(200).optional().nullable(),
   profession: z.string().max(200).optional().nullable(),
   region: z.string().max(120).optional().nullable(),
@@ -105,6 +112,8 @@ const personUpdateSchema = z
     firstName: z.string().trim().max(120).optional(),
     lastName: z.string().trim().max(120).optional(),
     birthName: z.string().max(120).optional().nullable(),
+    apellido1: z.string().trim().max(120).optional().nullable(),
+    apellido2: z.string().trim().max(120).optional().nullable(),
     nickname: z.string().max(120).optional().nullable(),
     birthDate: z.string().regex(isoDateRegex).optional().nullable(),
     deathDate: z.string().regex(isoDateRegex).optional().nullable(),
@@ -115,7 +124,9 @@ const personUpdateSchema = z
     isDeceased: z.boolean().optional(),
     toVerify: z.boolean().optional(),
     birthPlace: z.string().max(200).optional().nullable(),
-  deathPlace: z.string().max(200).optional().nullable(),
+    birthLat: z.number().min(-90).max(90).optional().nullable(),
+    birthLng: z.number().min(-180).max(180).optional().nullable(),
+    deathPlace: z.string().max(200).optional().nullable(),
     profession: z.string().max(200).optional().nullable(),
     region: z.string().max(120).optional().nullable(),
     nationality: z.string().max(120).optional().nullable(),
@@ -436,6 +447,8 @@ async function applyContributionChange(
           firstName: parsed.data.firstName.trim(),
           lastName: parsed.data.lastName.trim(),
           birthName: toTrimmedStringOrNull(parsed.data.birthName),
+          apellido1: toTrimmedStringOrNull(parsed.data.apellido1),
+          apellido2: toTrimmedStringOrNull(parsed.data.apellido2),
           nickname: toTrimmedStringOrNull(parsed.data.nickname),
           birthDate: toDateOrNull(parsed.data.birthDate),
           deathDate: toDateOrNull(parsed.data.deathDate),
@@ -443,6 +456,8 @@ async function applyContributionChange(
           isDeceased: !parsed.data.deathDate && Boolean(parsed.data.isDeceased),
           toVerify: Boolean(parsed.data.toVerify),
           birthPlace: toTrimmedStringOrNull(parsed.data.birthPlace),
+          birthLat: parsed.data.birthLat ?? null,
+          birthLng: parsed.data.birthLng ?? null,
           deathPlace: toTrimmedStringOrNull(parsed.data.deathPlace),
           profession: toTrimmedStringOrNull(parsed.data.profession),
           region: toTrimmedStringOrNull(parsed.data.region),
@@ -497,12 +512,16 @@ async function applyContributionChange(
           firstName: parsed.data.firstName !== undefined ? parsed.data.firstName.trim() : undefined,
           lastName: parsed.data.lastName !== undefined ? parsed.data.lastName.trim() : undefined,
           birthName: parsed.data.birthName !== undefined ? toTrimmedStringOrNull(parsed.data.birthName) : undefined,
+          apellido1: parsed.data.apellido1 !== undefined ? toTrimmedStringOrNull(parsed.data.apellido1) : undefined,
+          apellido2: parsed.data.apellido2 !== undefined ? toTrimmedStringOrNull(parsed.data.apellido2) : undefined,
           nickname: parsed.data.nickname !== undefined ? toTrimmedStringOrNull(parsed.data.nickname) : undefined,
           birthDate: nextDates.birthDate,
           deathDate: nextDates.deathDate,
           isDeceased: nextDates.deathDate ? false : parsed.data.isDeceased,
           toVerify: parsed.data.toVerify,
           birthPlace: parsed.data.birthPlace !== undefined ? toTrimmedStringOrNull(parsed.data.birthPlace) : undefined,
+          birthLat: parsed.data.birthLat,
+          birthLng: parsed.data.birthLng,
           deathPlace: parsed.data.deathPlace !== undefined ? toTrimmedStringOrNull(parsed.data.deathPlace) : undefined,
           profession: parsed.data.profession !== undefined ? toTrimmedStringOrNull(parsed.data.profession) : undefined,
           region: parsed.data.region !== undefined ? toTrimmedStringOrNull(parsed.data.region) : undefined,
@@ -885,69 +904,6 @@ async function applyContributionChange(
   }
 
   throw new ContributionRouteError(400, 'unsupported_change_action_for_link')
-}
-
-const SNAPSHOT_ENTITY_TYPES = new Set(['person', 'union', 'parent_child_link'])
-
-// État actuel d'une personne, union ou lien, tel qu'on le montre à la relecture. null : introuvable dans l'arbre.
-async function snapshotEntity(
-  tx: TxClient,
-  treeId: string,
-  entityType: string,
-  entityId: string,
-): Promise<Record<string, unknown> | null> {
-  if (entityType === 'person') {
-    const current = await tx.person.findFirst({
-      where: { id: entityId, treeId, deletedAt: null },
-      select: {
-        firstName: true,
-        lastName: true,
-        birthName: true,
-        nickname: true,
-        birthDate: true,
-        deathDate: true,
-        isDeceased: true,
-        toVerify: true,
-        birthPlace: true,
-        deathPlace: true,
-        profession: true,
-        region: true,
-        nationality: true,
-        sex: true,
-        notes: true,
-      },
-    })
-    if (!current) return null
-    return {
-      ...current,
-      birthDate: current.birthDate?.toISOString().slice(0, 10) ?? null,
-      deathDate: current.deathDate?.toISOString().slice(0, 10) ?? null,
-      sex: sexOrNull(current.sex),
-    }
-  }
-
-  if (entityType === 'union') {
-    const current = await tx.union.findFirst({
-      where: { id: entityId, treeId, deletedAt: null },
-      select: { partner1PersonId: true, partner2PersonId: true, unionType: true, startDate: true, endDate: true, endDatePrecision: true, endReason: true, displayOrder: true },
-    })
-    if (!current) return null
-    return {
-      ...current,
-      startDate: current.startDate?.toISOString().slice(0, 10) ?? null,
-      endDate: current.endDate?.toISOString().slice(0, 10) ?? null,
-    }
-  }
-
-  if (entityType === 'parent_child_link') {
-    const current = await tx.parentChildLink.findFirst({
-      where: { id: entityId, treeId, deletedAt: null },
-      select: { parentPersonId: true, childPersonId: true, viaUnionId: true, parentageType: true, displayOrder: true },
-    })
-    return current ? { ...current } : null
-  }
-
-  return null
 }
 
 async function detectConflict(
@@ -1572,7 +1528,7 @@ export const contributionRoutes: FastifyPluginAsync = async (app) => {
             } catch (error) {
               // Lien vers une personne ajoutée mais refusée, ou annotation d'avant la 1.5.1 que le serveur ne
               // peut pas poser (contenu incomplet) : la proposition est écartée, pas la relecture
-              if (error instanceof ContributionRouteError && (error.code === 'unresolved_reference' || error.code === ENTITY_GONE || SKIPPABLE_ANNOTATION_ERRORS.has(error.code))) {
+              if (error instanceof ContributionRouteError && (GONE_ERRORS.has(error.code) || SKIPPABLE_ANNOTATION_ERRORS.has(error.code))) {
                 decision = 'rejected'
                 rejectedCount += 1
                 if (change.entityType === 'annotation') rejectedAnnotationAfters.push(change.afterJson)

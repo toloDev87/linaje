@@ -61,6 +61,17 @@ function oneLine(value: string | null | undefined): string {
   return String(value ?? '').replace(/[\r\n]+/g, ' ')
 }
 
+export function surnameValue(apellido1: string | null, apellido2: string | null): string {
+  return oneLine(apellido2 ? `${apellido1 ?? ''} / ${apellido2}` : apellido1).trim()
+}
+
+// En un archivo ajeno, un SURN suelto repite el apellido de NAME: solo dos apellidos (« García / López » o « García, López ») dicen algo más
+export function readSurnames(value: string | null | undefined, ownFile: boolean): { apellido1: string | null; apellido2: string | null } {
+  const parts = String(value ?? '').split(/[/,]/).map((part) => clip(part, 120))
+  if (parts.length === 2 && parts[1] && (parts[0] || ownFile)) return { apellido1: parts[0], apellido2: parts[1] }
+  return { apellido1: ownFile ? parts[0] : null, apellido2: null }
+}
+
 function hasAdminRight(role: MembershipRole): boolean {
   return role === 'owner' || role === 'admin'
 }
@@ -452,7 +463,7 @@ export async function gedcomContent(prisma: PrismaClient, treeId: string, filesB
     lines.push(`0 @I${xref}@ INDI`)
     lines.push(`1 NAME ${gedcomNameValue(person.firstName, person.lastName)}`)
     if (person.apellido1 || person.apellido2) {
-      lines.push(`2 SURN ${oneLine([person.apellido1, person.apellido2].filter(Boolean).join(' / '))}`)
+      lines.push(`2 SURN ${surnameValue(person.apellido1, person.apellido2)}`)
     }
     if (person.nickname) lines.push(`2 NICK ${oneLine(person.nickname)}`)
 
@@ -765,11 +776,7 @@ export const gedcomRoutes: FastifyPluginAsync = async (app) => {
 
         const personFirstName = knownNamePart(firstName || '').slice(0, 120)
         const personLastName = knownNamePart(lastName || '').slice(0, 120)
-        // Apellidos a la española: « 2 SURN García / López »
-        const surnNode = findChild(nameNode, 'SURN')
-        const surnParts = surnNode ? surnNode.value.split('/').map((part) => clip(part.trim(), 120)).filter(Boolean) : []
-        const personApellido1 = surnParts[0] || null
-        const personApellido2 = surnParts[1] || null
+        const surnames = readSurnames(findChild(nameNode, 'SURN')?.value, software === 'linaje')
         const birthDate = isoDateToDbDate(birthDateIso)
         const deathDate = isoDateToDbDate(deathDateIso)
         if (!personFirstName && !personLastName && !birthDate && !deathDate) {
@@ -796,8 +803,7 @@ export const gedcomRoutes: FastifyPluginAsync = async (app) => {
             treeId,
             firstName: personFirstName,
             lastName: personLastName,
-            apellido1: personApellido1,
-            apellido2: personApellido2,
+            ...surnames,
             sex,
             birthDate,
             deathDate,

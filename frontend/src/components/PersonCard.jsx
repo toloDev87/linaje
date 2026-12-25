@@ -24,6 +24,8 @@ import PersonName from './PersonName.jsx'
 import { dateWarnings, describeEntry, qualifiedYear } from '../utils/dateInput.js'
 import { ageBound, ageInYears, ageText } from '../utils/age.js'
 import { birthdayToday } from '../utils/birthday.js'
+import { weddingToday } from '../utils/anniversaries.js'
+import { hasInvalidCoordinate } from '../utils/personPatch.js'
 import DateField from './DateField.jsx'
 import { runOnce } from '../utils/saveOnLeave.js'
 import { normalizeSex, SEX_CHOICES } from '../utils/personSex.js'
@@ -33,7 +35,7 @@ import PortraitThumb from './PortraitThumb.jsx'
 import VideoThumb from './VideoThumb.jsx'
 import NoPhotoPortrait from './NoPhotoPortrait.jsx'
 import { veiledFor } from '../utils/familyView.js'
-import { Badge } from '../ui'
+import { Badge, Button } from '../ui'
 import SourceText from './SourceText.jsx'
 
 const NO_EDITS = Object.freeze({})
@@ -345,8 +347,8 @@ const PersonCard = ({
     { field: 'deathYear', label: t('Date de décès'), filled: deathFilled, relevant: deceasedNow },
     { field: 'deathPlace', label: t('Lieu de décès'), filled: isFilled(getEditValue('deathPlace', person.deathPlace)), relevant: deceasedNow },
     { field: 'birthName', label: t('Nom de naissance'), filled: isFilled(getEditValue('birthName', person.birthName)), relevant: true },
-    { field: 'apellido1', label: t('Apellido 1'), filled: isFilled(getEditValue('apellido1', person.apellido1)), relevant: true },
-    { field: 'apellido2', label: t('Apellido 2'), filled: isFilled(getEditValue('apellido2', person.apellido2)), relevant: true },
+    { field: 'apellido1', label: t('Premier nom de famille'), filled: isFilled(getEditValue('apellido1', person.apellido1)), relevant: true },
+    { field: 'apellido2', label: t('Second nom de famille'), filled: isFilled(getEditValue('apellido2', person.apellido2)), relevant: true },
     { field: 'profession', label: t('Métier'), filled: isFilled(getEditValue('profession', person.profession)), relevant: true },
     { field: 'region', label: t('Région'), filled: isFilled(getEditValue('region', person.region)), relevant: true },
     { field: 'nationality', label: t('Nationalité'), filled: isFilled(getEditValue('nationality', person.nationality)), relevant: true },
@@ -358,6 +360,10 @@ const PersonCard = ({
     if (!hasChanges || !onSave) return 'unchanged'
     if (!unknownFirstName && 'firstName' in edits && !String(edits.firstName).trim()) {
       setFirstNameMissing(true)
+      return 'blocked'
+    }
+    if (hasInvalidCoordinate(edits)) {
+      setSaveError(t('Latitude entre -90 et 90, longitude entre -180 et 180, par exemple 40,4168.'))
       return 'blocked'
     }
     const savedFor = person.id
@@ -398,6 +404,7 @@ const PersonCard = ({
     if (!onDelete) return
     onDelete(person.id)
   }
+
   const handleAvatarFileChange = async (event) => {
     const file = event.target.files?.[0]
     event.target.value = ''
@@ -604,16 +611,7 @@ const PersonCard = ({
     return parts.length ? parts.reduce((line, part) => <>{line}{' '}–{'\u2060\u00a0'}{part}</>) : null
   })()
   const birthday = birthdayToday(person)
-  // Aniversario de boda hoy: el día y el mes del inicio de una unión
-  const weddingToday = (() => {
-    const now = new Date()
-    const month = now.getMonth() + 1
-    const day = now.getDate()
-    return personUnions.find((union) => {
-      const match = String(union.startDate ?? '').slice(0, 10).match(/^(\d{4})-(\d{2})-(\d{2})$/)
-      return match && Number(match[2]) === month && Number(match[3]) === day
-    })
-  })()
+  const wedding = weddingToday(person, lifeFamily.unions)
   const ageLabel = birthday
     ? t('{age} ans aujourd’hui', { age: birthday.age })
     : ageText(age, ageBound(person.birthDatePrecision, person.isAlive ? null : person.deathDatePrecision), { atDeath: !person.isAlive })
@@ -621,7 +619,7 @@ const PersonCard = ({
     person.nickname && { key: 'nick', node: <em className="pc-nick"><bdi>{person.nickname}</bdi></em>, nowrap: true },
     lifeLine && { key: 'life', node: lifeLine },
     ageLabel && { key: 'age', node: ageLabel, nowrap: true },
-    weddingToday && { key: 'wedding', node: t('Anniversaire de mariage aujourd’hui'), nowrap: true },
+    wedding && { key: 'wedding', node: t('Anniversaire de mariage aujourd’hui'), nowrap: true },
   ].filter(Boolean)
 
   const renderRelationRow = (target, relationType, meta, removable = true) => (
@@ -978,8 +976,8 @@ const PersonCard = ({
                     {infoRow('birthLat', t('Latitude'), isFilled(getEditValue('birthLat', person.birthLat)), renderEditableValue({ field: 'birthLat', value: person.birthLat ?? '', placeholder: t('Latitude') }))}
                     {infoRow('birthLng', t('Longitude'), isFilled(getEditValue('birthLng', person.birthLng)), renderEditableValue({ field: 'birthLng', value: person.birthLng ?? '', placeholder: t('Longitude') }))}
                     {infoRow('birthName', t('Nom de naissance'), isFilled(getEditValue('birthName', person.birthName)), renderEditableValue({ field: 'birthName', value: person.birthName || '', placeholder: t('Nom de naissance'), format: surnameLabel, caps: true }))}
-                    {infoRow('apellido1', t('Apellido 1'), isFilled(getEditValue('apellido1', person.apellido1)), renderEditableValue({ field: 'apellido1', value: person.apellido1 || '', placeholder: t('Apellido 1'), format: surnameLabel, caps: true }))}
-                    {infoRow('apellido2', t('Apellido 2'), isFilled(getEditValue('apellido2', person.apellido2)), renderEditableValue({ field: 'apellido2', value: person.apellido2 || '', placeholder: t('Apellido 2'), format: surnameLabel, caps: true }))}
+                    {infoRow('apellido1', t('Premier nom de famille'), isFilled(getEditValue('apellido1', person.apellido1)), renderEditableValue({ field: 'apellido1', value: person.apellido1 || '', placeholder: t('Premier nom de famille'), format: surnameLabel, caps: true }))}
+                    {infoRow('apellido2', t('Second nom de famille'), isFilled(getEditValue('apellido2', person.apellido2)), renderEditableValue({ field: 'apellido2', value: person.apellido2 || '', placeholder: t('Second nom de famille'), format: surnameLabel, caps: true }))}
                     {infoRow('nickname', t('Surnom'), isFilled(getEditValue('nickname', person.nickname)), renderEditableValue({ field: 'nickname', value: person.nickname || '', placeholder: t('Surnom') }))}
                     {editMode && (
                       <div className="pc-row pc-row--seg" data-pc-field="sex">
@@ -1086,6 +1084,12 @@ const PersonCard = ({
                     {t('Modifier')}
                   </button>
                 )}
+                {!editMode && (
+                  <Button variant="ghost" block onClick={() => window.print()}>
+                    <Printer size={16} strokeWidth={2} aria-hidden="true" />
+                    {t('Imprimer la fiche')}
+                  </Button>
+                )}
               </div>
             )}
 
@@ -1174,10 +1178,6 @@ const PersonCard = ({
               {t('Fusionner avec un doublon')}
             </button>
           )}
-          <button type="button" className="pz-btn pz-btn--ghost pz-btn--sm" onClick={() => window.print()}>
-            <Printer size={15} strokeWidth={2} />
-            {t('Imprimer la fiche')}
-          </button>
           {isAdmin && (
             <button type="button" className="pz-btn pz-btn--danger-ghost pz-btn--sm" onClick={handleDelete}>
               <Trash2 size={15} strokeWidth={2} />

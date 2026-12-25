@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { X, Paperclip, Images, FileText, Mic, Play, Check } from 'lucide-react'
-import { t } from '../i18n/index.js'
+import { t, dateLocale } from '../i18n/index.js'
 import { shortNameLabel } from '../utils/personName.js'
 import { createLifeEvent, updateLifeEvent, deleteLifeEvent, updateUnion } from '../api/treeApi.js'
 import { DESCRIBED_TYPES, eventTitle, foldWord, typeOfTitle, unionSentence } from '../utils/lifeTimeline.js'
@@ -21,6 +21,9 @@ import { useRevealedFields } from '../hooks/useRevealedFields.js'
 import { endReasonFor, unionUpdate } from '../utils/unionEdit.js'
 import { dictationAvailable, startDictation } from '../utils/dictation.js'
 import { parseSourceList } from '../utils/sourceList.js'
+import { Button } from '../ui'
+
+const NOTES_MAX = 4000
 
 const SUGGESTIONS = [
   { label: t('Baptême'), type: 'baptism' },
@@ -100,7 +103,23 @@ export default function MomentSheet({ person, entry = null, treeId, token, media
   const reasonShown = spanEnded || Boolean(union?.endReason)
   const [sources, setSources] = useState(event?.sources || '')
   const [dictating, setDictating] = useState(false)
+  const [dictationError, setDictationError] = useState('')
   const dictationRef = useRef(null)
+  useEffect(() => () => dictationRef.current?.abort(), [])
+  const toggleDictation = () => {
+    if (dictating) {
+      dictationRef.current?.stop()
+      return
+    }
+    setDictationError('')
+    dictationRef.current = startDictation({
+      lang: dateLocale,
+      onText: (text) => setNotes((current) => (current ? `${current} ${text}` : text).slice(0, NOTES_MAX)),
+      onError: (code) => { if (code !== 'no-speech' && code !== 'aborted') setDictationError(t('Le micro n’est pas disponible. Vous pouvez l’écrire.')) },
+      onEnd: () => setDictating(false),
+    })
+    setDictating(Boolean(dictationRef.current))
+  }
   const [notes, setNotes] = useState(event?.notes || '')
   const [linkedIds, setLinkedIds] = useState(() => (entry?.mediaIds || []).map(String))
   const fields = useRevealedFields({ place: dated?.place, media: linkedIds.length > 0, sources: event?.sources, notes: event?.notes })
@@ -218,7 +237,10 @@ export default function MomentSheet({ person, entry = null, treeId, token, media
       if (union) {
         const { payload, startYear, endYear, reason } = unionEdit
         await updateUnion(treeId, union.id, payload, token)
-        onUnionSaved?.(union.id, { unionType: payload.unionType, startYear, endYear, endReason: reason })
+        onUnionSaved?.(union.id, {
+          unionType: payload.unionType, startYear, endYear, endReason: reason,
+          ...('startDate' in payload ? { startDate: payload.startDate, startDatePrecision: payload.startDatePrecision } : {}),
+        })
       }
       const extras = Boolean(sources.trim() || notes.trim() || linkedIds.length || files.length)
       const needsRow = union ? married || extras : vital ? extras : true
@@ -328,29 +350,13 @@ export default function MomentSheet({ person, entry = null, treeId, token, media
   const notesField = (ref) => (
     <div className="pz-field">
       <label htmlFor="ms-notes">{t('Note')}</label>
-      <textarea id="ms-notes" ref={ref} rows={2} value={notes} maxLength={4000} onChange={(e) => setNotes(e.target.value)} />
+      <textarea id="ms-notes" ref={ref} rows={2} value={notes} maxLength={NOTES_MAX} onChange={(e) => setNotes(e.target.value)} />
       {dictationAvailable() && (
-        <button
-          type="button"
-          className="pz-btn pz-btn--ghost pz-btn--sm"
-          onClick={() => {
-            if (dictating) {
-              dictationRef.current?.stop()
-              setDictating(false)
-              return
-            }
-            const session = startDictation({
-              lang: document.documentElement.lang || 'fr-FR',
-              onText: (text) => setNotes((current) => (current ? `${current} ${text}` : text)),
-              onError: () => setDictating(false),
-            })
-            dictationRef.current = session
-            setDictating(Boolean(session))
-          }}
-        >
-          {dictating ? t('Arrêter le dictée') : t('Dicter')}
-        </button>
+        <Button variant="ghost" size="small" onClick={toggleDictation}>
+          {dictating ? t('Arrêter la dictée') : t('Dicter')}
+        </Button>
       )}
+      {dictationError && <p className="pz-hint" role="alert">{dictationError}</p>}
     </div>
   )
   const chooseMarried = (value) => {

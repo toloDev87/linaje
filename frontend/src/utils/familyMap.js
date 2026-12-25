@@ -25,21 +25,22 @@ export function familyPlaces(persons = []) {
   return [...groups.values()].sort((a, b) => b.people.length - a.people.length)
 }
 
-// Proyección Mercator sencilla a un rectángulo, para pintar los puntos en un SVG.
+// Proyección Mercator a un rectángulo, centrada y con la misma escala a lo ancho y a lo alto, para no deformar el mapa.
 export function projectPlaces(places, { width = 420, height = 280, padding = 24 } = {}) {
   if (places.length === 0) return []
-  const latOf = (lat) => Math.log(Math.tan(Math.PI / 4 + (Math.max(-85, Math.min(85, lat)) * Math.PI) / 360))
-  const xs = places.map((place) => place.lng)
-  const ys = places.map((place) => latOf(place.lat))
-  const minX = Math.min(...xs)
-  const maxX = Math.max(...xs)
-  const minY = Math.min(...ys)
-  const maxY = Math.max(...ys)
-  const spanX = Math.max(0.0001, maxX - minX)
-  const spanY = Math.max(0.0001, maxY - minY)
-  return places.map((place) => ({
+  const project = ({ lat, lng }) => ({
+    x: (lng * Math.PI) / 180,
+    y: Math.log(Math.tan(Math.PI / 4 + (Math.max(-85, Math.min(85, lat)) * Math.PI) / 360)),
+  })
+  const points = places.map(project)
+  const range = (values) => ({ min: Math.min(...values), max: Math.max(...values) })
+  const xs = range(points.map((point) => point.x))
+  const ys = range(points.map((point) => point.y))
+  const scale = Math.min((width - padding * 2) / (xs.max - xs.min), (height - padding * 2) / (ys.max - ys.min))
+  const zoom = Number.isFinite(scale) ? scale : 0
+  return places.map((place, index) => ({
     ...place,
-    x: padding + ((place.lng - minX) / spanX) * (width - padding * 2),
-    y: height - padding - ((latOf(place.lat) - minY) / spanY) * (height - padding * 2),
+    x: width / 2 + (points[index].x - (xs.min + xs.max) / 2) * zoom,
+    y: height / 2 - (points[index].y - (ys.min + ys.max) / 2) * zoom,
   }))
 }

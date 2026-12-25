@@ -259,13 +259,15 @@ const lifeEventDate = (value: string | null | undefined) => {
 const emptyToNull = (value: string | null | undefined) => (value === undefined ? undefined : value?.trim() ? value.trim() : null)
 
 function lifeEventData(payload: z.infer<typeof lifeEventPatchSchema>, reserved: boolean) {
-  const common = { notes: emptyToNull(payload.notes), sources: emptyToNull(payload.sources) }
-  const sourceList = payload.sourceList === undefined ? undefined : (payload.sourceList ?? Prisma.DbNull)
+  const common = {
+    notes: emptyToNull(payload.notes),
+    sources: emptyToNull(payload.sources),
+    sourceList: payload.sourceList === undefined ? undefined : (payload.sourceList ?? Prisma.DbNull),
+  }
   // Naissance, décès, mariage : rien d'autre que les sources et la note
   if (reserved) return common
   return {
     ...common,
-    ...(sourceList !== undefined ? { sourceList } : {}),
     label: emptyToNull(payload.label),
     description: emptyToNull(payload.description),
     date: lifeEventDate(payload.date),

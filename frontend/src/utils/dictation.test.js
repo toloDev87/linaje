@@ -29,4 +29,24 @@ describe('dictado por voz', () => {
       delete globalThis.window
     }
   })
+
+  it('avisa del final aunque lo corte el navegador, y se puede abandonar', () => {
+    let instance = null
+    class FakeRecognition {
+      constructor() { instance = this }
+      start() {}
+      abort() { this.onend() }
+    }
+    globalThis.window = { SpeechRecognition: FakeRecognition }
+    try {
+      let ends = 0
+      const session = startDictation({ onEnd: () => { ends += 1 } })
+      instance.onend()
+      expect(ends).toBe(1)
+      session.abort()
+      expect(ends).toBe(2)
+    } finally {
+      delete globalThis.window
+    }
+  })
 })

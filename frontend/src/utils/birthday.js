@@ -5,6 +5,17 @@ export const MAX_BIRTHDAY_AGE = 110
 
 const isLeapYear = (year) => (year % 4 === 0 && year % 100 !== 0) || year % 400 === 0
 
+// Même jour et même mois qu'aujourd'hui, pour une date exacte ; un 29 février tombe le 28 les années non bissextiles
+export function isOnToday(isoDate, now = new Date()) {
+  const text = String(isoDate ?? '').slice(0, 10)
+  const match = text.match(/^\d{4}-(\d{2})-(\d{2})$/)
+  if (!match || isYearOnly(text)) return false
+  const [month, day] = [Number(match[1]), Number(match[2])]
+  const [thisMonth, today] = [now.getMonth() + 1, now.getDate()]
+  return (month === thisMonth && day === today)
+    || (month === 2 && day === 29 && !isLeapYear(now.getFullYear()) && thisMonth === 2 && today === 28)
+}
+
 // Anniversaire du jour, lu sur le calendrier de celui qui regarde (planche du 18/11/2026).
 // Seule une date exacte compte : une année seule (rangée au 1er janvier) ou une date « vers », « avant »,
 // « entre »… ne déclenche rien. Une personne décédée n'a pas de fête. Né un 29 février : fêté le 28 les
@@ -12,19 +23,9 @@ const isLeapYear = (year) => (year % 4 === 0 && year % 100 !== 0) || year % 400 
 export function birthdayToday(person, now = new Date()) {
   if (!person || person.isAlive === false || person.isDeceased || person.deathDate) return null
   if (person.birthDatePrecision) return null
-  const text = String(person.birthDate ?? '').slice(0, 10)
-  const match = text.match(/^(\d{4})-(\d{2})-(\d{2})$/)
-  if (!match || isYearOnly(text)) return null
+  if (!isOnToday(person.birthDate, now)) return null
 
-  const [, birthYear, birthMonth, birthDay] = match.map(Number)
-  const year = now.getFullYear()
-  const month = now.getMonth() + 1
-  const day = now.getDate()
-  const onTheDay = (birthMonth === month && birthDay === day)
-    || (birthMonth === 2 && birthDay === 29 && !isLeapYear(year) && month === 2 && day === 28)
-  if (!onTheDay) return null
-
-  const age = year - birthYear
+  const age = now.getFullYear() - Number(String(person.birthDate).slice(0, 4))
   if (age <= 0 || age > MAX_BIRTHDAY_AGE) return null
   return { age }
 }

@@ -17,7 +17,8 @@ initAppAnalytics()
 
 if ('serviceWorker' in navigator && import.meta.env.PROD) {
   window.addEventListener('load', () => {
-    navigator.serviceWorker.register('/sw.js').catch(() => {})
+    const build = new URL(import.meta.url).pathname.split('/').pop()
+    navigator.serviceWorker.register(`/sw.js?v=${encodeURIComponent(build)}`).catch(() => {})
   })
 }
 

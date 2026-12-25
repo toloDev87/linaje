@@ -3,6 +3,7 @@
 // que se queda se copian de la duplicada.
 
 import { Prisma, type Person, type PrismaClient } from '../generated/prisma/client.js'
+import { snapshotEntity } from './entity-snapshot.js'
 import { avatarThumbnailPath } from './photo-thumbnail.js'
 
 type Db = PrismaClient | Prisma.TransactionClient
@@ -185,6 +186,35 @@ async function moveAsks(db: Db, treeId: string, keepId: string, dropId: string) 
   }
 }
 
+const CHANGE_PERSON_REFS = ['partner1PersonId', 'partner2PersonId', 'parentPersonId', 'childPersonId'] as const
+
+// Las propuestas pendientes sobre la duplicada pasan a la que se queda; sin esto ya no se podrían aprobar.
+// Un borrado propuesto no se mueve (aprobarlo borraría a la persona que se queda), ni una relación entre las dos.
+async function movePendingChanges(db: Db, treeId: string, keepId: string, dropId: string) {
+  const session = { treeId, status: 'pending' as const }
+  const kept = await snapshotEntity(db, treeId, 'person', keepId)
+  await db.contributionChange.updateMany({
+    where: { session, entityType: 'person', action: 'update', entityId: dropId },
+    data: { entityId: keepId, beforeJson: (kept ?? Prisma.DbNull) as Prisma.InputJsonObject },
+  })
+  const relations = await db.contributionChange.findMany({
+    where: { session, entityType: { in: ['union', 'parent_child_link'] }, action: { in: ['create', 'update'] } },
+    select: { id: true, beforeJson: true, afterJson: true },
+  })
+  for (const { id, beforeJson, afterJson } of relations) {
+    const before = withKeptPerson(beforeJson, keepId, dropId)
+    const after = withKeptPerson(afterJson, keepId, dropId)
+    if (before || after) await db.contributionChange.update({ where: { id }, data: { ...(before && { beforeJson: before }), ...(after && { afterJson: after }) } })
+  }
+}
+
+function withKeptPerson(json: Prisma.JsonValue, keepId: string, dropId: string): Prisma.InputJsonObject | null {
+  if (!json || typeof json !== 'object' || Array.isArray(json)) return null
+  const refs = CHANGE_PERSON_REFS.filter((field) => json[field] === dropId)
+  if (refs.length === 0 || CHANGE_PERSON_REFS.some((field) => json[field] === keepId)) return null
+  return { ...json, ...Object.fromEntries(refs.map((field) => [field, keepId])) } as Prisma.InputJsonObject
+}
+
 // Devuelve null si falta una de las dos, y 'related' si son pareja o una desciende de la otra: padre e hijo con el
 // mismo nombre no son un duplicado, y fusionarlos dejaría a alguien como antepasado de sí mismo.
 export async function mergePersonInto(
@@ -231,6 +261,7 @@ export async function mergePersonInto(
   await foldSingleEvents(db, treeId, { personId: keepId }, ['birth', 'death'], new Set(movedEvents.map((event) => event.id)), now)
 
   await moveAsks(db, treeId, keepId, dropId)
+  await movePendingChanges(db, treeId, keepId, dropId)
   await db.tree.updateMany({ where: { id: treeId, rootPersonId: dropId }, data: { rootPersonId: keepId } })
 
   await db.person.updateMany({

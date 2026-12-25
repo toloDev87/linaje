@@ -221,6 +221,8 @@ export function loadGraphData(graph, options = {}) {
       partner1Id: union.partner1PersonId,
       partner2Id: union.partner2PersonId,
       unionType: union.unionType || null,
+      startDate: union.startDate || null,
+      startDatePrecision: union.startDatePrecision || null,
       startYear: parseYearFromDate(union.startDate),
       endYear: parseYearFromDate(union.endDate),
       endReason: union.endReason || null,

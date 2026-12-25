@@ -24,7 +24,7 @@ The `*.db.test.ts` tests are skipped without `TEST_DATABASE_URL`, a disposable m
 
 ## Code rules
 
-- A new `Person` field goes through all of these, or it is silently lost: `trees.ts`, `contributions.ts`, `graph-payload.ts`, `scrubDeletedEntities`, `merge-person.ts`, `mapRemotePersonToLocal` (`frontend/src/data/mockData.js`), then `createPerson` and `handlePersonSave` in `App.jsx`.
+- A new `Person` field goes through all of these, or it is silently lost: `trees.ts`, `contributions.ts`, `entity-snapshot.ts` (the "before" of a proposal), `graph-payload.ts`, `scrubDeletedEntities`, `merge-person.ts`, `mapRemotePersonToLocal` (`frontend/src/data/mockData.js`), `personPatch` (`frontend/src/utils/personPatch.js`, shared by direct saves, drafts and proposals), then the add-person payloads in `App.jsx` and the field labels of `ProposalCard` and `ContributionPanel`.
 - No comments in code, except a one-line why that nobody could guess.
 - Every visible text goes through `t()` (`import { t } from '../i18n'` from `frontend/src/components/`), French text as the key, with its English entry in `frontend/src/i18n/en/`. Components take their labels as props; the screen passes `t('…')`.
 - The French interface says "vous".
